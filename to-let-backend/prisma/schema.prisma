@@ -1,0 +1,372 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         String   @id @default(cuid())
+  email      String   @unique
+  password   String
+  firstName  String   @default("")
+  lastName   String   @default("")
+  phone      String   @unique
+  isActive   Boolean  @default(true)
+  isVerified Boolean  @default(false)
+  roleId     String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  role              Role              @relation(fields: [roleId], references: [id])
+  buildings         Building[]        @relation("BuildingOwner")
+  tenants           Tenant[]          @relation("TenantUser")
+  utilityMeterReadings UtilityMeterReading[] @relation("MeterReader")
+  maintenanceAssignments MaintenanceRequest[] @relation("MaintenanceAssignee")
+  notifications     Notification[]    @relation("NotificationUser")
+  auditLogs         AuditLog[]        @relation("AuditActor")
+
+  @@map("users")
+}
+
+model Role {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  description String?
+  isSystem    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  rolePermissions RolePermission[]
+  users           User[]
+
+  @@map("roles")
+}
+
+model Permission {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  resource    String
+  action      String
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  rolePermissions RolePermission[]
+
+  @@map("permissions")
+}
+
+model RolePermission {
+  roleId       String
+  permissionId String
+  createdAt    DateTime @default(now())
+
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@map("role_permissions")
+}
+
+model Building {
+  id          String   @id @default(cuid())
+  ownerId     String
+  name        String
+  address     String
+  city        String
+  contactPhone String?
+  isApproved  Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  owner     User        @relation("BuildingOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  floors    Floor[]
+  expenses  Expense[]
+  utilityBills UtilityBill[] @relation("UtilityBillBuilding")
+  units     Unit[] @relation("UnitOwner")
+
+  @@index([ownerId])
+  @@index([isApproved])
+  @@index([city])
+  @@map("buildings")
+}
+
+model Floor {
+  id          String   @id @default(cuid())
+  buildingId  String
+  name        String
+  number      Int
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  building Building @relation(fields: [buildingId], references: [id], onDelete: Cascade)
+  units     Unit[]
+
+  @@index([buildingId])
+  @@index([buildingId, number])
+  @@map("floors")
+}
+
+model Unit {
+  id          String   @id @default(cuid())
+  floorId     String
+  buildingId  String
+  unitNumber  String
+  category    String   // APARTMENT, HOUSE, PENTHOUSE, STUDIO
+  rentAmount  Float    @default(0)
+  status      String   @default("VACANT") // VACANT, OCCUPIED, MAINTENANCE
+  sqft        Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  floor      Floor         @relation(fields: [floorId], references: [id], onDelete: Cascade)
+  building   Building      @relation("UnitOwner", fields: [buildingId], references: [id], onDelete: Cascade)
+  rentRecords RentRecord[] @relation("RentRecordUnit")
+  meterReadings UtilityMeterReading[] @relation("MeterReadingUnit")
+  maintenanceRequests MaintenanceRequest[] @relation("MaintenanceRequestUnit")
+  tenancies   Tenancy[]
+  utilityBills UtilityBill[] @relation("UtilityBillUnit")
+
+  @@index([buildingId])
+  @@index([floorId])
+  @@index([status])
+  @@index([unitNumber])
+  @@map("units")
+}
+
+model Tenant {
+  id            String   @id @default(cuid())
+  userId        String?
+  name          String
+  phone         String
+  nid           String?
+  emergencyContact String?
+  moveInDate    DateTime?
+  moveOutDate   DateTime?
+  deposit       Float    @default(0)
+  advanceRent   Float    @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  user       User?           @relation("TenantUser", fields: [userId], references: [id], onDelete: SetNull)
+  tenancies  Tenancy[]
+  rentRecords RentRecord[] @relation("RentRecordTenant")
+  payments   Payment[]
+  maintenanceRequests MaintenanceRequest[]
+  disputes   Dispute[]
+
+  @@index([phone])
+  @@index([userId])
+  @@map("tenants")
+}
+
+model Tenancy {
+  id          String   @id @default(cuid())
+  tenantId    String
+  unitId      String
+  startDate   DateTime
+  endDate     DateTime?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  unit   Unit   @relation(fields: [unitId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([unitId])
+  @@index([isActive])
+  @@map("tenancies")
+}
+
+model RentRecord {
+  id          String   @id @default(cuid())
+  unitId      String
+  tenantId    String
+  month       String   // YYYY-MM format
+  amount      Float
+  status      String   @default("UNPAID") // PAID, UNPAID, PARTIAL
+  paidAmount  Float    @default(0)
+  dueDate     DateTime?
+  paidAt      DateTime?
+  receiptUrl  String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  unit    Unit     @relation("RentRecordUnit", fields: [unitId], references: [id], onDelete: Cascade)
+  tenant  Tenant   @relation("RentRecordTenant", fields: [tenantId], references: [id], onDelete: Cascade)
+  payments Payment[]
+
+  @@index([unitId])
+  @@index([tenantId])
+  @@index([month])
+  @@unique([unitId, month])
+  @@map("rent_records")
+}
+
+model UtilityBill {
+  id             String   @id @default(cuid())
+  buildingId     String?
+  unitId         String?
+  type           String   // ELECTRICITY, GAS, WATER
+  period         String   // YYYY-MM
+  totalAmount    Float
+  meterReading   Float?
+  splitMode      String   @default("EQUAL") // EQUAL, CUSTOM
+  perTenantAmounts String?   // JSON
+  status         String   @default("UNPAID") // PAID, UNPAID, PARTIAL
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  building  Building?    @relation("UtilityBillBuilding", fields: [buildingId], references: [id], onDelete: Cascade)
+  unit      Unit?        @relation("UtilityBillUnit", fields: [unitId], references: [id], onDelete: Cascade)
+  payments  Payment[]
+  disputes  Dispute[]
+
+  @@index([buildingId])
+  @@index([unitId])
+  @@index([type])
+  @@index([period])
+  @@map("utility_bills")
+}
+
+model UtilityMeterReading {
+  id          String   @id @default(cuid())
+  unitId      String
+  type        String   // ELECTRICITY, GAS, WATER
+  reading     Float
+  date        DateTime
+  recordedBy  String?   // userId who recorded it
+  createdAt   DateTime @default(now())
+
+  unit     Unit         @relation("MeterReadingUnit", fields: [unitId], references: [id], onDelete: Cascade)
+  reader    User?        @relation("MeterReader", fields: [recordedBy], references: [id], onDelete: SetNull)
+
+  @@index([unitId])
+  @@index([unitId, type, date])
+  @@map("utility_meter_readings")
+}
+
+model Payment {
+  id             String   @id @default(cuid())
+  tenantId       String
+  rentRecordId   String?
+  utilityBillId  String?
+  amount         Float
+  method         String   // CASH, BKASH, NAGAD
+  transactionId  String?
+  status         String   @default("COMPLETED") // PENDING, COMPLETED, FAILED
+  receiptUrl     String?
+  paidAt         DateTime
+  createdAt      DateTime @default(now())
+
+  tenant      Tenant         @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  rentRecord  RentRecord?    @relation(fields: [rentRecordId], references: [id], onDelete: SetNull)
+  utilityBill UtilityBill?   @relation(fields: [utilityBillId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId])
+  @@index([rentRecordId])
+  @@index([utilityBillId])
+  @@index([method])
+  @@index([status])
+  @@map("payments")
+}
+
+model Notification {
+  id          String   @id @default(cuid())
+  userId      String
+  role        String?    // Target role for broadcast
+  title       String
+  body        String
+  type        String   // RENT_DUE, UTILITY_BILL, PAYMENT_CONFIRMED, MAINTENANCE_UPDATE, ANNOUNCEMENT, OVERDUE_ALERT
+  readAt      DateTime?
+  createdAt   DateTime @default(now())
+
+  user User @relation("NotificationUser", fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([role])
+  @@index([createdAt])
+  @@map("notifications")
+}
+
+model MaintenanceRequest {
+  id          String   @id @default(cuid())
+  unitId      String
+  tenantId    String
+  category    String   // ELECTRICAL, PLUMBING, STRUCTURAL, CLEANING, SECURITY, OTHER
+  description String
+  status      String   @default("OPEN") // OPEN, IN_PROGRESS, RESOLVED, REJECTED
+  assignedTo  String?   // userId
+  createdAt   DateTime @default(now())
+  resolvedAt  DateTime?
+  expense     Float    @default(0)
+
+  unit     Unit        @relation("MaintenanceRequestUnit", fields: [unitId], references: [id], onDelete: Cascade)
+  tenant  Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  assignee User?      @relation("MaintenanceAssignee", fields: [assignedTo], references: [id], onDelete: SetNull)
+
+  @@index([unitId])
+  @@index([tenantId])
+  @@index([status])
+  @@index([assignedTo])
+  @@map("maintenance_requests")
+}
+
+model Dispute {
+  id             String   @id @default(cuid())
+  utilityBillId  String
+  tenantId       String
+  reason         String
+  status         String   @default("OPEN") // OPEN, APPROVED, REJECTED
+  resolution     String?
+  correctedAmount Float?
+  createdAt      DateTime @default(now())
+
+  utilityBill UtilityBill @relation(fields: [utilityBillId], references: [id], onDelete: Cascade)
+  tenant      Tenant      @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([utilityBillId])
+  @@index([tenantId])
+  @@index([status])
+  @@map("disputes")
+}
+
+model Expense {
+  id          String   @id @default(cuid())
+  buildingId  String
+  category    String   // MAINTENANCE, UTILITY, TAX, INSURANCE, OTHER
+  amount      Float
+  date        DateTime
+  description String?
+  createdAt   DateTime @default(now())
+
+  building Building @relation(fields: [buildingId], references: [id], onDelete: Cascade)
+
+  @@index([buildingId])
+  @@index([category])
+  @@index([date])
+  @@map("expenses")
+}
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  userId      String?   // Actor
+  action      String
+  entity      String
+  entityId    String?
+  oldValues   String?   // JSON
+  newValues   String?   // JSON
+  createdAt   DateTime @default(now())
+
+  actor User?   @relation("AuditActor", fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([action])
+  @@index([entity])
+  @@index([createdAt])
+  @@map("audit_logs")
+}

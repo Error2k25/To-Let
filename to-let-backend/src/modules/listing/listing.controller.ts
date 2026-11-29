@@ -1,0 +1,37 @@
+import type { FastifyRequest, FastifyReply } from 'fastify';
+import type { ListingService } from './listing.service.js';
+import type { CreateListingBody, UpdateListingBody, ListingQuery, ListingIdParam } from './listing.schema.js';
+
+export class ListingController {
+  constructor(private listingService: ListingService) {}
+
+  search = async (request: FastifyRequest<{ Querystring: ListingQuery }>, reply: FastifyReply) => {
+    const result = await this.listingService.searchListings(request.query);
+    return reply.status(200).send(result);
+  };
+
+  getById = async (request: FastifyRequest<{ Params: ListingIdParam }>, reply: FastifyReply) => {
+    const listing = await this.listingService.getListingById(request.params.id);
+    return reply.status(200).send(listing);
+  };
+
+  getMyListings = async (request: FastifyRequest, reply: FastifyReply) => {
+    const listings = await this.listingService.getMyListings(request.user.sub);
+    return reply.status(200).send(listings);
+  };
+
+  create = async (request: FastifyRequest<{ Body: CreateListingBody }>, reply: FastifyReply) => {
+    const listing = await this.listingService.createListing(request.user.sub, request.body, request.ip);
+    return reply.status(201).send(listing);
+  };
+
+  update = async (request: FastifyRequest<{ Params: ListingIdParam; Body: UpdateListingBody }>, reply: FastifyReply) => {
+    const listing = await this.listingService.updateListing(request.user.sub, request.params.id, request.body, false, request.ip);
+    return reply.status(200).send(listing);
+  };
+
+  delete = async (request: FastifyRequest<{ Params: ListingIdParam }>, reply: FastifyReply) => {
+    await this.listingService.deleteListing(request.user.sub, request.params.id, false, request.ip);
+    return reply.status(200).send({ message: 'Listing deleted successfully' });
+  };
+}
