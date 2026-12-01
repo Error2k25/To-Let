@@ -136,8 +136,8 @@ The database is pre-seeded with sample users for all roles:
 |---|---|---|---|---|
 | **Platform Admin** | `admin@tolet.com` | `Admin@123456` | `+1234567890` | `/admin/*`, All Portals |
 | **Landlord / Owner** | `landlord@tolet.com` | `Landlord@123456` | `+1987654321` | `/owner/*`, Public |
-| **Caretaker** | `caretaker@tolet.com` | `Caretaker@123456` | `+1555666777` | `/caretaker/*`, Public |
 | **Tenant** | `tenant@tolet.com` | `Tenant@123456` | `+1122334455` | `/tenant/*`, Public |
+| **Caretaker** | `caretaker@tolet.com` | `Caretaker@123456` | `+1555666777` | `/caretaker/*`, Public |
 
 ---
 

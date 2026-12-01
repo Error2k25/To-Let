@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { apiRequest } from "@/lib/api";
 
-export default function TenantDashboard() {
+export default function UserDashboard() {
   const [stats, setStats] = useState({ rentDue: 0, utilityDue: 0, pendingMaintenance: 0 });
   const [loading, setLoading] = useState(true);
 
@@ -47,25 +47,25 @@ export default function TenantDashboard() {
         </h2>
         <div className="flex flex-wrap gap-3">
           <a
-            href="/tenant/bills"
+            href="/user/bills"
             className="rounded-full border border-[#E6E1D8] bg-[#FAF8F5] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#191C19] hover:border-[#191C19] transition-all shadow-2xs"
           >
             Review Statements →
           </a>
           <a
-            href="/tenant/payments"
+            href="/user/payments"
             className="rounded-full border border-[#E6E1D8] bg-[#FAF8F5] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#191C19] hover:border-[#191C19] transition-all shadow-2xs"
           >
             Remit Payment →
           </a>
           <a
-            href="/tenant/maintenance"
+            href="/user/maintenance"
             className="rounded-full border border-[#E6E1D8] bg-[#FAF8F5] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#191C19] hover:border-[#191C19] transition-all shadow-2xs"
           >
             Dispatch Maintenance Ticket →
           </a>
           <a
-            href="/tenant/disputes"
+            href="/user/disputes"
             className="rounded-full border border-[#E6E1D8] bg-[#FAF8F5] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#191C19] hover:border-[#191C19] transition-all shadow-2xs"
           >
             Utility Reconciliation →

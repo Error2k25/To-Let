@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-const PROTECTED_ROUTES = ["/admin", "/owner", "/tenant"];
+const PROTECTED_ROUTES = ["/admin", "/owner", "/user"];
 const AUTH_ROUTES = ["/login", "/register", "/forgot-password", "/reset-password"];
 
 // Maps both backend DB role names (ADMIN, LANDLORD, CARETAKER, TENANT)
@@ -9,21 +9,22 @@ const ROLE_PATH_PREFIX: Record<string, string> = {
   // Backend roles
   ADMIN: "/admin/dashboard",
   LANDLORD: "/owner/dashboard",
-  TENANT: "/tenant/dashboard",
+  TENANT: "/user/dashboard",
   // Lowercase / aliases
   platform_admin: "/admin/dashboard",
   admin: "/admin/dashboard",
   owner: "/owner/dashboard",
   landlord: "/owner/dashboard",
-  tenant: "/tenant/dashboard",
-  renter: "/tenant/dashboard",
+  user: "/user/dashboard",
+  tenant: "/user/dashboard",
+  renter: "/user/dashboard",
 };
 
 // Route prefix to allowed roles
 const ROUTE_ALLOWED_ROLES: Record<string, string[]> = {
   "/admin": ["ADMIN", "platform_admin", "admin"],
   "/owner": ["ADMIN", "LANDLORD", "owner", "landlord"],
-  "/tenant": ["ADMIN", "TENANT", "tenant", "renter"],
+  "/user": ["ADMIN", "TENANT", "tenant", "renter"],
 };
 
 function isProtectedRoute(pathname: string): boolean {

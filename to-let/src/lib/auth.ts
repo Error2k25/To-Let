@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { apiRequest, ApiError } from "./api";
 
-export type Role = "renter" | "owner" | "admin";
+export type Role = "user" | "owner" | "admin";
 export type ApiRole = "TENANT" | "LANDLORD" | "ADMIN";
 
 export function getRoleDashboard(role?: string): string {
@@ -16,7 +16,7 @@ export function getRoleDashboard(role?: string): string {
     case "TENANT":
     case "RENTER":
     default:
-      return "/tenant/dashboard";
+      return "/user/dashboard";
   }
 }
 
@@ -63,7 +63,7 @@ export function toDisplayRole(role?: Role | ApiRole | string): Role {
   const r = role?.toUpperCase();
   if (r === "ADMIN") return "admin";
   if (r === "LANDLORD" || r === "OWNER") return "owner";
-  return "renter";
+  return "user";
 }
 
 export function toSession(user: BackendUser): Session {

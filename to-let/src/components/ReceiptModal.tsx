@@ -5,7 +5,7 @@ import { Printer, X, CheckCircle } from "lucide-react";
 export interface ReceiptData {
   receiptNumber: string;
   date: string;
-  tenantName: string;
+  userName: string;
   unitNumber?: string;
   buildingName?: string;
   amount: number;
@@ -59,7 +59,7 @@ export function ReceiptModal({ receipt, onClose }: ReceiptModalProps) {
           <div className="rounded-2xl border-2 border-line bg-bg p-4 space-y-2.5 text-sm">
             <div className="flex justify-between">
               <span className="text-muted">User Name:</span>
-              <span className="font-bold text-ink">{receipt.tenantName}</span>
+              <span className="font-bold text-ink">{receipt.userName}</span>
             </div>
             {receipt.unitNumber && (
               <div className="flex justify-between">

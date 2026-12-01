@@ -48,11 +48,11 @@ editorial aesthetic inspired by luxury real-estate portfolios.
 - **Authentication**: Login, Register shells and forms.
 - **Admin Portal** (`/admin/*`): Dashboard, Buildings, Users, Payments, Reports,
   Settings, Support, Notifications.
-- **Owner Portal** (`/owner/*`): Dashboard, Buildings, Caretakers, Tenants, Rent,
-  Utilities, Reports, Maintenance.
-- **Caretaker Portal** (`/caretaker/*`): Dashboard, Buildings, Tenants, Rent,
+- **Owner Portal** (`/owner/*`): Dashboard, Buildings, Users, Rent, Utilities,
+  Reports, Maintenance.
+- **Caretaker Portal** (`/caretaker/*`): Dashboard, Buildings, Users, Rent,
   Meters, Maintenance, Notifications.
-- **Tenant Portal** (`/tenant/*`): Dashboard, Bills, Payments, Maintenance,
+- **User Portal** (`/user/*`): Dashboard, Bills, Payments, Maintenance,
   Disputes, Profile, Notifications.
 - **Shared Components**: RoleSidebar, AuthShell, AccountMenu, ContactForm,
   ReceiptModal, SiteHeader, Footer.
@@ -80,6 +80,10 @@ editorial aesthetic inspired by luxury real-estate portfolios.
   - Building interface extended with `images?: string[]` and `youtubeUrl?: string | null`.
   - Image gallery renders multiple property photos per building.
   - YouTube embed player renders virtual tour video per building (video ID extracted from URL).
+
+### Changed
+
+- **Tenant → User frontend label conversion**: All frontend-facing "Tenant" labels renamed to "User" across portal navigation, page titles, component names, directory structure (`/tenant/*` → `/user/*`, `/owner/tenants` → `/owner/users`), dictionary keys (`nav.tenant` → `nav.user`, `nav.tenants` → `nav.users`, `tenant.*` → `user.*`), and ReceiptModal receipt field (`tenantName` → `userName`). Backend API paths (`/api/v1/tenants`) and Prisma `Tenant` model preserved unchanged.
 
 ### Preserved
 

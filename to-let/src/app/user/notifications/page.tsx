@@ -12,7 +12,7 @@ interface NotificationItem {
   readAt: string | null;
 }
 
-export default function TenantNotifications() {
+export default function UserNotifications() {
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
   const [loading, setLoading] = useState(true);
 

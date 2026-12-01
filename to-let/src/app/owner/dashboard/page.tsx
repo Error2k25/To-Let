@@ -52,7 +52,7 @@ export default function OwnerDashboard() {
             Manage Buildings →
           </a>
           <a
-            href="/owner/tenants"
+            href="/owner/users"
             className="rounded-full border border-[#E6E1D8] bg-[#FAF8F5] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#191C19] hover:border-[#191C19] transition-all shadow-2xs"
           >
             Resident Directory →

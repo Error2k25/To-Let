@@ -11,7 +11,7 @@ interface BillItem {
   source: "rent" | "utility";
 }
 
-export default function TenantBills() {
+export default function UserBills() {
   const [bills, setBills] = useState<BillItem[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -62,7 +62,7 @@ export default function TenantBills() {
           </p>
         </div>
         <a
-          href="/tenant/payments"
+          href="/user/payments"
           className="cursor-pointer rounded-full bg-[#191C19] text-[#FAF8F5] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider hover:bg-black transition-all shadow-2xs self-start sm:self-auto"
         >
           Make Payment →
@@ -93,7 +93,7 @@ export default function TenantBills() {
               </div>
               {b.status !== "PAID" && (
                 <a
-                  href="/tenant/payments"
+                  href="/user/payments"
                   className="cursor-pointer rounded-full bg-[#191C19] text-[#FAF8F5] px-4 py-1.5 text-xs font-semibold uppercase tracking-wider hover:bg-black transition-all shadow-2xs w-fit"
                 >
                   Pay Now

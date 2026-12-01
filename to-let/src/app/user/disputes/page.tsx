@@ -19,7 +19,7 @@ interface UtilityBill {
   totalAmount: number;
 }
 
-export default function TenantDisputes() {
+export default function UserDisputes() {
   const [disputes, setDisputes] = useState<DisputeItem[]>([]);
   const [bills, setBills] = useState<UtilityBill[]>([]);
   const [loading, setLoading] = useState(true);

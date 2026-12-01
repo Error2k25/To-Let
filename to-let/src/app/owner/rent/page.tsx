@@ -300,7 +300,7 @@ export default function OwnerRent() {
                       setActiveReceipt({
                         receiptNumber: `REC-${r.id.slice(-6).toUpperCase()}`,
                         date: r.paidAt || new Date().toISOString(),
-                        tenantName: r.tenantName || `User (${r.tenantId.slice(0, 8)})`,
+                        userName: r.tenantName || `User (${r.tenantId.slice(0, 8)})`,
                         unitNumber: r.unitNumber || `Unit (${r.unitId.slice(0, 6)})`,
                         amount: r.amount,
                         method: "VERIFIED",

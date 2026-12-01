@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { apiRequest } from "@/lib/api";
 import { Edit2, Trash2, Plus, X } from "lucide-react";
 
-interface Tenant {
+interface User {
   id: string;
   name: string;
   phone: string;
@@ -15,8 +15,8 @@ interface Tenant {
   createdAt: string;
 }
 
-export default function OwnerTenants() {
-  const [tenants, setTenants] = useState<Tenant[]>([]);
+export default function OwnerUsers() {
+  const [users, setUsers] = useState<User[]>([]);
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState({
@@ -30,7 +30,7 @@ export default function OwnerTenants() {
   const [saving, setSaving] = useState(false);
 
   // Edit User state
-  const [editingTenant, setEditingTenant] = useState<Tenant | null>(null);
+  const [editingUser, setEditingUser] = useState<User | null>(null);
   const [editForm, setEditForm] = useState({
     name: "",
     phone: "",
@@ -48,10 +48,10 @@ export default function OwnerTenants() {
   async function load() {
     setLoading(true);
     try {
-      const res = await apiRequest<{ items: Tenant[] }>("/tenants");
-      setTenants(res.items ?? []);
+      const res = await apiRequest<{ items: User[] }>("/tenants");
+      setUsers(res.items ?? []);
     } catch {
-      setTenants([]);
+      setUsers([]);
     }
     setLoading(false);
   }
@@ -80,8 +80,8 @@ export default function OwnerTenants() {
     setSaving(false);
   }
 
-  function startEdit(t: Tenant) {
-    setEditingTenant(t);
+  function startEdit(t: User) {
+    setEditingUser(t);
     setEditForm({
       name: t.name,
       phone: t.phone,
@@ -94,10 +94,10 @@ export default function OwnerTenants() {
 
   async function handleEditSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!editingTenant) return;
+    if (!editingUser) return;
     setUpdating(true);
     try {
-      await apiRequest(`/tenants/${editingTenant.id}`, {
+      await apiRequest(`/tenants/${editingUser.id}`, {
         method: "PATCH",
         body: JSON.stringify({
           name: editForm.name,
@@ -108,7 +108,7 @@ export default function OwnerTenants() {
           advanceRent: Number(editForm.advanceRent) || 0,
         }),
       });
-      setEditingTenant(null);
+      setEditingUser(null);
       load();
     } catch (err: any) {
       alert(err.message || "Failed to update user");
@@ -244,38 +244,38 @@ export default function OwnerTenants() {
             <div key={i} className="h-20 rounded-2xl border border-[#E6E1D8] bg-white animate-pulse" />
           ))}
         </div>
-      ) : tenants.length === 0 ? (
+      ) : users.length === 0 ? (
         <div className="rounded-2xl border border-[#E6E1D8] bg-white p-8 sm:p-12 text-center shadow-2xs">
           <p className="text-sm text-[#586058]">No users registered yet. Add a user to assign them to residential suites.</p>
         </div>
       ) : (
         <div className="space-y-4">
-          {tenants.map((t) => (
+          {users.map((u) => (
             <div
-              key={t.id}
+              key={u.id}
               className="rounded-2xl border border-[#E6E1D8] bg-white p-6 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all hover:border-[#191C19]/30"
             >
               <div>
-                <h3 className="font-display text-lg sm:text-xl font-normal text-[#191C19]">{t.name}</h3>
+                <h3 className="font-display text-lg sm:text-xl font-normal text-[#191C19]">{u.name}</h3>
                 <p className="text-xs text-[#586058] mt-1">
-                  Phone: {t.phone} {t.nid ? `· NID: ${t.nid}` : ""}{" "}
-                  {t.emergencyContact ? `· Emergency: ${t.emergencyContact}` : ""}
+                  Phone: {u.phone} {u.nid ? `· NID: ${u.nid}` : ""}{" "}
+                  {u.emergencyContact ? `· Emergency: ${u.emergencyContact}` : ""}
                 </p>
                 <p className="text-[11px] text-[#889088] mt-1 font-medium">
-                  Deposit: ৳{t.deposit.toLocaleString()} · Advance: ৳{t.advanceRent.toLocaleString()} · Registered:{" "}
-                  {new Date(t.createdAt).toLocaleDateString()}
+                  Deposit: ৳{u.deposit.toLocaleString()} · Advance: ৳{u.advanceRent.toLocaleString()} · Registered:{" "}
+                  {new Date(u.createdAt).toLocaleDateString()}
                 </p>
               </div>
               <div className="flex items-center gap-2">
                 <button
-                  onClick={() => startEdit(t)}
+                  onClick={() => startEdit(u)}
                   className="cursor-pointer rounded-full border border-[#E6E1D8] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#191C19] hover:border-[#191C19] transition-all flex items-center gap-1.5 shadow-2xs"
                   title="Edit User"
                 >
                   <Edit2 className="size-3" /> Edit
                 </button>
                 <button
-                  onClick={() => handleDelete(t.id)}
+                  onClick={() => handleDelete(u.id)}
                   className="cursor-pointer rounded-full border border-[#E6E1D8] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#C2361C] hover:border-[#F5C2B8] hover:bg-[#FDF2F0] transition-all flex items-center gap-1.5 shadow-2xs"
                   title="Delete User"
                 >
@@ -287,14 +287,14 @@ export default function OwnerTenants() {
         </div>
       )}
 
-      {/* Edit Tenant Modal */}
-      {editingTenant && (
+      {/* Edit User Modal */}
+      {editingUser && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
           <div className="w-full max-w-lg rounded-2xl bg-white p-6 sm:p-8 border border-[#E6E1D8] shadow-lg space-y-4">
             <div className="flex items-center justify-between border-b border-[#E6E1D8] pb-3">
               <h2 className="font-display text-xl font-normal text-[#191C19]">Edit Resident Record</h2>
               <button
-                onClick={() => setEditingTenant(null)}
+                onClick={() => setEditingUser(null)}
                 className="cursor-pointer p-1.5 rounded-full hover:bg-[#FAF8F5] text-[#586058] transition-colors"
               >
                 <X className="size-5" />
@@ -358,7 +358,7 @@ export default function OwnerTenants() {
               <div className="flex justify-end gap-2.5 pt-3">
                 <button
                   type="button"
-                  onClick={() => setEditingTenant(null)}
+                  onClick={() => setEditingUser(null)}
                   className="cursor-pointer rounded-full border border-[#E6E1D8] px-5 py-2 text-xs font-semibold uppercase tracking-wider text-[#586058] hover:bg-[#FAF8F5]"
                 >
                   Cancel

@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.9.0] - 2026-12-02 00:00:00 +06:00
+
+### Changed
+- **Tenant → User frontend label conversion**: All frontend-facing "Tenant" labels renamed to "User" across portal navigation, page titles, component names, directory structure (`/tenant/*` → `/user/*`, `/owner/tenants` → `/owner/users`), dictionary keys (`nav.tenant` → `nav.user`, `nav.tenants` → `nav.users`, `tenant.*` → `user.*`), and ReceiptModal receipt field (`tenantName` → `userName`). Backend API paths (`/api/v1/tenants`) and Prisma `Tenant` model preserved unchanged per backend constraints.
+
 ## [1.8.0] - 2026-12-01 00:00:00 +06:00
 
 ### Added

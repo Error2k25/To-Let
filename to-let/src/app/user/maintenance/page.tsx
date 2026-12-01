@@ -12,7 +12,7 @@ interface MaintenanceReq {
   resolvedAt?: string | null;
 }
 
-export default function TenantMaintenance() {
+export default function UserMaintenance() {
   const [requests, setRequests] = useState<MaintenanceReq[]>([]);
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);

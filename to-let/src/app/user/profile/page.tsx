@@ -13,7 +13,7 @@ interface UserProfile {
   createdAt: string;
 }
 
-export default function TenantProfile() {
+export default function UserProfile() {
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
   const [editForm, setEditForm] = useState({ firstName: "", lastName: "", phone: "" });

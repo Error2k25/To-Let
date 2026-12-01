@@ -6,7 +6,6 @@ interface Stats {
   totalUsers: number;
   totalBuildings: number;
   totalUnits: number;
-  totalTenants: number;
   totalRentCollection: number;
   totalOutstanding: number;
   totalExpenses: number;

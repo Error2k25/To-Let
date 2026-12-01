@@ -27,7 +27,7 @@ export function RegisterForm() {
   const router = useRouter();
   const next = safeNext(useSearchParams().get("next"));
   const [step, setStep] = useState<"details" | "code" | "done">("details");
-  const [role, setRole] = useState<Role>("renter");
+  const [role, setRole] = useState<Role>("user");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [failure, setFailure] = useState("");
@@ -125,7 +125,7 @@ export function RegisterForm() {
             <div className="flex rounded-full border border-[#E6E1D8] bg-[#FAF8F5] p-1">
               {(
                 [
-                  ["renter", "Prospective Resident"],
+                  ["user", "Prospective Resident"],
                   ["owner", "Property Owner"],
                 ] as const
               ).map(([id, label]) => (
