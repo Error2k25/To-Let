@@ -45,7 +45,7 @@ export function ProfileDrawer({
       {open && (
         <div className="fixed inset-0 z-[60]">
           <motion.div
-            className="absolute inset-0 bg-ink/40 backdrop-blur-[2px]"
+            className="absolute inset-0 bg-[#191C19]/40 backdrop-blur-[2px]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -55,19 +55,22 @@ export function ProfileDrawer({
             role="dialog"
             aria-modal="true"
             aria-labelledby="profile-drawer-title"
-            className="absolute inset-y-0 right-0 flex w-full max-w-[460px] flex-col bg-bg sm:border-l-2 sm:border-ink"
+            className="absolute inset-y-0 right-0 flex w-full max-w-[460px] flex-col bg-[#FAF8F5] border-l border-[#E6E1D8] shadow-2xl"
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", damping: 34, stiffness: 320 }}
           >
             {/* Header */}
-            <header className="flex items-center justify-between gap-4 border-b-2 border-line px-6 py-5">
+            <header className="flex items-center justify-between gap-4 border-b border-[#E6E1D8] bg-white px-6 py-5">
               <div>
-                <h2 id="profile-drawer-title" className="type-sign text-3xl sm:text-4xl">
-                  Account Settings
+                <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#889088] block mb-0.5">
+                  ACCOUNT CREDENTIALS
+                </span>
+                <h2 id="profile-drawer-title" className="font-display text-xl sm:text-2xl font-normal text-[#191C19]">
+                  Personal Settings
                 </h2>
-                <p className="text-sm font-semibold text-muted">
+                <p className="text-xs font-mono text-[#586058] mt-0.5">
                   {account.email}
                 </p>
               </div>
@@ -75,51 +78,53 @@ export function ProfileDrawer({
                 ref={closeBtn}
                 onClick={onClose}
                 aria-label="Close"
-                className="grid size-10 place-items-center rounded-full border-2 border-ink hover:bg-ink hover:text-board"
+                className="grid size-9 place-items-center rounded-full border border-[#E6E1D8] bg-white text-[#191C19] hover:border-[#191C19] transition-all"
               >
-                <X className="size-5" />
+                <X className="size-4" />
               </button>
             </header>
 
             {/* Navigation Tabs */}
-            <div className="flex border-b border-line bg-surface p-1.5">
-              <button
-                type="button"
-                onClick={() => setActiveTab("profile")}
-                className={`relative flex-1 rounded-full py-2.5 text-sm font-bold transition-colors ${
-                  activeTab === "profile" ? "text-board" : "text-muted hover:text-ink"
-                }`}
-              >
-                {activeTab === "profile" && (
-                  <motion.span
-                    layoutId="profile-tab-pill"
-                    className="absolute inset-0 rounded-full bg-ink"
-                    transition={{ type: "spring", stiffness: 400, damping: 34 }}
-                  />
-                )}
-                <span className="relative flex items-center justify-center gap-2">
-                  <UserCheck className="size-4" /> Personal info
-                </span>
-              </button>
+            <div className="flex border-b border-[#E6E1D8] bg-white px-6 py-2">
+              <div className="flex w-full rounded-full border border-[#E6E1D8] bg-[#FAF8F5] p-1">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("profile")}
+                  className={`relative flex-1 rounded-full py-2 text-xs font-semibold tracking-wide transition-colors ${
+                    activeTab === "profile" ? "text-[#FAF8F5]" : "text-[#586058] hover:text-[#191C19]"
+                  }`}
+                >
+                  {activeTab === "profile" && (
+                    <motion.span
+                      layoutId="profile-tab-pill"
+                      className="absolute inset-0 rounded-full bg-[#191C19]"
+                      transition={{ type: "spring", stiffness: 400, damping: 34 }}
+                    />
+                  )}
+                  <span className="relative flex items-center justify-center gap-1.5">
+                    <UserCheck className="size-3.5" /> Personal Info
+                  </span>
+                </button>
 
-              <button
-                type="button"
-                onClick={() => setActiveTab("password")}
-                className={`relative flex-1 rounded-full py-2.5 text-sm font-bold transition-colors ${
-                  activeTab === "password" ? "text-board" : "text-muted hover:text-ink"
-                }`}
-              >
-                {activeTab === "password" && (
-                  <motion.span
-                    layoutId="profile-tab-pill"
-                    className="absolute inset-0 rounded-full bg-ink"
-                    transition={{ type: "spring", stiffness: 400, damping: 34 }}
-                  />
-                )}
-                <span className="relative flex items-center justify-center gap-2">
-                  <KeyRound className="size-4" /> Security
-                </span>
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("password")}
+                  className={`relative flex-1 rounded-full py-2 text-xs font-semibold tracking-wide transition-colors ${
+                    activeTab === "password" ? "text-[#FAF8F5]" : "text-[#586058] hover:text-[#191C19]"
+                  }`}
+                >
+                  {activeTab === "password" && (
+                    <motion.span
+                      layoutId="profile-tab-pill"
+                      className="absolute inset-0 rounded-full bg-[#191C19]"
+                      transition={{ type: "spring", stiffness: 400, damping: 34 }}
+                    />
+                  )}
+                  <span className="relative flex items-center justify-center gap-1.5">
+                    <KeyRound className="size-3.5" /> Security & Pass
+                  </span>
+                </button>
+              </div>
             </div>
 
             {/* Body */}
@@ -183,18 +188,18 @@ function ProfileForm({ account }: { account: Session }) {
 
       <form onSubmit={handleUpdateProfile} noValidate className="space-y-4">
         {profileSuccess && (
-          <p role="status" className="flex items-center gap-2 rounded-2xl border-2 border-lagoon bg-board px-4 py-3 text-sm font-semibold text-lagoon">
+          <div role="status" className="flex items-center gap-2 rounded-2xl border border-[#4E6051]/30 bg-[#4E6051]/10 px-4 py-3 text-xs font-medium text-[#4E6051]">
             <Check className="size-4" /> {profileSuccess}
-          </p>
+          </div>
         )}
         {profileFailure && (
-          <p role="alert" className="rounded-2xl border-2 border-accent-deep bg-board px-4 py-3 text-sm font-semibold text-accent-deep">
+          <div role="alert" className="rounded-2xl border border-[#F5C2B8] bg-[#FDF2F0] px-4 py-3 text-xs font-medium text-[#C2361C]">
             {profileFailure}
-          </p>
+          </div>
         )}
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <FormField id="profileFirstName" label="First name" error={profileErrors.firstName}>
+          <FormField id="profileFirstName" label="First Name" error={profileErrors.firstName}>
             <input
               id="profileFirstName"
               value={firstName}
@@ -205,7 +210,7 @@ function ProfileForm({ account }: { account: Session }) {
             />
           </FormField>
 
-          <FormField id="profileLastName" label="Last name" error={profileErrors.lastName}>
+          <FormField id="profileLastName" label="Last Name" error={profileErrors.lastName}>
             <input
               id="profileLastName"
               value={lastName}
@@ -217,7 +222,7 @@ function ProfileForm({ account }: { account: Session }) {
           </FormField>
         </div>
 
-        <FormField id="profilePhone" label="Mobile number" error={profileErrors.phone}>
+        <FormField id="profilePhone" label="Mobile Number" error={profileErrors.phone}>
           <input
             id="profilePhone"
             type="tel"
@@ -233,10 +238,10 @@ function ProfileForm({ account }: { account: Session }) {
         <button
           type="submit"
           disabled={profileBusy}
-          className="flex w-full items-center justify-center gap-2 rounded-full bg-accent px-4 py-3.5 font-bold text-ink hover:bg-ink hover:text-board disabled:opacity-70"
+          className="flex w-full items-center justify-center gap-2 rounded-full bg-[#191C19] px-6 py-3.5 text-xs font-semibold tracking-wider uppercase text-[#FAF8F5] hover:bg-[#2B302B] transition-all shadow-xs disabled:opacity-60"
         >
-          {profileBusy && <Loader2 className="size-4 animate-spin" />}
-          {profileBusy ? "Saving changes…" : "Save profile"}
+          {profileBusy && <Loader2 className="size-3.5 animate-spin" />}
+          {profileBusy ? "Saving Changes…" : "Update Profile"}
         </button>
       </form>
     </div>
@@ -293,40 +298,42 @@ function PasswordChangeForm({ onClose }: { onClose: () => void }) {
 
   return (
     <form onSubmit={handleChangePassword} noValidate className="space-y-5">
-      <p className="text-sm text-muted">
-        Ensure your account is using a long, random password to stay secure. Changing your password will require you to log in again.
+      <p className="text-xs text-[#586058] leading-relaxed">
+        Ensure your account uses a secure password. Updating your credentials will conclude the current session and require you to sign in again.
       </p>
 
       {passwordSuccess && (
-        <p role="status" className="flex items-center gap-2 rounded-2xl border-2 border-lagoon bg-board px-4 py-3 text-sm font-semibold text-lagoon">
+        <div role="status" className="flex items-center gap-2 rounded-2xl border border-[#4E6051]/30 bg-[#4E6051]/10 px-4 py-3 text-xs font-medium text-[#4E6051]">
           <Check className="size-4" /> {passwordSuccess}
-        </p>
+        </div>
       )}
       {passwordFailure && (
-        <p role="alert" className="rounded-2xl border-2 border-accent-deep bg-board px-4 py-3 text-sm font-semibold text-accent-deep">
+        <div role="alert" className="rounded-2xl border border-[#F5C2B8] bg-[#FDF2F0] px-4 py-3 text-xs font-medium text-[#C2361C]">
           {passwordFailure}
-        </p>
+        </div>
       )}
 
-      <FormField id="currentPassword" label="Current password" error={passwordErrors.currentPassword}>
+      <FormField id="currentPassword" label="Current Password" error={passwordErrors.currentPassword}>
         <PasswordInput
           id="currentPassword"
           name="currentPassword"
           autoComplete="current-password"
           value={currentPassword}
           onChange={(e) => setCurrentPassword(e.target.value)}
+          placeholder="••••••••••••"
           {...errPassword("currentPassword")}
         />
       </FormField>
 
       <div>
-        <FormField id="newPassword" label="New password" error={passwordErrors.newPassword}>
+        <FormField id="newPassword" label="New Password" error={passwordErrors.newPassword}>
           <PasswordInput
             id="newPassword"
             name="newPassword"
             autoComplete="new-password"
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
+            placeholder="Minimum 8 characters"
             {...errPassword("newPassword")}
           />
         </FormField>
@@ -334,17 +341,17 @@ function PasswordChangeForm({ onClose }: { onClose: () => void }) {
         <div className="mt-2 flex items-center gap-3" aria-live="polite">
           <div className="flex flex-1 gap-1.5">
             {[1, 2, 3, 4].map((n) => (
-              <span key={n} className="h-1.5 flex-1 overflow-hidden rounded-full bg-line">
+              <span key={n} className="h-1 flex-1 overflow-hidden rounded-full bg-[#E6E1D8]">
                 <span
                   className={`block h-full rounded-full transition-all duration-300 ${
-                    pwScore <= 1 ? "bg-accent-deep" : pwScore === 2 ? "bg-accent" : "bg-lagoon"
+                    pwScore <= 1 ? "bg-[#C2361C]" : pwScore === 2 ? "bg-[#A46944]" : "bg-[#4E6051]"
                   }`}
                   style={{ width: pwScore >= n ? "100%" : "0%" }}
                 />
               </span>
             ))}
           </div>
-          <span className="w-20 text-right text-sm font-semibold text-muted">
+          <span className="w-24 text-right text-[11px] font-mono text-[#889088]">
             {newPassword ? ["Too short", "Weak", "Fair", "Good", "Strong"][pwScore] : "8+ characters"}
           </span>
         </div>
@@ -353,10 +360,10 @@ function PasswordChangeForm({ onClose }: { onClose: () => void }) {
       <button
         type="submit"
         disabled={passwordBusy}
-        className="flex w-full items-center justify-center gap-2 rounded-full bg-accent px-4 py-3.5 font-bold text-ink hover:bg-ink hover:text-board disabled:opacity-70"
+        className="flex w-full items-center justify-center gap-2 rounded-full bg-[#191C19] px-6 py-3.5 text-xs font-semibold tracking-wider uppercase text-[#FAF8F5] hover:bg-[#2B302B] transition-all shadow-xs disabled:opacity-60"
       >
-        {passwordBusy && <Loader2 className="size-4 animate-spin" />}
-        {passwordBusy ? "Updating password…" : "Update password"}
+        {passwordBusy && <Loader2 className="size-3.5 animate-spin" />}
+        {passwordBusy ? "Updating Credentials…" : "Update Password"}
       </button>
     </form>
   );
@@ -364,27 +371,27 @@ function PasswordChangeForm({ onClose }: { onClose: () => void }) {
 
 function AccountOverview({ account }: { account: Session }) {
   return (
-    <div className="rounded-2xl border-2 border-line bg-board p-4 space-y-3">
+    <div className="rounded-2xl border border-[#E6E1D8] bg-white p-5 shadow-2xs space-y-3">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-bold uppercase tracking-wider text-muted">Account role</span>
-        <span className="rounded-full bg-surface px-3 py-1 text-xs font-bold text-ink">
-          {account.apiRole || (account.role === "owner" ? "LANDLORD" : "TENANT")}
+        <span className="text-[10px] font-semibold uppercase tracking-wider text-[#889088]">Account Privilege</span>
+        <span className="rounded-full bg-[#FAF8F5] border border-[#E6E1D8] px-3 py-0.5 text-xs font-semibold text-[#191C19]">
+          {account.apiRole || (account.role === "owner" ? "PROPERTY OWNER" : "RESIDENT")}
         </span>
       </div>
 
       <div className="flex items-center justify-between">
-        <span className="text-xs font-bold uppercase tracking-wider text-muted">Verification</span>
-        <span className="flex items-center gap-1 text-xs font-bold text-lagoon">
-          <ShieldCheck className="size-4" /> Phone verified
+        <span className="text-[10px] font-semibold uppercase tracking-wider text-[#889088]">Security Verification</span>
+        <span className="flex items-center gap-1.5 text-xs font-medium text-[#4E6051]">
+          <ShieldCheck className="size-3.5" /> Identity & Phone Verified
         </span>
       </div>
 
       {account.permissions && account.permissions.length > 0 && (
-        <div className="pt-2 border-t border-line">
-          <span className="text-xs font-bold uppercase tracking-wider text-muted block mb-2">Permissions</span>
+        <div className="pt-2 border-t border-[#E6E1D8]">
+          <span className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1.5">Authorized Roles</span>
           <div className="flex flex-wrap gap-1.5">
             {account.permissions.map((perm) => (
-              <span key={perm} className="rounded-md bg-surface px-2 py-0.5 text-[11px] font-semibold text-muted">
+              <span key={perm} className="rounded-md bg-[#FAF8F5] border border-[#E6E1D8] px-2 py-0.5 text-[10px] font-mono text-[#586058]">
                 {perm}
               </span>
             ))}

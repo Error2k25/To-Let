@@ -60,16 +60,21 @@ export default function TenantNotifications() {
 
   return (
     <section>
-      <div className="mb-8 flex items-center justify-between gap-4">
+      <div className="mb-8 sm:mb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="type-sign text-[clamp(1.9rem,4vw,3.5rem)]">Notifications & Alerts</h1>
-          <p className="text-muted text-sm mt-1">
-            Rent due reminders, overdue notices, utility bills, and building announcements.
+          <span className="text-[10px] font-semibold tracking-[0.24em] uppercase text-[#889088] block mb-1">
+            RESIDENTIAL BULLETINS
+          </span>
+          <h1 className="font-display text-3xl sm:text-4xl font-normal text-[#191C19] tracking-tight">
+            Notifications & Bulletins
+          </h1>
+          <p className="text-[#586058] text-xs sm:text-sm mt-1">
+            Rent statements, utility assessments, maintenance updates, and community alerts.
           </p>
         </div>
         <button
           onClick={markAllRead}
-          className="rounded-full border-2 border-ink px-4 py-2 text-xs font-semibold hover:bg-ink hover:text-board transition-colors"
+          className="cursor-pointer rounded-full border border-[#E6E1D8] bg-white px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#191C19] hover:border-[#191C19] transition-all shrink-0 shadow-2xs self-start sm:self-auto"
         >
           Mark all as read
         </button>
@@ -78,13 +83,13 @@ export default function TenantNotifications() {
       {loading ? (
         <div className="space-y-4 max-w-3xl">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="skeleton h-24 rounded-[22px]" />
+            <div key={i} className="h-24 rounded-2xl border border-[#E6E1D8] bg-white animate-pulse" />
           ))}
         </div>
       ) : notifications.length === 0 ? (
-        <div className="rounded-[22px] bg-board p-8 border-2 border-ink shadow-[4px_4px_0_var(--ink)] text-center max-w-3xl">
-          <Bell className="size-10 text-muted mx-auto mb-2 opacity-50" />
-          <p className="text-muted font-medium">No notifications yet. You are all caught up!</p>
+        <div className="rounded-2xl border border-[#E6E1D8] bg-white p-8 sm:p-12 text-center shadow-2xs max-w-3xl">
+          <Bell className="size-8 text-[#889088] mx-auto mb-2 opacity-50" />
+          <p className="text-sm text-[#586058]">No notifications yet. You are all caught up!</p>
         </div>
       ) : (
         <div className="space-y-4 max-w-3xl">
@@ -96,28 +101,32 @@ export default function TenantNotifications() {
               <div
                 key={n.id}
                 onClick={() => toggleRead(n.id, isRead)}
-                className={`rounded-[22px] p-5 border-2 border-ink shadow-[4px_4px_0_var(--ink)] cursor-pointer transition-colors ${
-                  isRead ? "bg-board" : "bg-accent/10 border-accent-deep"
+                className={`rounded-2xl p-5 sm:p-6 border transition-all cursor-pointer shadow-2xs ${
+                  isRead
+                    ? "bg-white border-[#E6E1D8] hover:border-[#191C19]/30"
+                    : "bg-[#FAF8F5] border-[#A46944]/40"
                 }`}
               >
                 <div className="flex items-start gap-4">
                   <div
-                    className={`p-2.5 rounded-full shrink-0 ${
-                      isRead ? "bg-bg text-muted" : "bg-accent text-ink"
+                    className={`p-2.5 rounded-full shrink-0 border ${
+                      isRead
+                        ? "bg-[#FAF8F5] border-[#E6E1D8] text-[#889088]"
+                        : "bg-[#191C19] border-[#191C19] text-[#FAF8F5]"
                     }`}
                   >
-                    <Icon className="size-5" />
+                    <Icon className="size-4" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-2">
-                      <h2 className={`font-bold text-base ${isRead ? "text-ink" : "text-accent-deep"}`}>
+                      <h2 className={`font-display text-base font-normal ${isRead ? "text-[#191C19]" : "text-[#191C19] font-medium"}`}>
                         {n.title}
                       </h2>
-                      <span className="text-xs text-muted shrink-0">
+                      <span className="text-[11px] text-[#889088] shrink-0">
                         {new Date(n.createdAt).toLocaleDateString()}
                       </span>
                     </div>
-                    <p className="text-sm text-muted mt-1">{n.body}</p>
+                    <p className="text-xs sm:text-sm text-[#586058] mt-1 leading-relaxed">{n.body}</p>
                   </div>
                 </div>
               </div>

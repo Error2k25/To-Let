@@ -72,79 +72,98 @@ export default function OwnerUtilities() {
 
   return (
     <section>
-      <div className="mb-8 flex items-center justify-between gap-4">
-        <h1 className="type-sign text-[clamp(1.9rem,4vw,3.5rem)]">Utility Bills</h1>
-        <button onClick={() => setShowForm(!showForm)} className="rounded-full border-2 border-ink px-5 py-2.5 text-sm font-semibold hover:bg-ink hover:text-board">
-          {showForm ? "Cancel" : "+ Create Bill"}
+      <div className="mb-8 sm:mb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span className="text-[10px] font-semibold tracking-[0.24em] uppercase text-[#889088] block mb-1">
+            UTILITIES & DISPATCH
+          </span>
+          <h1 className="font-display text-3xl sm:text-4xl font-normal text-[#191C19] tracking-tight">
+            Utility Statements & Invoices
+          </h1>
+          <p className="text-[#586058] text-xs sm:text-sm mt-1">
+            Reconcile electricity, gas, and water expenditures across portfolio residences.
+          </p>
+        </div>
+        <button
+          onClick={() => setShowForm(!showForm)}
+          className="cursor-pointer rounded-full bg-[#191C19] text-[#FAF8F5] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider hover:bg-black transition-all shadow-2xs w-fit"
+        >
+          {showForm ? "Cancel Invoice" : "+ Create Utility Bill"}
         </button>
       </div>
 
       {showForm && (
-        <form onSubmit={handleSubmit} className="mb-8 rounded-[22px] bg-board p-6 border-2 border-ink shadow-[4px_4px_0_var(--ink)] space-y-4">
-          <div className="grid gap-4 sm:grid-cols-2">
+        <form onSubmit={handleSubmit} className="mb-8 rounded-2xl border border-[#E6E1D8] bg-white p-6 sm:p-8 shadow-2xs space-y-4">
+          <div>
+            <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#889088] block mb-1">
+              RECORD STATEMENT
+            </span>
+            <h2 className="font-display text-xl sm:text-2xl font-normal text-[#191C19]">New Utility Bill</h2>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 text-xs">
             <div>
-              <label className="text-sm font-semibold text-muted block mb-1">Utility Type</label>
-              <select value={form.type} onChange={e => setForm(f => ({ ...f, type: e.target.value }))} className="w-full rounded-xl border-2 border-line px-4 py-3 text-base bg-bg">
+              <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Utility Classification</label>
+              <select value={form.type} onChange={e => setForm(f => ({ ...f, type: e.target.value }))} className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none">
                 <option value="ELECTRICITY">Electricity</option>
                 <option value="GAS">Gas</option>
                 <option value="WATER">Water</option>
               </select>
             </div>
             <div>
-              <label className="text-sm font-semibold text-muted block mb-1">Billing Period (YYYY-MM)</label>
-              <input value={form.period} onChange={e => setForm(f => ({ ...f, period: e.target.value }))} placeholder="2026-03" required className="w-full rounded-xl border-2 border-line px-4 py-3 text-base bg-bg" />
+              <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Billing Period (YYYY-MM)</label>
+              <input value={form.period} onChange={e => setForm(f => ({ ...f, period: e.target.value }))} placeholder="2026-03" required className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none" />
             </div>
             <div>
-              <label className="text-sm font-semibold text-muted block mb-1">Total Amount (৳)</label>
-              <input type="number" value={form.totalAmount || ""} onChange={e => setForm(f => ({ ...f, totalAmount: Number(e.target.value) }))} placeholder="Amount" required className="w-full rounded-xl border-2 border-line px-4 py-3 text-base bg-bg" />
+              <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Total Bill Amount (৳)</label>
+              <input type="number" value={form.totalAmount || ""} onChange={e => setForm(f => ({ ...f, totalAmount: Number(e.target.value) }))} placeholder="Amount" required className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none" />
             </div>
             <div>
-              <label className="text-sm font-semibold text-muted block mb-1">Split Mode</label>
-              <select value={form.splitMode} onChange={e => setForm(f => ({ ...f, splitMode: e.target.value }))} className="w-full rounded-xl border-2 border-line px-4 py-3 text-base bg-bg">
+              <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Cost Allocation Mode</label>
+              <select value={form.splitMode} onChange={e => setForm(f => ({ ...f, splitMode: e.target.value }))} className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none">
                 <option value="EQUAL">Equal Split</option>
-                <option value="CUSTOM">Custom</option>
+                <option value="CUSTOM">Custom Allocation</option>
               </select>
             </div>
           </div>
-          <button type="submit" disabled={saving} className="rounded-full bg-accent text-ink px-6 py-3 font-semibold hover:bg-ink hover:text-board disabled:opacity-50">
-            {saving ? "Saving…" : "Create Utility Bill"}
+          <button type="submit" disabled={saving} className="cursor-pointer rounded-full bg-[#191C19] text-[#FAF8F5] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider hover:bg-black disabled:opacity-50 transition-all shadow-2xs">
+            {saving ? "Recording…" : "Save Utility Bill"}
           </button>
         </form>
       )}
 
       {loading ? (
-        <div className="space-y-4">{[1,2,3].map(i => <div key={i} className="skeleton h-20 rounded-[22px]" />)}</div>
+        <div className="space-y-4">{[1,2,3].map(i => <div key={i} className="h-20 rounded-2xl border border-[#E6E1D8] bg-white animate-pulse" />)}</div>
       ) : bills.length === 0 ? (
-        <div className="rounded-[22px] bg-board p-6 border-2 border-ink shadow-[4px_4px_0_var(--ink)]">
-          <p className="text-muted">No utility bills recorded yet. Create a bill to split among tenants.</p>
+        <div className="rounded-2xl border border-[#E6E1D8] bg-white p-8 sm:p-12 text-center shadow-2xs">
+          <p className="text-sm text-[#586058]">No utility bills recorded yet. Create a bill to split among tenants.</p>
         </div>
       ) : (
         <div className="space-y-4">
           {bills.map(b => (
-            <div key={b.id} className="rounded-[22px] bg-board p-5 border-2 border-ink shadow-[4px_4px_0_var(--ink)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div key={b.id} className="rounded-2xl border border-[#E6E1D8] bg-white p-6 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all hover:border-[#191C19]/30">
               <div>
-                <div className="flex items-center gap-2">
-                  <span className="font-bold text-lg">{b.type} — {b.period}</span>
-                  <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${b.status === "PAID" ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"}`}>
+                <div className="flex items-center gap-2.5">
+                  <span className="font-display text-lg sm:text-xl font-normal text-[#191C19]">{b.type} — {b.period}</span>
+                  <span className={`text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${b.status === "PAID" ? "border-[#4E6051]/30 bg-[#4E6051]/10 text-[#4E6051]" : "border-[#F5C2B8] bg-[#FDF2F0] text-[#C2361C]"}`}>
                     {b.status}
                   </span>
                 </div>
-                <p className="text-sm text-muted mt-1">Amount: ৳{b.totalAmount.toLocaleString()} · Split: {b.splitMode}</p>
+                <p className="text-xs text-[#586058] mt-1">Amount: <span className="font-semibold text-[#191C19]">৳{b.totalAmount.toLocaleString()}</span> · Allocation: {b.splitMode}</p>
               </div>
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => handleToggleStatus(b.id, b.status)}
-                  className={`rounded-full border-2 border-ink px-3 py-1.5 text-xs font-bold transition-colors ${
+                  className={`cursor-pointer rounded-full border px-4 py-1.5 text-xs font-semibold uppercase tracking-wider transition-all shadow-2xs ${
                     b.status === "PAID"
-                      ? "bg-green-100 text-green-800 hover:bg-green-200"
-                      : "hover:bg-ink hover:text-board"
+                      ? "border-[#E6E1D8] bg-[#FAF8F5] text-[#586058] hover:border-[#191C19]"
+                      : "border-[#191C19] bg-[#191C19] text-[#FAF8F5] hover:bg-black"
                   }`}
                 >
                   {b.status === "PAID" ? "Mark Unpaid" : "Mark Paid"}
                 </button>
                 <button
                   onClick={() => handleDeleteBill(b.id)}
-                  className="rounded-full border-2 border-ink px-3 py-1.5 text-xs font-semibold text-accent-deep hover:bg-accent-deep hover:text-board transition-colors flex items-center gap-1"
+                  className="cursor-pointer rounded-full border border-[#E6E1D8] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#C2361C] hover:border-[#F5C2B8] hover:bg-[#FDF2F0] transition-all flex items-center gap-1 shadow-2xs"
                   title="Delete Utility Bill"
                 >
                   <Trash2 className="size-3" /> Delete

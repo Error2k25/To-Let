@@ -7,8 +7,8 @@ import { useId, useState } from "react";
 export type SelectOption = { value: string; label: string };
 
 /**
- * Sign-styled replacement for <select>: a combobox button + listbox (WAI-ARIA select-only pattern).
- * Writes a hidden input when `name` is set, so it works inside plain forms and FormData.
+ * Architectural dropdown listbox adhering to the Northline Atelier design language.
+ * WAI-ARIA select-only pattern with custom hairline geometry.
  */
 export function Select({
   options,
@@ -29,9 +29,7 @@ export function Select({
   name?: string;
   id?: string;
   placeholder?: string;
-  /** Trigger look; the chevron and layout are added here. */
   className?: string;
-  /** Position/width of the open list. */
   panelClassName?: string;
   "aria-label"?: string;
   "aria-labelledby"?: string;
@@ -73,7 +71,7 @@ export function Select({
       pick(active);
     } else if (e.key === "Escape") {
       e.preventDefault();
-      e.stopPropagation(); // close the list, not the surrounding modal
+      e.stopPropagation();
       setOpen(false);
     } else if (e.key === "Tab") setOpen(false);
   }
@@ -92,10 +90,12 @@ export function Select({
         {...aria}
         onClick={() => (open ? setOpen(false) : show())}
         onKeyDown={onKeyDown}
-        className={`flex w-full items-center justify-between gap-2 text-left ${className}`}
+        className={`flex w-full items-center justify-between gap-2 text-left font-medium transition-colors ${className}`}
       >
-        <span className={`truncate ${selected < 0 ? "text-muted" : ""}`}>{selected < 0 ? placeholder : options[selected].label}</span>
-        <ChevronDown aria-hidden className={`size-5 shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+        <span className={`truncate text-sm sm:text-base ${selected < 0 ? "text-[#889088]" : "text-[#191C19]"}`}>
+          {selected < 0 ? placeholder : options[selected].label}
+        </span>
+        <ChevronDown aria-hidden className={`size-4 text-[#586058] shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
       </button>
       <AnimatePresence>
         {open && (
@@ -104,11 +104,11 @@ export function Select({
             role="listbox"
             aria-label={aria["aria-label"]}
             aria-labelledby={aria["aria-labelledby"]}
-            initial={{ opacity: 0, y: -6, scale: 0.98 }}
+            initial={{ opacity: 0, y: -4, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -6, scale: 0.98 }}
-            transition={{ duration: 0.16 }}
-            className={`absolute top-full z-40 mt-2 max-h-[min(20rem,60dvh)] origin-top overflow-y-auto rounded-[20px] border-2 border-ink bg-board p-1.5 text-ink shadow-[5px_5px_0_var(--ink)] ${panelClassName}`}
+            exit={{ opacity: 0, y: -4, scale: 0.98 }}
+            transition={{ duration: 0.18, ease: "easeOut" }}
+            className={`absolute top-full z-40 mt-2 max-h-[min(20rem,60dvh)] origin-top overflow-y-auto rounded-2xl border border-[#E6E1D8] bg-white p-1.5 text-[#191C19] shadow-[0_16px_40px_rgba(25,28,25,0.12)] ${panelClassName}`}
           >
             {options.map((o, i) => (
               <li
@@ -116,14 +116,15 @@ export function Select({
                 id={`${listId}-${i}`}
                 role="option"
                 aria-selected={i === selected}
-                // Keep focus on the button so blur doesn't close the list before the click lands.
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => pick(i)}
                 onMouseEnter={() => setActive(i)}
-                className={`flex min-h-12 cursor-pointer items-center gap-2 rounded-[14px] px-3 text-base sm:gap-3 sm:px-4 ${i === active ? "bg-surface" : ""} ${i === selected ? "font-bold" : "font-normal"}`}
+                className={`flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-xl px-3.5 text-xs sm:text-sm transition-colors ${
+                  i === active ? "bg-[#FAF8F5]" : ""
+                } ${i === selected ? "font-semibold text-[#191C19]" : "text-[#586058]"}`}
               >
-                <span className="flex-1">{o.label}</span>
-                {i === selected && <Check aria-hidden className="size-5" />}
+                <span className="truncate">{o.label}</span>
+                {i === selected && <Check aria-hidden className="size-4 text-[#4E6051] shrink-0" />}
               </li>
             ))}
           </motion.ul>

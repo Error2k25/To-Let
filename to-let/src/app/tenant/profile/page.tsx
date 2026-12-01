@@ -80,119 +80,137 @@ export default function TenantProfile() {
 
   return (
     <section>
-      <div className="mb-8 flex items-center justify-between gap-4">
-        <h1 className="type-sign text-[clamp(1.9rem,4vw,3.5rem)]">My Profile</h1>
+      <div className="mb-8 sm:mb-10">
+        <span className="text-[10px] font-semibold tracking-[0.24em] uppercase text-[#889088] block mb-1">
+          RESIDENTIAL CREDENTIALS & SECURITY
+        </span>
+        <h1 className="font-display text-3xl sm:text-4xl font-normal text-[#191C19] tracking-tight">
+          Resident Profile & Security
+        </h1>
+        <p className="text-[#586058] text-xs sm:text-sm mt-1">
+          Manage personal verification details, residential contact number, and account credentials.
+        </p>
       </div>
 
       {loading ? (
-        <div className="skeleton h-64 max-w-4xl rounded-[22px]" />
+        <div className="h-64 max-w-4xl rounded-2xl border border-[#E6E1D8] bg-white animate-pulse" />
       ) : (
         <div className="grid gap-8 lg:grid-cols-2 max-w-4xl">
-        <div className="rounded-[22px] bg-board p-6 border-2 border-ink shadow-[4px_4px_0_var(--ink)] space-y-4">
-          <h2 className="text-xl font-bold">Personal Information</h2>
-          <form onSubmit={handleUpdateProfile} className="space-y-4">
+          <div className="rounded-2xl border border-[#E6E1D8] bg-white p-6 sm:p-8 shadow-2xs space-y-4">
             <div>
-              <label className="text-sm font-semibold text-muted block mb-1">Email (Read Only)</label>
-              <input
-                value={profile?.email || ""}
-                disabled
-                className="w-full rounded-xl border-2 border-line px-4 py-3 text-base bg-surface text-muted cursor-not-allowed"
-              />
-            </div>
-
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <label className="text-sm font-semibold text-muted block mb-1">First Name</label>
-                <input
-                  value={editForm.firstName}
-                  onChange={(e) => setEditForm((f) => ({ ...f, firstName: e.target.value }))}
-                  required
-                  className="w-full rounded-xl border-2 border-line px-4 py-3 text-base bg-bg"
-                />
-              </div>
-              <div>
-                <label className="text-sm font-semibold text-muted block mb-1">Last Name</label>
-                <input
-                  value={editForm.lastName}
-                  onChange={(e) => setEditForm((f) => ({ ...f, lastName: e.target.value }))}
-                  required
-                  className="w-full rounded-xl border-2 border-line px-4 py-3 text-base bg-bg"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="text-sm font-semibold text-muted block mb-1">Phone Number</label>
-              <input
-                value={editForm.phone}
-                onChange={(e) => setEditForm((f) => ({ ...f, phone: e.target.value }))}
-                required
-                className="w-full rounded-xl border-2 border-line px-4 py-3 text-base bg-bg"
-              />
-            </div>
-
-            <div>
-              <label className="text-sm font-semibold text-muted block mb-1">Account Role</label>
-              <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-accent/20 text-accent-deep">
-                {profile?.role || "TENANT"}
+              <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#889088] block mb-1">
+                CONTACT INFORMATION
               </span>
+              <h2 className="font-display text-xl sm:text-2xl font-normal text-[#191C19]">Personal Details</h2>
             </div>
+            <form onSubmit={handleUpdateProfile} className="space-y-4">
+              <div>
+                <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Email (Read Only)</label>
+                <input
+                  value={profile?.email || ""}
+                  disabled
+                  className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#889088] cursor-not-allowed"
+                />
+              </div>
 
-            <button
-              type="submit"
-              disabled={savingProfile}
-              className="rounded-full bg-accent text-ink px-6 py-3 font-semibold hover:bg-ink hover:text-board disabled:opacity-50 transition-colors"
-            >
-              {savingProfile ? "Saving…" : "Update Profile"}
-            </button>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">First Name</label>
+                  <input
+                    value={editForm.firstName}
+                    onChange={(e) => setEditForm((f) => ({ ...f, firstName: e.target.value }))}
+                    required
+                    className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Last Name</label>
+                  <input
+                    value={editForm.lastName}
+                    onChange={(e) => setEditForm((f) => ({ ...f, lastName: e.target.value }))}
+                    required
+                    className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
+                  />
+                </div>
+              </div>
 
-            {profileMsg && (
-              <p className="text-sm font-semibold text-accent-deep">{profileMsg}</p>
-            )}
-          </form>
-        </div>
+              <div>
+                <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Phone Number</label>
+                <input
+                  value={editForm.phone}
+                  onChange={(e) => setEditForm((f) => ({ ...f, phone: e.target.value }))}
+                  required
+                  className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
+                />
+              </div>
 
-        <div className="rounded-[22px] bg-board p-6 border-2 border-ink shadow-[4px_4px_0_var(--ink)] space-y-4">
-          <h2 className="text-xl font-bold">Security & Password</h2>
-          <form onSubmit={handleChangePassword} className="space-y-4">
+              <div>
+                <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Account Role</label>
+                <span className="inline-block px-3 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-[#FAF8F5] border border-[#E6E1D8] text-[#586058]">
+                  {profile?.role || "TENANT"}
+                </span>
+              </div>
+
+              <button
+                type="submit"
+                disabled={savingProfile}
+                className="cursor-pointer rounded-full bg-[#191C19] text-[#FAF8F5] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider hover:bg-black disabled:opacity-50 transition-all shadow-2xs"
+              >
+                {savingProfile ? "Saving…" : "Update Profile"}
+              </button>
+
+              {profileMsg && (
+                <p className="text-xs font-medium text-[#4E6051] mt-2">{profileMsg}</p>
+              )}
+            </form>
+          </div>
+
+          <div className="rounded-2xl border border-[#E6E1D8] bg-white p-6 sm:p-8 shadow-2xs space-y-4">
             <div>
-              <label className="text-sm font-semibold text-muted block mb-1">Current Password</label>
-              <input
-                type="password"
-                value={pwForm.currentPassword}
-                onChange={(e) => setPwForm((f) => ({ ...f, currentPassword: e.target.value }))}
-                required
-                className="w-full rounded-xl border-2 border-line px-4 py-3 text-base bg-bg"
-              />
+              <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#889088] block mb-1">
+                ACCESS PASSKEY
+              </span>
+              <h2 className="font-display text-xl sm:text-2xl font-normal text-[#191C19]">Security & Password</h2>
             </div>
+            <form onSubmit={handleChangePassword} className="space-y-4">
+              <div>
+                <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Current Password</label>
+                <input
+                  type="password"
+                  value={pwForm.currentPassword}
+                  onChange={(e) => setPwForm((f) => ({ ...f, currentPassword: e.target.value }))}
+                  required
+                  className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
+                />
+              </div>
 
-            <div>
-              <label className="text-sm font-semibold text-muted block mb-1">New Password</label>
-              <input
-                type="password"
-                value={pwForm.newPassword}
-                onChange={(e) => setPwForm((f) => ({ ...f, newPassword: e.target.value }))}
-                required
-                minLength={6}
-                placeholder="At least 6 characters"
-                className="w-full rounded-xl border-2 border-line px-4 py-3 text-base bg-bg"
-              />
-            </div>
+              <div>
+                <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">New Password</label>
+                <input
+                  type="password"
+                  value={pwForm.newPassword}
+                  onChange={(e) => setPwForm((f) => ({ ...f, newPassword: e.target.value }))}
+                  required
+                  minLength={6}
+                  placeholder="At least 6 characters"
+                  className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
+                />
+              </div>
 
-            <button
-              type="submit"
-              disabled={changingPw}
-              className="rounded-full border-2 border-ink px-6 py-3 font-semibold hover:bg-ink hover:text-board disabled:opacity-50 transition-colors"
-            >
-              {changingPw ? "Changing…" : "Change Password"}
-            </button>
+              <button
+                type="submit"
+                disabled={changingPw}
+                className="cursor-pointer rounded-full border border-[#E6E1D8] bg-white px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#191C19] hover:border-[#191C19] disabled:opacity-50 transition-all shadow-2xs"
+              >
+                {changingPw ? "Changing…" : "Change Password"}
+              </button>
 
-            {pwMsg && (
-              <p className="text-sm font-semibold text-accent-deep">{pwMsg}</p>
-            )}
-          </form>
+              {pwMsg && (
+                <p className="text-xs font-medium text-[#4E6051] mt-2">{pwMsg}</p>
+              )}
+            </form>
+          </div>
         </div>
-      </div>
       )}
     </section>
   );

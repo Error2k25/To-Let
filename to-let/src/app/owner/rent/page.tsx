@@ -137,50 +137,60 @@ export default function OwnerRent() {
     }
   }
 
-  const statusColor: Record<string, string> = {
-    PAID: "bg-green-100 text-green-800",
-    PARTIAL: "bg-yellow-100 text-yellow-800",
-    UNPAID: "bg-red-100 text-red-800",
+  const statusBadgeStyle: Record<string, string> = {
+    PAID: "border-[#4E6051]/30 bg-[#4E6051]/10 text-[#4E6051]",
+    PARTIAL: "border-[#A46944]/30 bg-[#A46944]/10 text-[#A46944]",
+    UNPAID: "border-[#F5C2B8] bg-[#FDF2F0] text-[#C2361C]",
   };
 
   return (
     <section>
-      <div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="mb-8 sm:mb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="type-sign text-[clamp(1.9rem,4vw,3.5rem)]">Rent Management</h1>
-          <p className="text-muted text-sm mt-1">
+          <span className="text-[10px] font-semibold tracking-[0.24em] uppercase text-[#889088] block mb-1">
+            TREASURY & INVOICING
+          </span>
+          <h1 className="font-display text-3xl sm:text-4xl font-normal text-[#191C19] tracking-tight">
+            Rent Ledger & Invoicing
+          </h1>
+          <p className="text-[#586058] text-xs sm:text-sm mt-1">
             Track rent collections, monthly dues, and view digital tenant receipts.
           </p>
         </div>
         <button
           onClick={() => setShowGenerateModal(true)}
-          className="rounded-full bg-accent text-ink px-5 py-2.5 text-sm font-semibold hover:bg-ink hover:text-board transition-colors flex items-center gap-2 self-start sm:self-auto"
+          className="cursor-pointer rounded-full bg-[#191C19] text-[#FAF8F5] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider hover:bg-black transition-all shadow-2xs flex items-center gap-2 self-start sm:self-auto"
         >
-          <Plus className="size-4" /> Generate Rent Bill
+          <Plus className="size-3.5" /> Generate Rent Bill
         </button>
       </div>
 
       {showGenerateModal && (
-        <div className="mb-8 rounded-[22px] bg-board p-6 border-2 border-ink shadow-[4px_4px_0_var(--ink)]">
-          <div className="flex items-center justify-between mb-4 pb-2 border-b border-line">
-            <h2 className="text-lg font-bold">Generate Monthly Rent Bill</h2>
+        <div className="mb-8 rounded-2xl border border-[#E6E1D8] bg-white p-6 sm:p-8 shadow-2xs">
+          <div className="flex items-center justify-between mb-5 pb-3 border-b border-[#E6E1D8]">
+            <div>
+              <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#889088] block mb-1">
+                DISPATCH INVOICE
+              </span>
+              <h2 className="font-display text-xl sm:text-2xl font-normal text-[#191C19]">Generate Monthly Rent Bill</h2>
+            </div>
             <button
               onClick={() => setShowGenerateModal(false)}
-              className="p-1 hover:bg-surface rounded-full transition-colors"
+              className="cursor-pointer p-1.5 hover:bg-[#FAF8F5] rounded-full text-[#586058] transition-colors"
             >
               <X className="size-5" />
             </button>
           </div>
-          <form onSubmit={handleGenerateRent} className="space-y-4">
+          <form onSubmit={handleGenerateRent} className="space-y-4 text-xs">
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
               <div>
-                <label className="text-xs font-semibold text-muted block mb-1">Unit</label>
+                <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Residence Unit</label>
                 {units.length > 0 ? (
                   <select
                     value={form.unitId}
                     onChange={(e) => handleUnitChange(e.target.value)}
                     required
-                    className="w-full rounded-xl border border-line px-3 py-2 bg-bg text-sm font-medium"
+                    className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
                   >
                     {units.map((u) => (
                       <option key={u.id} value={u.id}>
@@ -195,11 +205,11 @@ export default function OwnerRent() {
                       onChange={(e) => setForm((f) => ({ ...f, unitId: e.target.value }))}
                       placeholder="e.g. Unit 1A or Flat 101"
                       required
-                      className="w-full rounded-xl border border-line px-3 py-2 bg-bg text-sm font-medium"
+                      className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
                     />
-                    <p className="text-[11px] text-muted mt-1">
-                      Enter a unit number to auto-provision it, or{" "}
-                      <a href="/owner/buildings" className="text-accent underline font-medium">
+                    <p className="text-[11px] text-[#889088] mt-1">
+                      Enter a unit number to auto-provision, or{" "}
+                      <a href="/owner/buildings" className="text-[#191C19] underline font-medium">
                         create in Buildings
                       </a>
                       .
@@ -208,50 +218,50 @@ export default function OwnerRent() {
                 )}
               </div>
               <div>
-                <label className="text-xs font-semibold text-muted block mb-1">Billing Month</label>
+                <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Billing Month</label>
                 <input
                   type="month"
                   value={form.month}
                   onChange={(e) => setForm((f) => ({ ...f, month: e.target.value }))}
                   required
-                  className="w-full rounded-xl border border-line px-3 py-2 bg-bg text-sm"
+                  className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
-                <label className="text-xs font-semibold text-muted block mb-1">Amount (৳)</label>
+                <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Amount (৳)</label>
                 <input
                   type="number"
                   value={form.amount}
                   onChange={(e) => setForm((f) => ({ ...f, amount: Number(e.target.value) }))}
                   required
                   min={1}
-                  className="w-full rounded-xl border border-line px-3 py-2 bg-bg text-sm"
+                  className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
-                <label className="text-xs font-semibold text-muted block mb-1">Due Date (Optional)</label>
+                <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Due Date (Optional)</label>
                 <input
                   type="date"
                   value={form.dueDate}
                   onChange={(e) => setForm((f) => ({ ...f, dueDate: e.target.value }))}
-                  className="w-full rounded-xl border border-line px-3 py-2 bg-bg text-sm"
+                  className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
-            <div className="flex justify-end gap-3 pt-2">
+            <div className="flex justify-end gap-3 pt-3">
               <button
                 type="button"
                 onClick={() => setShowGenerateModal(false)}
-                className="rounded-full border border-line px-4 py-2 text-sm font-semibold hover:bg-surface"
+                className="cursor-pointer rounded-full border border-[#E6E1D8] px-5 py-2 text-xs font-semibold uppercase tracking-wider text-[#586058] hover:bg-[#FAF8F5]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="rounded-full bg-accent text-ink px-6 py-2 text-sm font-semibold hover:bg-ink hover:text-board disabled:opacity-50"
+                className="cursor-pointer rounded-full bg-[#191C19] text-[#FAF8F5] px-6 py-2 text-xs font-semibold uppercase tracking-wider hover:bg-black disabled:opacity-50 transition-all shadow-2xs"
               >
-                {submitting ? "Generating..." : "Generate Bill"}
+                {submitting ? "Generating…" : "Generate Bill"}
               </button>
             </div>
           </form>
@@ -259,29 +269,29 @@ export default function OwnerRent() {
       )}
 
       {loading ? (
-        <div className="space-y-4">{[1,2,3].map(i => <div key={i} className="skeleton h-20 rounded-[22px]" />)}</div>
+        <div className="space-y-4">{[1,2,3].map(i => <div key={i} className="h-20 rounded-2xl border border-[#E6E1D8] bg-white animate-pulse" />)}</div>
       ) : records.length === 0 ? (
-        <div className="rounded-[22px] bg-board p-6 border-2 border-ink shadow-[4px_4px_0_var(--ink)]">
-          <p className="text-muted">No rent records generated yet. Records are generated when tenancies are active.</p>
+        <div className="rounded-2xl border border-[#E6E1D8] bg-white p-8 sm:p-12 text-center shadow-2xs">
+          <p className="text-sm text-[#586058]">No rent records generated yet. Records are generated when tenancies are active.</p>
         </div>
       ) : (
         <div className="space-y-4">
           {records.map(r => (
-            <div key={r.id} className="rounded-[22px] bg-board p-5 border-2 border-ink shadow-[4px_4px_0_var(--ink)] flex items-center justify-between gap-4">
+            <div key={r.id} className="rounded-2xl border border-[#E6E1D8] bg-white p-6 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all hover:border-[#191C19]/30">
               <div>
-                <div className="flex items-center gap-2">
-                  <span className="font-bold text-lg">Month: {r.month}</span>
-                  <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${statusColor[r.status] ?? "bg-surface text-ink"}`}>
+                <div className="flex items-center gap-2.5">
+                  <span className="font-display text-lg sm:text-xl font-normal text-[#191C19]">Month: {r.month}</span>
+                  <span className={`text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${statusBadgeStyle[r.status] ?? "border-[#E6E1D8] bg-[#FAF8F5] text-[#586058]"}`}>
                     {r.status}
                   </span>
                 </div>
-                <p className="text-sm text-muted mt-1">
-                  Unit: <span className="font-semibold text-ink">{r.unitNumber || `Unit (${r.unitId.slice(0, 6)})`}</span>
-                  {r.tenantName && <span> · Tenant: <span className="font-medium text-ink">{r.tenantName}</span></span>}
+                <p className="text-xs text-[#586058] mt-1">
+                  Unit: <span className="font-semibold text-[#191C19]">{r.unitNumber || `Unit (${r.unitId.slice(0, 6)})`}</span>
+                  {r.tenantName && <span> · Tenant: <span className="font-medium text-[#191C19]">{r.tenantName}</span></span>}
                   {" · "}
-                  Amount: ৳{r.amount.toLocaleString()} · Paid: ৳{(r.paidAmount || 0).toLocaleString()}
+                  Amount: <span className="font-semibold text-[#191C19]">৳{r.amount.toLocaleString()}</span> · Paid: <span className="font-medium text-[#4E6051]">৳{(r.paidAmount || 0).toLocaleString()}</span>
                 </p>
-                {r.dueDate && <p className="text-xs text-muted">Due: {new Date(r.dueDate).toLocaleDateString()}</p>}
+                {r.dueDate && <p className="text-[11px] text-[#889088] mt-1">Due Date: {new Date(r.dueDate).toLocaleDateString()}</p>}
               </div>
               <div className="flex items-center gap-2">
                 {r.status === "PAID" ? (
@@ -298,18 +308,21 @@ export default function OwnerRent() {
                         period: r.month,
                       })
                     }
-                    className="rounded-full border-2 border-ink px-3 py-1.5 text-xs font-bold hover:bg-ink hover:text-board transition-colors flex items-center gap-1.5"
+                    className="cursor-pointer rounded-full border border-[#E6E1D8] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#191C19] hover:border-[#191C19] transition-all flex items-center gap-1.5 shadow-2xs"
                   >
-                    <Receipt className="size-3.5" /> Receipt
+                    <Receipt className="size-3.5" /> View Receipt
                   </button>
                 ) : (
-                  <button onClick={() => handleStatusChange(r.id, "PAID")} className="text-xs font-semibold rounded-full border-2 border-ink px-3 py-1.5 hover:bg-ink hover:text-board">
+                  <button
+                    onClick={() => handleStatusChange(r.id, "PAID")}
+                    className="cursor-pointer text-xs font-semibold uppercase tracking-wider rounded-full bg-[#191C19] text-[#FAF8F5] px-4 py-1.5 hover:bg-black transition-all shadow-2xs"
+                  >
                     Mark Paid
                   </button>
                 )}
                 <button
                   onClick={() => handleDeleteRent(r.id)}
-                  className="rounded-full border-2 border-ink px-3 py-1.5 text-xs font-semibold text-accent-deep hover:bg-accent-deep hover:text-board transition-colors flex items-center gap-1"
+                  className="cursor-pointer rounded-full border border-[#E6E1D8] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#C2361C] hover:border-[#F5C2B8] hover:bg-[#FDF2F0] transition-all flex items-center gap-1 shadow-2xs"
                   title="Delete Rent Bill"
                 >
                   <Trash2 className="size-3" /> Delete

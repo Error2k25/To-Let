@@ -1,10 +1,33 @@
-/** Shared title block for content pages. */
-export function PageHeader({ title, intro, children }: { title: string; intro?: React.ReactNode; children?: React.ReactNode }) {
+/** Shared architectural title block for editorial content pages. */
+export function PageHeader({
+  title,
+  intro,
+  eyebrow,
+  children,
+}: {
+  title: string;
+  intro?: React.ReactNode;
+  eyebrow?: string;
+  children?: React.ReactNode;
+}) {
   return (
-    <header className="px-4 pt-6 pb-6 sm:pb-8 sm:px-8 sm:pt-12 xl:px-12">
-      <h1 className="type-sign max-w-[18ch] text-[clamp(2.2rem,6vw,5rem)]">{title}</h1>
-      {intro && <p className="mt-3 max-w-[60ch] text-base leading-relaxed sm:mt-4 sm:text-lg text-muted">{intro}</p>}
-      {children}
+    <header className="px-4 pt-8 pb-6 sm:pb-10 sm:px-8 sm:pt-14 xl:px-12">
+      <div className="max-w-3xl">
+        {eyebrow && (
+          <span className="text-[10px] font-semibold tracking-[0.24em] uppercase text-[#889088] block mb-2">
+            {eyebrow}
+          </span>
+        )}
+        <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-normal text-[#191C19] tracking-tight">
+          {title}
+        </h1>
+        {intro && (
+          <p className="mt-3.5 max-w-[62ch] text-xs sm:text-sm md:text-base leading-relaxed text-[#586058] font-normal">
+            {intro}
+          </p>
+        )}
+        {children}
+      </div>
     </header>
   );
 }

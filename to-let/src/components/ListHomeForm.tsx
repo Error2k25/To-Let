@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
+import { CheckCircle } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { categories, neighborhoods } from "@/lib/data";
@@ -8,7 +9,6 @@ import { useStored } from "@/lib/storage";
 import { isBdMobile, isEmail, validate } from "@/lib/validate";
 import { clearOnEdit, FormField, inputClass } from "./FormField";
 import { Select } from "./Select";
-import { Sign } from "./Sign";
 
 type Request = Record<string, string> & { sentAt: string };
 const NO_REQUESTS: Request[] = [];
@@ -46,86 +46,109 @@ export function ListHomeForm() {
   return (
     <AnimatePresence mode="wait">
       {sent ? (
-        <motion.div key="sent" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex flex-col items-start gap-4 sm:gap-6 rounded-[22px] bg-board p-6 sm:p-8">
-          <motion.div initial={{ scale: 2.2, rotate: -16, opacity: 0 }} animate={{ scale: 1, rotate: -3, opacity: 1 }} transition={{ type: "spring", stiffness: 420, damping: 18 }}>
-            <Sign>
-              <p className="type-sign text-4xl sm:text-5xl">Request sent</p>
-            </Sign>
-          </motion.div>
-          <p className="max-w-[48ch] text-base sm:text-lg">
-            Thanks, {sent.name.split(" ")[0]}. We&rsquo;ll call {sent.phone} within two working days to arrange a visit to your home in {sent.area}.
+        <motion.div
+          key="sent"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="flex flex-col items-start gap-5 rounded-2xl sm:rounded-3xl border border-[#E6E1D8] bg-white p-6 sm:p-10 shadow-xs"
+        >
+          <div className="flex items-center gap-2 rounded-full bg-[#4E6051]/10 px-3 py-1 text-xs font-semibold text-[#4E6051] uppercase tracking-wider">
+            <CheckCircle className="size-3.5" /> Request Submitted
+          </div>
+          <h3 className="font-display text-2xl sm:text-3xl font-normal text-[#191C19]">
+            We look forward to speaking, {sent.name.split(" ")[0]}.
+          </h3>
+          <p className="max-w-[48ch] text-xs sm:text-sm text-[#586058] leading-relaxed">
+            Our residential curation desk will contact <strong className="text-[#191C19]">{sent.phone}</strong> within two business days to arrange the spatial inspection and photography of your residence in {sent.area}.
           </p>
-          <p className="text-sm text-muted">This is a demo: your request is saved on this device only and nobody will call.</p>
-          <button onClick={() => setSent(null)} className="rounded-full border-2 border-ink px-5 py-2.5 font-semibold hover:bg-ink hover:text-board">
-            List another home
+          <p className="text-[11px] text-[#889088] font-mono">
+            Demo notice: Submission recorded locally on this device.
+          </p>
+          <button
+            onClick={() => setSent(null)}
+            className="rounded-full border border-[#E6E1D8] bg-white px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#191C19] hover:border-[#191C19] transition-all"
+          >
+            Submit Another Residence
           </button>
         </motion.div>
       ) : (
-        <motion.form key="form" exit={{ opacity: 0 }} onSubmit={submit} noValidate onChange={clearOnEdit(setErrors)} className="grid grid-cols-1 gap-5 rounded-[22px] bg-board p-4 sm:grid-cols-2 sm:p-8">
-          <FormField id="name" label="Your name" error={errors.name}>
-            <input id="name" name="name" autoComplete="name" maxLength={80} className={inputClass} {...err("name")} />
+        <motion.form
+          key="form"
+          exit={{ opacity: 0 }}
+          onSubmit={submit}
+          noValidate
+          onChange={clearOnEdit(setErrors)}
+          className="grid grid-cols-1 gap-5 rounded-2xl sm:rounded-3xl border border-[#E6E1D8] bg-white p-6 sm:p-10 shadow-xs sm:grid-cols-2"
+        >
+          <FormField id="name" label="Full Name" error={errors.name}>
+            <input id="name" name="name" autoComplete="name" maxLength={80} placeholder="e.g. Tariq Rahman" className={inputClass} {...err("name")} />
           </FormField>
-          <FormField id="phone" label="Mobile number" error={errors.phone}>
-            <input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="01712-345678" maxLength={20} className={inputClass} {...err("phone")} />
+          <FormField id="phone" label="Mobile Number" error={errors.phone}>
+            <input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="017XX-XXXXXX" maxLength={20} className={inputClass} {...err("phone")} />
           </FormField>
-          <FormField id="email" label="Email" hint="optional" error={errors.email}>
-            <input id="email" name="email" type="email" autoComplete="email" maxLength={120} className={inputClass} {...err("email")} />
+          <FormField id="email" label="Email Address" hint="optional" error={errors.email}>
+            <input id="email" name="email" type="email" autoComplete="email" placeholder="tariq@example.com" maxLength={120} className={inputClass} {...err("email")} />
           </FormField>
-          <FormField id="area" label="Neighborhood" error={errors.area}>
+          <FormField id="area" label="Enclave / District" error={errors.area}>
             <Select
               id="area"
               name="area"
-              placeholder="Choose an area"
+              placeholder="Select neighborhood"
               options={[...neighborhoods.map((n) => n.name), "Somewhere else in Dhaka"].map((v) => ({ value: v, label: v }))}
               onChange={() => setErrors((prev) => Object.fromEntries(Object.entries(prev).filter(([k]) => k !== "area")))}
               className={inputClass}
+              panelClassName="w-full"
               {...err("area")}
             />
           </FormField>
-          <FormField id="type" label="Type of home">
+          <FormField id="type" label="Residence Type">
             <Select
               id="type"
               name="type"
               options={categories.filter((c) => c.id !== "all").map((c) => ({ value: c.label.replace(/s$/, ""), label: c.label.replace(/s$/, "") }))}
               className={inputClass}
+              panelClassName="w-full"
             />
           </FormField>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 gap-3">
             <FormField id="beds" label="Bedrooms">
-              <Select id="beds" name="beds" defaultValue="3" options={[1, 2, 3, 4, 5, 6].map((b) => ({ value: String(b), label: String(b) }))} className={inputClass} />
+              <Select id="beds" name="beds" defaultValue="3" options={[1, 2, 3, 4, 5, 6].map((b) => ({ value: String(b), label: `${b} Beds` }))} className={inputClass} panelClassName="w-full" />
             </FormField>
-            <FormField id="rent" label="Rent (৳/month)" error={errors.rent}>
-              <input id="rent" name="rent" type="number" inputMode="numeric" min={5000} step={1000} placeholder="85000" className={inputClass} {...err("rent")} />
-            </FormField>
-          </div>
-          <div className="sm:col-span-2">
-            <FormField id="notes" label="Anything we should know?" hint="optional">
-              <textarea id="notes" name="notes" rows={3} maxLength={1000} placeholder="Floor, lift, parking, generator, when it's free…" className={inputClass} />
+            <FormField id="rent" label="Target Rent (৳)" error={errors.rent}>
+              <input id="rent" name="rent" type="number" inputMode="numeric" min={5000} step={1000} placeholder="85,000" className={inputClass} {...err("rent")} />
             </FormField>
           </div>
           <div className="sm:col-span-2">
-            <label className="flex items-start gap-3 text-sm">
-              <input id="consent" name="consent" type="checkbox" className="mt-0.5 size-5 accent-ink" {...err("consent")} />
+            <FormField id="notes" label="Spatial Features & Remarks" hint="optional">
+              <textarea id="notes" name="notes" rows={3} maxLength={1000} placeholder="Floor level, backup generator, dedicated parking, availability window..." className={inputClass} />
+            </FormField>
+          </div>
+          <div className="sm:col-span-2">
+            <label className="flex items-start gap-3 text-xs text-[#586058] cursor-pointer">
+              <input id="consent" name="consent" type="checkbox" className="mt-0.5 size-4 rounded border-[#E6E1D8] accent-[#191C19]" {...err("consent")} />
               <span>
                 I agree to the{" "}
-                <Link href="/terms" className="font-semibold underline">
-                  terms
+                <Link href="/terms" className="font-semibold text-[#191C19] underline underline-offset-2">
+                  terms of representation
                 </Link>{" "}
-                and to Tolet contacting me about this home, as described in the{" "}
-                <Link href="/privacy" className="font-semibold underline">
-                  privacy policy
+                and authorize Tolet Atelier to initiate confidential communication regarding this residence under our{" "}
+                <Link href="/privacy" className="font-semibold text-[#191C19] underline underline-offset-2">
+                  privacy covenant
                 </Link>
                 .
               </span>
             </label>
             {errors.consent && (
-              <p id="consent-error" role="alert" className="mt-1.5 text-sm font-semibold text-accent-deep">
+              <p id="consent-error" role="alert" className="mt-1.5 text-xs font-medium text-[#C2361C]">
                 {errors.consent}
               </p>
             )}
           </div>
-          <button type="submit" className="rounded-full bg-accent px-4 py-4 font-bold text-ink hover:bg-ink hover:text-board sm:col-span-2 sm:justify-self-start sm:px-10">
-            Send request
+          <button
+            type="submit"
+            className="rounded-full bg-[#191C19] px-8 py-3.5 text-xs font-semibold tracking-wider uppercase text-[#FAF8F5] hover:bg-[#2B302B] transition-all shadow-xs sm:col-span-2 sm:justify-self-start mt-2"
+          >
+            Submit Listing Request
           </button>
         </motion.form>
       )}

@@ -20,31 +20,55 @@ export default function TenantDashboard() {
   }, []);
 
   return (
-    <section className="px-4 sm:px-8 xl:px-12 py-8 sm:py-16">
-      <div className="mb-8 sm:mb-12 flex items-center justify-between gap-4 sm:gap-6">
-        <h1 className="type-sign text-[clamp(1.9rem,4vw,3.5rem)]">Tenant Dashboard</h1>
+    <section>
+      <div className="mb-8 sm:mb-10 flex items-center justify-between gap-4">
+        <div>
+          <span className="text-[10px] font-semibold tracking-[0.24em] uppercase text-[#889088] block mb-1">
+            RESIDENCE PORTAL
+          </span>
+          <h1 className="font-display text-3xl sm:text-4xl font-normal text-[#191C19] tracking-tight">
+            Resident Tenancy Suite
+          </h1>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-3">
-        <StatCard title="Rent Due" value={loading ? "…" : `৳${stats.rentDue.toLocaleString()}`} />
-        <StatCard title="Utilities Due" value={loading ? "…" : `৳${stats.utilityDue.toLocaleString()}`} />
-        <StatCard title="Open Maintenance" value={loading ? "…" : stats.pendingMaintenance} />
+        <StatCard title="Outstanding Rent Dues" value={loading ? "…" : `৳${stats.rentDue.toLocaleString()}`} />
+        <StatCard title="Utility Invoices Due" value={loading ? "…" : `৳${stats.utilityDue.toLocaleString()}`} />
+        <StatCard title="Open Maintenance Tickets" value={loading ? "…" : stats.pendingMaintenance} />
       </div>
 
-      <div className="mt-12 sm:mt-16">
-        <h2 className="type-sign text-[clamp(1.5rem,3vw,2rem)] mb-4 sm:mb-6">Quick actions</h2>
-        <div className="flex flex-wrap gap-4">
-          <a href="/tenant/bills" className="rounded-full border-2 border-ink px-5 py-2.5 text-sm font-semibold hover:bg-ink hover:text-board">
-            View bills →
+      <div className="mt-10 sm:mt-12 rounded-2xl border border-[#E6E1D8] bg-white p-6 sm:p-8 shadow-2xs">
+        <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#889088] block mb-1">
+          OPERATIONAL DIRECTORIES
+        </span>
+        <h2 className="font-display text-xl sm:text-2xl font-normal text-[#191C19] mb-4">
+          Direct Resident Actions
+        </h2>
+        <div className="flex flex-wrap gap-3">
+          <a
+            href="/tenant/bills"
+            className="rounded-full border border-[#E6E1D8] bg-[#FAF8F5] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#191C19] hover:border-[#191C19] transition-all shadow-2xs"
+          >
+            Review Statements →
           </a>
-          <a href="/tenant/payments" className="rounded-full border-2 border-ink px-5 py-2.5 text-sm font-semibold hover:bg-ink hover:text-board">
-            Pay rent / bills →
+          <a
+            href="/tenant/payments"
+            className="rounded-full border border-[#E6E1D8] bg-[#FAF8F5] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#191C19] hover:border-[#191C19] transition-all shadow-2xs"
+          >
+            Remit Payment →
           </a>
-          <a href="/tenant/maintenance" className="rounded-full border-2 border-ink px-5 py-2.5 text-sm font-semibold hover:bg-ink hover:text-board">
-            Request maintenance →
+          <a
+            href="/tenant/maintenance"
+            className="rounded-full border border-[#E6E1D8] bg-[#FAF8F5] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#191C19] hover:border-[#191C19] transition-all shadow-2xs"
+          >
+            Dispatch Maintenance Ticket →
           </a>
-          <a href="/tenant/disputes" className="rounded-full border-2 border-ink px-5 py-2.5 text-sm font-semibold hover:bg-ink hover:text-board">
-            Utility disputes →
+          <a
+            href="/tenant/disputes"
+            className="rounded-full border border-[#E6E1D8] bg-[#FAF8F5] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#191C19] hover:border-[#191C19] transition-all shadow-2xs"
+          >
+            Utility Reconciliation →
           </a>
         </div>
       </div>
@@ -54,9 +78,9 @@ export default function TenantDashboard() {
 
 function StatCard({ title, value }: { title: string; value: string | number }) {
   return (
-    <div className="rounded-[22px] bg-board p-4 sm:p-6 border-2 border-ink shadow-[4px_4px_0_var(--ink)]">
-      <p className="text-sm sm:text-base text-muted">{title}</p>
-      <p className="mt-1 text-[clamp(1.5rem,3vw,2rem)] font-bold text-ink">{value}</p>
+    <div className="rounded-2xl border border-[#E6E1D8] bg-white p-6 shadow-2xs">
+      <p className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#889088]">{title}</p>
+      <p className="mt-2 font-display text-2xl sm:text-3xl font-normal text-[#191C19]">{value}</p>
     </div>
   );
 }

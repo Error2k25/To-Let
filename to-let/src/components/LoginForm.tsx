@@ -16,7 +16,7 @@ const rules = {
   password: (v: string) => (v ? null : "Enter your password."),
 };
 
-const slide = { initial: { opacity: 0, x: 40 }, animate: { opacity: 1, x: 0 }, exit: { opacity: 0, x: -40 }, transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] as const } };
+const slide = { initial: { opacity: 0, x: 20 }, animate: { opacity: 1, x: 0 }, exit: { opacity: 0, x: -20 }, transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] as const } };
 
 export function LoginForm() {
   const next = safeNext(useSearchParams().get("next"));
@@ -93,9 +93,15 @@ export function LoginForm() {
 
   const err = (k: string) => ({ "aria-invalid": Boolean(errors[k]), "aria-describedby": errors[k] ? `${k}-error` : undefined });
   const alert = failure && (
-    <motion.p role="alert" initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: [0, -6, 6, -3, 0] }} exit={{ opacity: 0 }} transition={{ type: "tween", duration: 0.4 }} className="rounded-2xl border-2 border-accent-deep bg-board px-4 py-3 text-sm font-semibold text-accent-deep">
+    <motion.div
+      role="alert"
+      initial={{ opacity: 0, y: -6 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0 }}
+      className="rounded-2xl border border-[#F5C2B8] bg-[#FDF2F0] px-4 py-3 text-xs font-medium text-[#C2361C]"
+    >
       {failure}
-    </motion.p>
+    </motion.div>
   );
 
   return (
@@ -104,28 +110,57 @@ export function LoginForm() {
         <motion.form key="login" {...slide} onSubmit={submit} noValidate onChange={clearOnEdit(setErrors)} className="space-y-5">
           <AnimatePresence>{alert}</AnimatePresence>
 
-          <FormField id="email" label="Email address" error={errors.email}>
-            <input id="email" name="email" type="email" inputMode="email" autoComplete="email" placeholder="name@example.com" maxLength={120} className={inputClass} {...err("email")} />
+          <FormField id="email" label="Email Address" error={errors.email}>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              inputMode="email"
+              autoComplete="email"
+              placeholder="e.g. resident@example.com"
+              maxLength={120}
+              className={inputClass}
+              {...err("email")}
+            />
           </FormField>
 
           <div>
             <FormField id="password" label="Password" error={errors.password}>
-              <PasswordInput id="password" name="password" autoComplete="current-password" maxLength={128} {...err("password")} />
+              <PasswordInput
+                id="password"
+                name="password"
+                autoComplete="current-password"
+                placeholder="••••••••••••"
+                maxLength={128}
+                {...err("password")}
+              />
             </FormField>
-            <Link href="/forgot-password" className="mt-2 inline-block text-sm font-semibold underline hover:text-accent-deep">
-              Forgot your password?
-            </Link>
+            <div className="mt-2 text-right">
+              <Link
+                href="/forgot-password"
+                className="text-xs font-medium text-[#586058] underline underline-offset-2 hover:text-[#191C19]"
+              >
+                Forgot your password?
+              </Link>
+            </div>
           </div>
 
-          <button type="submit" disabled={busy} className="flex w-full items-center justify-center gap-2 rounded-full bg-accent px-4 py-4 font-bold text-ink hover:bg-ink hover:text-board disabled:opacity-70 sm:px-6">
-            {busy && <Loader2 className="size-4 animate-spin" />}
-            {busy ? "Logging in…" : "Log in"}
+          <button
+            type="submit"
+            disabled={busy}
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-[#191C19] px-6 py-3.5 text-xs font-semibold tracking-wider uppercase text-[#FAF8F5] hover:bg-[#2B302B] transition-all shadow-xs disabled:opacity-60"
+          >
+            {busy && <Loader2 className="size-3.5 animate-spin" />}
+            {busy ? "Authorizing…" : "Authorize & Sign In"}
           </button>
 
-          <p className="text-center text-muted">
-            New to Tolet?{" "}
-            <Link href={`/register${next !== "/" ? `?next=${encodeURIComponent(next)}` : ""}`} className="font-bold text-ink underline">
-              Create an account
+          <p className="text-center text-xs text-[#586058] pt-2">
+            New to Atelier?{" "}
+            <Link
+              href={`/register${next !== "/" ? `?next=${encodeURIComponent(next)}` : ""}`}
+              className="font-semibold text-[#191C19] underline underline-offset-2 hover:text-[#4E6051]"
+            >
+              Create private account
             </Link>
           </p>
         </motion.form>
@@ -139,37 +174,43 @@ export function LoginForm() {
               setFailure("");
               setStep("login");
             }}
-            className="flex items-center gap-2 text-sm font-semibold text-muted hover:text-ink"
+            className="flex items-center gap-1.5 text-xs font-semibold text-[#586058] hover:text-[#191C19]"
           >
-            <ArrowLeft className="size-4" /> Back to log in
+            <ArrowLeft className="size-3.5" /> Back to sign in
           </button>
 
           <div>
-            <h2 className="text-lg font-bold sm:text-xl">Phone verification needed</h2>
-            <p className="mt-1 text-muted">
-              Please enter the 6-digit code sent to {unverifiedPhone || "your phone"} before logging in.
+            <h2 className="font-display text-lg font-normal sm:text-xl text-[#191C19]">
+              Phone verification required
+            </h2>
+            <p className="mt-1 text-xs text-[#586058]">
+              Enter the 6-digit verification code transmitted to {unverifiedPhone || "your mobile"}.
             </p>
           </div>
 
           {alert}
           <CodeInput value={otp} onChange={setOtp} />
 
-          <div className="flex items-center justify-between text-sm">
-            <span className="text-muted">Didn&rsquo;t get the code?</span>
+          <div className="flex items-center justify-between text-xs">
+            <span className="text-[#889088]">Didn&rsquo;t receive code?</span>
             <button
               type="button"
               onClick={handleResend}
               disabled={resendCooldown > 0 || resendBusy}
-              className="flex items-center gap-1.5 font-bold text-ink underline disabled:text-muted disabled:no-underline"
+              className="flex items-center gap-1.5 font-semibold text-[#191C19] underline disabled:text-[#889088] disabled:no-underline"
             >
-              {resendBusy && <RotateCw className="size-3.5 animate-spin" />}
+              {resendBusy && <RotateCw className="size-3 animate-spin" />}
               {resendCooldown > 0 ? `Resend in ${resendCooldown}s` : "Resend code"}
             </button>
           </div>
 
-          <button type="submit" disabled={busy} className="flex w-full items-center justify-center gap-2 rounded-full bg-accent px-4 py-4 font-bold text-ink hover:bg-ink hover:text-board disabled:opacity-70 sm:px-6">
-            {busy && <Loader2 className="size-4 animate-spin" />}
-            {busy ? "Verifying…" : "Verify and log in"}
+          <button
+            type="submit"
+            disabled={busy}
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-[#191C19] px-6 py-3.5 text-xs font-semibold tracking-wider uppercase text-[#FAF8F5] hover:bg-[#2B302B] transition-all shadow-xs disabled:opacity-60"
+          >
+            {busy && <Loader2 className="size-3.5 animate-spin" />}
+            {busy ? "Verifying…" : "Verify and Continue"}
           </button>
         </motion.form>
       )}

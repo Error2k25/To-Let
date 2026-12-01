@@ -26,62 +26,71 @@ export default function AdminPayments() {
 
   return (
     <section>
-      <div className="mb-8 flex items-center justify-between gap-4">
-        <h1 className="type-sign text-[clamp(1.9rem,4vw,3.5rem)]">Platform Transactions</h1>
+      <div className="mb-8 sm:mb-10 flex items-center justify-between gap-4">
+        <div>
+          <span className="text-[10px] font-semibold tracking-[0.24em] uppercase text-[#889088] block mb-1">
+            TREASURY & AUDIT
+          </span>
+          <h1 className="font-display text-3xl sm:text-4xl font-normal text-[#191C19] tracking-tight">
+            Platform Transactions
+          </h1>
+        </div>
       </div>
 
       {loading ? (
         <div className="space-y-4">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="skeleton h-20 rounded-[22px]" />
+            <div key={i} className="h-20 rounded-2xl border border-[#E6E1D8] bg-white animate-pulse" />
           ))}
         </div>
       ) : payments.length === 0 ? (
-        <div className="rounded-[22px] bg-board p-6 border-2 border-ink shadow-[4px_4px_0_var(--ink)]">
-          <p className="text-muted">No transactions recorded yet.</p>
+        <div className="rounded-2xl border border-[#E6E1D8] bg-white p-8 sm:p-12 text-center shadow-2xs">
+          <p className="text-sm text-[#586058]">No transactions recorded in ledger yet.</p>
         </div>
       ) : (
-        <div className="rounded-[22px] bg-board p-4 sm:p-6 border-2 border-ink shadow-[4px_4px_0_var(--ink)] overflow-x-auto">
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="border-b-2 border-line">
-                <th className="py-3 text-sm text-muted">Tenant</th>
-                <th className="py-3 text-sm text-muted">Amount</th>
-                <th className="py-3 text-sm text-muted">Method</th>
-                <th className="py-3 text-sm text-muted">TrxID</th>
-                <th className="py-3 text-sm text-muted">Status</th>
-                <th className="py-3 text-sm text-muted">Date</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-line">
-              {payments.map((p) => (
-                <tr key={p.id} className="hover:bg-surface transition-colors">
-                  <td className="py-3 font-semibold text-ink">{p.tenant?.name || p.tenantId}</td>
-                  <td className="py-3 font-bold text-ink">৳{p.amount.toLocaleString()}</td>
-                  <td className="py-3">
-                    <span className="inline-block px-2 py-0.5 rounded-full text-xs font-semibold bg-accent/20 text-accent-deep">
-                      {p.method}
-                    </span>
-                  </td>
-                  <td className="py-3 text-muted font-mono text-xs">{p.transactionId || "—"}</td>
-                  <td className="py-3">
-                    <span
-                      className={`inline-block px-2 py-0.5 rounded-full text-xs font-semibold ${
-                        p.status === "COMPLETED"
-                          ? "bg-green-100 text-green-800"
-                          : "bg-yellow-100 text-yellow-800"
-                      }`}
-                    >
-                      {p.status}
-                    </span>
-                  </td>
-                  <td className="py-3 text-muted text-xs">
-                    {new Date(p.paidAt).toLocaleDateString()}
-                  </td>
+        <div className="rounded-2xl border border-[#E6E1D8] bg-white shadow-2xs overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="border-b border-[#E6E1D8] bg-[#FAF8F5]">
+                  <th className="py-3 px-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#889088]">Tenant</th>
+                  <th className="py-3 px-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#889088]">Amount</th>
+                  <th className="py-3 px-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#889088]">Channel</th>
+                  <th className="py-3 px-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#889088]">Trx Reference</th>
+                  <th className="py-3 px-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#889088]">Ledger Status</th>
+                  <th className="py-3 px-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#889088]">Settled Date</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-[#E6E1D8]">
+                {payments.map((p) => (
+                  <tr key={p.id} className="hover:bg-[#FAF8F5]/60 transition-colors">
+                    <td className="py-3.5 px-4 font-semibold text-xs text-[#191C19]">{p.tenant?.name || p.tenantId}</td>
+                    <td className="py-3.5 px-4 font-display text-sm font-normal text-[#191C19]">৳{p.amount.toLocaleString()}</td>
+                    <td className="py-3.5 px-4">
+                      <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider border border-[#E6E1D8] bg-[#FAF8F5] text-[#586058]">
+                        {p.method}
+                      </span>
+                    </td>
+                    <td className="py-3.5 px-4 text-[#889088] font-mono text-xs">{p.transactionId || "—"}</td>
+                    <td className="py-3.5 px-4">
+                      <span
+                        className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider border ${
+                          p.status === "COMPLETED"
+                            ? "border-[#4E6051]/30 bg-[#4E6051]/10 text-[#4E6051]"
+                            : "border-[#A46944]/30 bg-[#A46944]/10 text-[#A46944]"
+                        }`}
+                      >
+                        {p.status}
+                      </span>
+                    </td>
+                    <td className="py-3.5 px-4 text-[#889088] text-xs">
+                      {new Date(p.paidAt).toLocaleDateString()}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
     </section>

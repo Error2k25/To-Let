@@ -131,16 +131,6 @@ async function main() {
     },
   });
 
-  const caretakerRole = await prisma.role.upsert({
-    where: { name: 'CARETAKER' },
-    update: { description: 'Building Caretaker managing maintenance and meters' },
-    create: {
-      name: 'CARETAKER',
-      description: 'Building Caretaker managing maintenance and meters',
-      isSystem: true,
-    },
-  });
-
   console.log('Binding permissions to roles...');
   const allPermissions = await prisma.permission.findMany();
 
@@ -207,34 +197,6 @@ async function main() {
     });
   }
 
-  // Caretaker permissions
-  const caretakerPermNames = [
-    'building:read',
-    'unit:read',
-    'tenant:read',
-    'maintenance:read',
-    'maintenance:create',
-    'maintenance:update',
-    'maintenance:delete',
-    'utility:create',
-    'utility:read',
-    'utility:update',
-    'payment:read',
-    'payment:create',
-    'rent:read',
-    'rent:create',
-    'rent:update',
-    'user:read',
-    'user:update',
-  ];
-  for (const p of allPermissions.filter((x) => caretakerPermNames.includes(x.name))) {
-    await prisma.rolePermission.upsert({
-      where: { roleId_permissionId: { roleId: caretakerRole.id, permissionId: p.id } },
-      update: {},
-      create: { roleId: caretakerRole.id, permissionId: p.id },
-    });
-  }
-
   // Tenant permissions
   const tenantPermNames = [
     'listing:read',
@@ -266,7 +228,6 @@ async function main() {
   console.log('Seeding default users...');
   const hashedPassword = await bcrypt.hash('Admin@123456', 10);
   const landlordPassword = await bcrypt.hash('Landlord@123456', 10);
-  const caretakerPassword = await bcrypt.hash('Caretaker@123456', 10);
   const tenantPassword = await bcrypt.hash('Tenant@123456', 10);
 
   // 1. Admin
@@ -312,29 +273,6 @@ async function main() {
       isVerified: true,
       isActive: true,
       roleId: landlordRole.id,
-    },
-  });
-
-  // 3. Caretaker
-  await prisma.user.upsert({
-    where: { email: 'caretaker@tolet.com' },
-    update: {
-      firstName: 'Rahim',
-      lastName: 'Caretaker',
-      phone: '+1555666777',
-      isVerified: true,
-      isActive: true,
-      roleId: caretakerRole.id,
-    },
-    create: {
-      email: 'caretaker@tolet.com',
-      password: caretakerPassword,
-      firstName: 'Rahim',
-      lastName: 'Caretaker',
-      phone: '+1555666777',
-      isVerified: true,
-      isActive: true,
-      roleId: caretakerRole.id,
     },
   });
 

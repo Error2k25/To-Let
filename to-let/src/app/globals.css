@@ -1,80 +1,132 @@
 @import "tailwindcss";
 
 :root {
-  --header-h: 4rem;
-  /* Monsoon Coral */
-  --mist: #eef2f3; /* page background */
-  --surface: #e0e7e9; /* image placeholders, quiet panels */
-  --ink: #102a2e; /* lagoon ink: text, sign borders + shadows */
-  --muted: #52696d; /* secondary text (5.2:1 on mist) */
-  --coral: #ff5a3c; /* CTAs, sign lettering, hearts. Large/decorative only on light bg (3:1) */
-  --coral-deep: #c2361c; /* small coral text on light bg (5.3:1) */
-  --lagoon: #0f4c55; /* neighborhood band, footer */
-  --board: #fbfcfc; /* sign faces, light text on dark */
-  --line: #d2dcde; /* dividers */
+  --header-h: 4.5rem;
+
+  /* Northline Atelier Palette: Architectural Sanctuary */
+  --canvas: #FAF8F5;          /* Warm limestone / alabaster canvas */
+  --surface: #FFFFFF;         /* Crisp card, panel & modal surface */
+  --surface-subtle: #F3EFEA;  /* Secondary container fill & quiet tabs */
+  --surface-muted: #EBE5DC;   /* Slightly deeper stone for hover/dividers */
+  --surface-dark: #191C19;    /* Deep obsidian charcoal for contrast sections */
+
+  --ink: #191C19;             /* Primary typography: deep architectural charcoal */
+  --ink-muted: #586058;       /* Secondary typography (6.2:1 contrast against canvas) */
+  --ink-faint: #889088;       /* Subtle metadata, captions, timestamps */
+  --ink-inverted: #FAF8F5;    /* Inverted text on dark surfaces */
+
+  --hairline: #E6E1D8;        /* Architectural hairline borders & rules */
+  --hairline-dark: rgba(255, 255, 255, 0.12); /* Hairlines on dark cards */
+
+  --accent-sage: #4E6051;     /* Primary accent: artisan olive sage */
+  --accent-sage-dark: #3B4B3E;/* Deep sage for hover */
+  --accent-terracotta: #A46944; /* Warm earth terracotta: price tags & highlights */
+  --accent-ochre: #C89B58;    /* Muted gold / ochre for ratings & badges */
+
+  /* Legacy alias mappings so existing components remain fully compatible */
+  --mist: var(--canvas);
+  --board: var(--surface);
+  --line: var(--hairline);
+  --coral: var(--accent-terracotta);
+  --coral-deep: var(--accent-terracotta);
+  --lagoon: var(--surface-dark);
 }
 
 @theme inline {
-  --color-bg: var(--mist);
+  --color-canvas: var(--canvas);
   --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-dark: var(--surface-dark);
   --color-ink: var(--ink);
-  --color-muted: var(--muted);
-  --color-accent: var(--coral);
-  --color-accent-deep: var(--coral-deep);
-  --color-lagoon: var(--lagoon);
-  --color-board: var(--board);
-  --color-line: var(--line);
-  --font-sans: var(--font-archivo);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-ink-inverted: var(--ink-inverted);
+  --color-hairline: var(--hairline);
+  --color-sage: var(--accent-sage);
+  --color-sage-dark: var(--accent-sage-dark);
+  --color-terracotta: var(--accent-terracotta);
+  --color-ochre: var(--accent-ochre);
+
+  /* Legacy aliases */
+  --color-bg: var(--canvas);
+  --color-muted: var(--ink-muted);
+  --color-accent: var(--accent-terracotta);
+  --color-accent-deep: var(--accent-terracotta);
+  --color-lagoon: var(--surface-dark);
+  --color-board: var(--surface);
+  --color-line: var(--hairline);
+
+  --font-serif: var(--font-playfair);
+  --font-sans: var(--font-plus-jakarta);
   --font-bangla: var(--font-hind);
 }
 
 body {
-  line-height: 1.6;
-  background: var(--mist);
+  line-height: 1.65;
+  background: var(--canvas);
   color: var(--ink);
-  font-family: var(--font-archivo), var(--font-hind), sans-serif; /* Hind supplies the ৳ glyph */
+  font-family: var(--font-plus-jakarta), var(--font-hind), -apple-system, BlinkMacSystemFont, sans-serif;
   font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Painted-sign display lettering: extra-condensed black Archivo. */
+/* Editorial display serif font helper */
+.font-display {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+/* Architectural Plaque / Editorial Header */
 .type-sign {
-  font-stretch: 62%;
-  font-weight: 900;
-  text-transform: uppercase;
-  line-height: 0.86;
-  letter-spacing: -0.01em;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
 }
 
 :focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
+  outline: 2px solid var(--accent-sage);
+  outline-offset: 2px;
 }
-/* Ring the whole pill around an inline input, not a box inside it. */
+
+/* Ring container when internal input is focused */
 .ring-within:focus-within {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
+  outline: 2px solid var(--accent-sage);
+  outline-offset: 2px;
 }
 .ring-within :focus-visible {
   outline: none;
 }
-.bg-lagoon :focus-visible {
-  outline-color: var(--board);
+.bg-lagoon :focus-visible,
+.bg-surface-dark :focus-visible {
+  outline-color: var(--canvas);
 }
 
 ::selection {
-  background: var(--coral);
+  background: #E8DFD3;
   color: var(--ink);
 }
 
-/* Tactile press on every button and pill link (the `scale` property composes with transforms). */
+/* Refined tactile press on buttons and interactive pills */
 button:not(:disabled),
-a[class*="rounded-full"] {
-  transition-property: scale, background-color, color, border-color, opacity, box-shadow, rotate, translate;
-  transition-duration: 160ms;
+a[class*="rounded-full"],
+a[class*="rounded-xl"],
+a[class*="rounded-2xl"] {
+  transition-property: transform, background-color, color, border-color, opacity, box-shadow;
+  transition-duration: 220ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 button:not(:disabled):active,
 a[class*="rounded-full"]:active {
-  scale: 0.96;
+  transform: scale(0.98);
+}
+
+/* 120fps hardware acceleration helpers for GSAP */
+.gpu-accel {
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  perspective: 1000px;
 }
 
 @keyframes shimmer {
@@ -83,8 +135,8 @@ a[class*="rounded-full"]:active {
   }
 }
 .skeleton {
-  background: linear-gradient(90deg, var(--surface) 30%, var(--mist) 50%, var(--surface) 70%) 0 0 / 200% 100%;
-  animation: shimmer 1.4s linear infinite;
+  background: linear-gradient(90deg, var(--surface-subtle) 30%, var(--surface-muted) 50%, var(--surface-subtle) 70%) 0 0 / 200% 100%;
+  animation: shimmer 1.8s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -96,7 +148,7 @@ a[class*="rounded-full"]:active {
   }
 }
 
-/* Range slider: line track filled with coral up to the thumb, sign-style thumb. */
+/* Range slider: architectural minimal track with refined round thumb */
 .range {
   width: 100%;
   height: 32px;
@@ -105,46 +157,51 @@ a[class*="rounded-full"]:active {
   cursor: pointer;
 }
 .range::-webkit-slider-runnable-track {
-  height: 6px;
+  height: 4px;
   border-radius: 999px;
-  background: linear-gradient(to right, var(--coral) var(--fill), var(--line) var(--fill));
+  background: linear-gradient(to right, var(--accent-sage) var(--fill), var(--hairline) var(--fill));
 }
 .range::-moz-range-track {
-  height: 6px;
+  height: 4px;
   border-radius: 999px;
-  background: linear-gradient(to right, var(--coral) var(--fill), var(--line) var(--fill));
+  background: linear-gradient(to right, var(--accent-sage) var(--fill), var(--hairline) var(--fill));
 }
 .range::-webkit-slider-thumb {
   appearance: none;
-  margin-top: -11px;
-  width: 28px;
-  height: 28px;
+  margin-top: -10px;
+  width: 24px;
+  height: 24px;
   border-radius: 999px;
-  background: var(--board);
-  border: 3px solid var(--ink);
-  box-shadow: 2px 2px 0 var(--ink);
-  transition: scale 150ms;
+  background: var(--surface);
+  border: 2px solid var(--accent-sage);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 150ms ease, box-shadow 150ms ease;
 }
 .range::-moz-range-thumb {
-  width: 22px; /* + 3px border each side = 28px, matching WebKit */
-  height: 22px;
+  width: 20px;
+  height: 20px;
   border-radius: 999px;
-  background: var(--board);
-  border: 3px solid var(--ink);
-  box-shadow: 2px 2px 0 var(--ink);
+  background: var(--surface);
+  border: 2px solid var(--accent-sage);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 .range:active::-webkit-slider-thumb {
-  scale: 1.25;
+  transform: scale(1.15);
+  box-shadow: 0 4px 12px rgba(78, 96, 81, 0.25);
 }
 
 @keyframes page-in {
   from {
     opacity: 0;
-    translate: 0 10px;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 .page-in {
-  animation: page-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: page-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 html {

@@ -25,33 +25,60 @@ export default function AdminDashboard() {
 
   return (
     <section>
-      <div className="mb-8 flex items-center justify-between gap-4">
-        <h1 className="type-sign text-[clamp(1.9rem,4vw,3.5rem)]">Platform Dashboard</h1>
-        <a href="/admin/users" className="flex shrink-0 items-center gap-1 rounded-full border-2 border-ink px-5 py-2.5 text-sm font-semibold hover:bg-ink hover:text-board">
-          Manage users
+      <div className="mb-8 sm:mb-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <span className="text-[10px] font-semibold tracking-[0.24em] uppercase text-[#889088] block mb-1">
+            EXECUTIVE OVERSIGHT
+          </span>
+          <h1 className="font-display text-3xl sm:text-4xl font-normal text-[#191C19] tracking-tight">
+            Platform Dashboard
+          </h1>
+        </div>
+        <a
+          href="/admin/users"
+          className="flex shrink-0 items-center gap-1 rounded-full border border-[#E6E1D8] bg-white px-5 py-2.5 text-xs font-semibold tracking-wider uppercase text-[#191C19] hover:border-[#191C19] transition-all shadow-2xs w-fit"
+        >
+          Manage Users
         </a>
       </div>
 
       <div className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-4">
-        <StatCard title="Total Users" value={loading ? "…" : stats?.totalUsers ?? 0} />
-        <StatCard title="Buildings" value={loading ? "…" : stats?.totalBuildings ?? 0} />
-        <StatCard title="Total Units" value={loading ? "…" : stats?.totalUnits ?? 0} />
+        <StatCard title="Total Registered Users" value={loading ? "…" : stats?.totalUsers ?? 0} />
+        <StatCard title="Curated Buildings" value={loading ? "…" : stats?.totalBuildings ?? 0} />
+        <StatCard title="Total Residential Units" value={loading ? "…" : stats?.totalUnits ?? 0} />
         <StatCard title="Rent Collected" value={loading ? "…" : `৳${(stats?.totalRentCollection ?? 0).toLocaleString()}`} />
       </div>
 
-      <div className="mt-12">
-        <h2 className="type-sign text-[clamp(1.5rem,3vw,2rem)] mb-4">Quick Links</h2>
-        <div className="flex flex-wrap gap-4">
-          <a href="/admin/users" className="rounded-full border-2 border-ink px-5 py-2.5 text-sm font-semibold hover:bg-ink hover:text-board">
-            Users →
+      <div className="mt-10 sm:mt-12 rounded-2xl border border-[#E6E1D8] bg-white p-6 sm:p-8 shadow-2xs">
+        <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#889088] block mb-1">
+          OPERATIONAL DIRECTORIES
+        </span>
+        <h2 className="font-display text-xl sm:text-2xl font-normal text-[#191C19] mb-4">
+          Direct Management Actions
+        </h2>
+        <div className="flex flex-wrap gap-3">
+          <a
+            href="/admin/users"
+            className="rounded-full border border-[#E6E1D8] bg-[#FAF8F5] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#191C19] hover:border-[#191C19] transition-all shadow-2xs"
+          >
+            Users Directory →
           </a>
-          <a href="/admin/buildings" className="rounded-full border-2 border-ink px-5 py-2.5 text-sm font-semibold hover:bg-ink hover:text-board">
-            Buildings →
+          <a
+            href="/admin/buildings"
+            className="rounded-full border border-[#E6E1D8] bg-[#FAF8F5] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#191C19] hover:border-[#191C19] transition-all shadow-2xs"
+          >
+            Building Assets →
           </a>
-          <a href="/admin/reports" className="rounded-full border-2 border-ink px-5 py-2.5 text-sm font-semibold hover:bg-ink hover:text-board">
-            Financial Reports →
+          <a
+            href="/admin/reports"
+            className="rounded-full border border-[#E6E1D8] bg-[#FAF8F5] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#191C19] hover:border-[#191C19] transition-all shadow-2xs"
+          >
+            Financial Statements →
           </a>
-          <a href="/admin/notifications" className="rounded-full border-2 border-ink px-5 py-2.5 text-sm font-semibold hover:bg-ink hover:text-board">
+          <a
+            href="/admin/notifications"
+            className="rounded-full border border-[#E6E1D8] bg-[#FAF8F5] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#191C19] hover:border-[#191C19] transition-all shadow-2xs"
+          >
             Broadcast Notification →
           </a>
         </div>
@@ -62,9 +89,9 @@ export default function AdminDashboard() {
 
 function StatCard({ title, value }: { title: string; value: string | number }) {
   return (
-    <div className="rounded-[22px] bg-board p-4 sm:p-6 border-2 border-ink shadow-[4px_4px_0_var(--ink)]">
-      <p className="text-sm sm:text-base text-muted">{title}</p>
-      <p className="mt-1 text-[clamp(1.5rem,3vw,2rem)] font-bold text-ink">{value}</p>
+    <div className="rounded-2xl border border-[#E6E1D8] bg-white p-6 shadow-2xs">
+      <p className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#889088]">{title}</p>
+      <p className="mt-2 font-display text-2xl sm:text-3xl font-normal text-[#191C19]">{value}</p>
     </div>
   );
 }

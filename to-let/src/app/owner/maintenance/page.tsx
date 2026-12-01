@@ -68,16 +68,26 @@ export default function OwnerMaintenance() {
     }
   }
 
-  const filtered = tickets.filter(
-    (t) => filterStatus === "ALL" || t.status === filterStatus
-  );
+  const statusBadgeStyle: Record<string, string> = {
+    RESOLVED: "border-[#4E6051]/30 bg-[#4E6051]/10 text-[#4E6051]",
+    IN_PROGRESS: "border-[#191C19]/30 bg-[#191C19]/5 text-[#191C19]",
+    REJECTED: "border-[#E6E1D8] bg-[#FAF8F5] text-[#889088]",
+    OPEN: "border-[#A46944]/30 bg-[#A46944]/10 text-[#A46944]",
+  };
+
+  const filtered = filterStatus === "ALL" ? tickets : tickets.filter((t) => t.status === filterStatus);
 
   return (
     <section>
-      <div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="mb-8 sm:mb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="type-sign text-[clamp(1.9rem,4vw,3.5rem)]">Maintenance & Repairs</h1>
-          <p className="text-muted text-sm mt-1">
+          <span className="text-[10px] font-semibold tracking-[0.24em] uppercase text-[#889088] block mb-1">
+            FACILITIES ENGINEERING
+          </span>
+          <h1 className="font-display text-3xl sm:text-4xl font-normal text-[#191C19] tracking-tight">
+            Maintenance & Repairs
+          </h1>
+          <p className="text-[#586058] text-xs sm:text-sm mt-1">
             Review tenant repair tickets, track work progress, and record repair expenses.
           </p>
         </div>
@@ -85,7 +95,7 @@ export default function OwnerMaintenance() {
           <select
             value={filterStatus}
             onChange={(e) => setFilterStatus(e.target.value)}
-            className="rounded-xl border-2 border-ink px-4 py-2 text-sm bg-board font-semibold"
+            className="rounded-full border border-[#E6E1D8] px-4 py-2 text-xs bg-white text-[#191C19] font-medium shadow-2xs focus:border-[#191C19] focus:outline-none"
           >
             <option value="ALL">All Statuses</option>
             <option value="OPEN">Open</option>
@@ -97,30 +107,35 @@ export default function OwnerMaintenance() {
       </div>
 
       {expenseForm && (
-        <form onSubmit={saveExpense} className="mb-6 rounded-[22px] bg-board p-6 border-2 border-ink shadow-[4px_4px_0_var(--ink)] space-y-4">
-          <h3 className="font-bold text-base text-ink">Record Maintenance Expense & Mark Resolved</h3>
+        <form onSubmit={saveExpense} className="mb-6 rounded-2xl border border-[#E6E1D8] bg-white p-6 sm:p-8 shadow-2xs space-y-4">
           <div>
-            <label className="text-sm font-semibold text-muted block mb-1">Repair Cost / Expense (৳)</label>
+            <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#889088] block mb-1">
+              REPAIR LEDGER
+            </span>
+            <h3 className="font-display text-xl sm:text-2xl font-normal text-[#191C19]">Record Maintenance Expense & Mark Resolved</h3>
+          </div>
+          <div>
+            <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Repair Cost / Expense (৳)</label>
             <input
               type="number"
               value={expenseForm.expense || ""}
               onChange={(e) => setExpenseForm({ ...expenseForm, expense: Number(e.target.value) })}
               placeholder="e.g. 1500"
               required
-              className="w-full max-w-xs rounded-xl border-2 border-line px-4 py-2.5 text-sm bg-bg"
+              className="w-full max-w-xs rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 text-sm bg-[#FAF8F5] text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
             />
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 pt-2">
             <button
               type="submit"
-              className="rounded-full bg-accent text-ink px-5 py-2 text-sm font-bold hover:bg-ink hover:text-board transition-colors"
+              className="cursor-pointer rounded-full bg-[#191C19] text-[#FAF8F5] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider hover:bg-black transition-all shadow-2xs"
             >
-              Save & Resolve
+              Save & Resolve Ticket
             </button>
             <button
               type="button"
               onClick={() => setExpenseForm(null)}
-              className="rounded-full border-2 border-ink px-4 py-2 text-sm font-semibold hover:bg-bg transition-colors"
+              className="cursor-pointer rounded-full border border-[#E6E1D8] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#586058] hover:bg-[#FAF8F5] transition-colors"
             >
               Cancel
             </button>
@@ -131,44 +146,38 @@ export default function OwnerMaintenance() {
       {loading ? (
         <div className="space-y-4">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="skeleton h-28 rounded-[22px]" />
+            <div key={i} className="h-28 rounded-2xl border border-[#E6E1D8] bg-white animate-pulse" />
           ))}
         </div>
       ) : filtered.length === 0 ? (
-        <div className="rounded-[22px] bg-board p-8 border-2 border-ink shadow-[4px_4px_0_var(--ink)] text-center">
-          <Wrench className="size-10 text-muted mx-auto mb-2 opacity-50" />
-          <p className="text-muted font-medium">No maintenance requests found.</p>
+        <div className="rounded-2xl border border-[#E6E1D8] bg-white p-8 sm:p-12 text-center shadow-2xs">
+          <Wrench className="size-8 text-[#889088] mx-auto mb-2 opacity-50" />
+          <p className="text-sm text-[#586058]">No maintenance requests found.</p>
         </div>
       ) : (
         <div className="space-y-4">
           {filtered.map((t) => (
             <div
               key={t.id}
-              className="rounded-[22px] bg-board p-5 border-2 border-ink shadow-[4px_4px_0_var(--ink)] flex flex-col md:flex-row md:items-center justify-between gap-4"
+              className="rounded-2xl border border-[#E6E1D8] bg-white p-6 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all hover:border-[#191C19]/30"
             >
               <div className="flex-1">
-                <div className="flex items-center gap-2 mb-1 flex-wrap">
-                  <span className="font-bold text-base text-ink">{t.category}</span>
+                <div className="flex items-center gap-2.5 mb-1.5 flex-wrap">
+                  <span className="font-display text-lg font-normal text-[#191C19]">{t.category}</span>
                   <span
-                    className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${
-                      t.status === "RESOLVED"
-                        ? "bg-emerald-100 text-emerald-800"
-                        : t.status === "IN_PROGRESS"
-                        ? "bg-blue-100 text-blue-800"
-                        : t.status === "REJECTED"
-                        ? "bg-red-100 text-red-800"
-                        : "bg-amber-100 text-amber-800"
+                    className={`text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${
+                      statusBadgeStyle[t.status] || "border-[#E6E1D8] bg-[#FAF8F5] text-[#889088]"
                     }`}
                   >
                     {t.status}
                   </span>
-                  <span className="text-xs text-muted">
+                  <span className="text-xs text-[#889088]">
                     {new Date(t.createdAt).toLocaleDateString()}
                   </span>
                 </div>
-                <p className="text-sm text-ink font-medium mt-1">{t.description}</p>
+                <p className="text-xs sm:text-sm text-[#191C19] font-normal leading-relaxed">{t.description}</p>
                 {t.expense > 0 && (
-                  <p className="text-xs font-bold text-accent-deep mt-1">
+                  <p className="text-xs font-medium text-[#A46944] mt-1.5">
                     Recorded Expense: ৳{t.expense.toLocaleString()}
                   </p>
                 )}
@@ -180,14 +189,14 @@ export default function OwnerMaintenance() {
                     <button
                       disabled={updatingId === t.id}
                       onClick={() => updateStatus(t.id, "IN_PROGRESS")}
-                      className="rounded-full border-2 border-ink bg-board text-ink px-3 py-1.5 text-xs font-bold hover:bg-ink hover:text-board transition-colors flex items-center gap-1"
+                      className="cursor-pointer rounded-full bg-[#191C19] text-[#FAF8F5] px-4 py-1.5 text-xs font-semibold uppercase tracking-wider hover:bg-black transition-all shadow-2xs flex items-center gap-1.5"
                     >
-                      <Clock className="size-3.5" /> Start Work
+                      <Clock className="size-3" /> Start Work
                     </button>
                     <button
                       disabled={updatingId === t.id}
                       onClick={() => updateStatus(t.id, "REJECTED")}
-                      className="rounded-full border-2 border-red-300 text-red-700 px-3 py-1.5 text-xs font-semibold hover:bg-red-50 transition-colors"
+                      className="cursor-pointer rounded-full border border-[#E6E1D8] bg-white text-[#C2361C] px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider hover:border-[#F5C2B8] hover:bg-[#FDF2F0] transition-all shadow-2xs"
                     >
                       Reject
                     </button>
@@ -197,9 +206,9 @@ export default function OwnerMaintenance() {
                 {t.status === "IN_PROGRESS" && (
                   <button
                     onClick={() => setExpenseForm({ id: t.id, expense: 0 })}
-                    className="rounded-full bg-accent text-ink px-4 py-1.5 text-xs font-bold hover:bg-ink hover:text-board transition-colors flex items-center gap-1"
+                    className="cursor-pointer rounded-full bg-[#191C19] text-[#FAF8F5] px-4 py-1.5 text-xs font-semibold uppercase tracking-wider hover:bg-black transition-all shadow-2xs flex items-center gap-1.5"
                   >
-                    <CheckCircle2 className="size-3.5" /> Resolve & Add Cost
+                    <CheckCircle2 className="size-3" /> Resolve & Add Cost
                   </button>
                 )}
               </div>

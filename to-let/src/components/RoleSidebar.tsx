@@ -14,25 +14,31 @@ interface RoleSidebarProps {
   items: NavItem[];
 }
 
-export function RoleSidebar({ title = "To-Let", subtitle, items }: RoleSidebarProps) {
+export function RoleSidebar({ title = "Tolet Atelier", subtitle, items }: RoleSidebarProps) {
   const pathname = usePathname();
 
   return (
-    <aside className="hidden sm:flex w-64 flex-col border-r-2 border-ink bg-lagoon text-board px-4 py-8 shrink-0">
-      <Link href="/" className="type-sign text-3xl text-accent font-bold mb-8 block">
-        {title}
-      </Link>
-      <nav className="space-y-2">
+    <aside className="hidden sm:flex w-64 flex-col border-r border-[#E6E1D8]/20 bg-[#191C19] text-[#FAF8F5] px-5 py-8 shrink-0">
+      <div className="mb-8">
+        <span className="text-[9px] font-semibold tracking-[0.24em] uppercase text-white/50 block mb-1">
+          MANAGEMENT SUITE
+        </span>
+        <Link href="/" className="font-display text-2xl font-normal text-[#FAF8F5] tracking-tight block">
+          {title}
+        </Link>
+      </div>
+
+      <nav className="space-y-1">
         {items.map(({ href, label }) => {
           const active = pathname === href || pathname.startsWith(`${href}/`);
           return (
             <Link
               key={href}
               href={href}
-              className={`flex items-center gap-2 px-3 py-2 rounded-xl font-semibold transition-colors ${
+              className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold tracking-wide transition-all ${
                 active
-                  ? "bg-accent text-ink"
-                  : "text-board/90 hover:bg-board/20"
+                  ? "bg-white/10 text-[#FAF8F5] font-semibold border-l-2 border-[#4E6051]"
+                  : "text-[#889088] hover:bg-white/5 hover:text-[#FAF8F5]"
               }`}
             >
               {label}
@@ -40,8 +46,17 @@ export function RoleSidebar({ title = "To-Let", subtitle, items }: RoleSidebarPr
           );
         })}
       </nav>
-      <div className="mt-auto pt-6 border-t-2 border-board/70 text-sm text-board/60">
-        {subtitle}
+
+      <div className="mt-auto pt-6 border-t border-white/10">
+        <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#889088] block">
+          {subtitle}
+        </span>
+        <Link
+          href="/"
+          className="text-xs text-[#889088] hover:text-[#FAF8F5] underline underline-offset-2 mt-2 block transition-colors"
+        >
+          ← Return to Public Gallery
+        </Link>
       </div>
     </aside>
   );

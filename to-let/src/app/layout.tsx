@@ -1,24 +1,44 @@
 import type { Metadata } from "next";
-import { Archivo, Hind_Siliguri } from "next/font/google";
+import { Playfair_Display, Plus_Jakarta_Sans, Hind_Siliguri } from "next/font/google";
 import { MotionProvider } from "@/components/MotionProvider";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], axes: ["wdth"] });
-const hind = Hind_Siliguri({ variable: "--font-hind", subsets: ["bengali"], weight: ["600"] });
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
+  subsets: ["latin"],
+  display: "swap",
+});
 
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-plus-jakarta",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const hind = Hind_Siliguri({
+  variable: "--font-hind",
+  subsets: ["bengali"],
+  weight: ["500", "600", "700"],
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Tolet — Rent a home in Dhaka", template: "%s | Tolet" },
-  description: "Apartments and houses to rent in Gulshan, Dhanmondi, Baridhara and Uttara, visited before they're listed.",
+  title: { default: "Tolet Atelier — Architectural Residences in Dhaka", template: "%s | Tolet Atelier" },
+  description: "Curated apartments and houses for rent in Gulshan, Dhanmondi, Baridhara and Banani, physically verified before listing.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${archivo.variable} ${hind.variable} antialiased`} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${playfair.variable} ${plusJakarta.variable} ${hind.variable} antialiased`}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
         <script
           dangerouslySetInnerHTML={{

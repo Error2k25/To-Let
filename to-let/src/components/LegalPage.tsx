@@ -1,24 +1,61 @@
-/** Layout for terms and privacy: readable measure, numbered sections (they are cited by number). */
-export function LegalPage({ title, updated, intro, sections }: { title: string; updated: string; intro: string; sections: [string, string[]][] }) {
+/** Architectural layout for regulatory, terms and privacy covenants. */
+export function LegalPage({
+  title,
+  updated,
+  intro,
+  sections,
+}: {
+  title: string;
+  updated: string;
+  intro: string;
+  sections: [string, string[]][];
+}) {
   return (
-    <article className="px-4 pt-6 pb-7 sm:pb-16 sm:px-8 sm:pt-12 xl:px-12">
-      <h1 className="type-sign text-[clamp(2.2rem,6vw,5rem)]">{title}</h1>
-      <p className="mt-3 text-sm text-muted">Last updated {updated}</p>
-      <p className="mt-4 sm:mt-6 max-w-[68ch] text-base sm:text-lg leading-relaxed">{intro}</p>
-      <ol className="mt-5 sm:mt-10 max-w-[68ch] space-y-6 sm:space-y-8">
-        {sections.map(([heading, paras], i) => (
-          <li key={heading}>
-            <h2 className="text-lg sm:text-xl font-bold">
-              {i + 1}. {heading}
-            </h2>
-            {paras.map((p) => (
-              <p key={p} className="mt-2 leading-relaxed text-muted">
-                {p}
-              </p>
-            ))}
-          </li>
-        ))}
-      </ol>
-    </article>
+    <div className="bg-[#FAF8F5] min-h-screen">
+      <article className="px-4 pt-8 pb-12 sm:pb-20 sm:px-8 sm:pt-14 xl:px-12">
+        <header className="max-w-3xl mb-10 sm:mb-14">
+          <span className="text-[10px] font-semibold tracking-[0.24em] uppercase text-[#889088] block mb-2">
+            LEGAL & REGULATORY COVENANTS
+          </span>
+          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal text-[#191C19] tracking-tight">
+            {title}
+          </h1>
+          <p className="mt-2 text-xs font-mono text-[#889088]">
+            Effective ratification date: {updated}
+          </p>
+          <p className="mt-4 sm:mt-6 max-w-[65ch] text-xs sm:text-sm md:text-base leading-relaxed text-[#586058] font-normal">
+            {intro}
+          </p>
+        </header>
+
+        <div className="max-w-3xl space-y-8 sm:space-y-10">
+          {sections.map(([heading, paras], i) => (
+            <section
+              key={heading}
+              className="border-t border-[#E6E1D8] pt-6 sm:pt-8"
+            >
+              <div className="flex items-baseline gap-3">
+                <span className="font-mono text-xs text-[#4E6051] font-semibold">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h2 className="font-display text-lg sm:text-xl font-normal text-[#191C19]">
+                  {heading}
+                </h2>
+              </div>
+              <div className="mt-3 space-y-3 pl-7">
+                {paras.map((p) => (
+                  <p
+                    key={p}
+                    className="text-xs sm:text-sm leading-relaxed text-[#586058]"
+                  >
+                    {p}
+                  </p>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      </article>
+    </div>
   );
 }

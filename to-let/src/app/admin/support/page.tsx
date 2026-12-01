@@ -39,65 +39,72 @@ export default function AdminSupport() {
 
   return (
     <section>
-      <div className="mb-8 flex items-center justify-between gap-4">
-        <h1 className="type-sign text-[clamp(1.9rem,4vw,3.5rem)]">Support & Disputes</h1>
+      <div className="mb-8 sm:mb-10 flex items-center justify-between gap-4">
+        <div>
+          <span className="text-[10px] font-semibold tracking-[0.24em] uppercase text-[#889088] block mb-1">
+            CONCIERGE & ARBITRATION
+          </span>
+          <h1 className="font-display text-3xl sm:text-4xl font-normal text-[#191C19] tracking-tight">
+            Support & Inquiries
+          </h1>
+        </div>
       </div>
 
       {loading ? (
         <div className="space-y-4">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="skeleton h-24 rounded-[22px]" />
+            <div key={i} className="h-24 rounded-2xl border border-[#E6E1D8] bg-white animate-pulse" />
           ))}
         </div>
       ) : disputes.length === 0 ? (
-        <div className="rounded-[22px] bg-board p-6 border-2 border-ink shadow-[4px_4px_0_var(--ink)]">
-          <p className="text-muted">No tenant disputes or support requests currently open.</p>
+        <div className="rounded-2xl border border-[#E6E1D8] bg-white p-8 sm:p-12 text-center shadow-2xs">
+          <p className="text-sm text-[#586058]">No tenant disputes or concierge escalations open.</p>
         </div>
       ) : (
         <div className="space-y-4">
           {disputes.map((d) => (
             <div
               key={d.id}
-              className="rounded-[22px] bg-board p-5 border-2 border-ink shadow-[4px_4px_0_var(--ink)] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+              className="rounded-2xl border border-[#E6E1D8] bg-white p-6 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all hover:border-[#191C19]/30"
             >
               <div>
-                <div className="flex items-center gap-2">
-                  <span className="font-bold text-lg">Dispute #{d.id.slice(0, 8)}</span>
+                <div className="flex items-center gap-2.5">
+                  <span className="font-display text-lg font-normal text-[#191C19]">Inquiry #{d.id.slice(0, 8)}</span>
                   <span
-                    className={`text-xs font-semibold px-2 py-0.5 rounded-full ${
+                    className={`text-[10px] font-semibold tracking-wider uppercase px-2.5 py-0.5 rounded-full border ${
                       d.status === "OPEN"
-                        ? "bg-yellow-100 text-yellow-800"
+                        ? "border-[#A46944]/30 bg-[#A46944]/10 text-[#A46944]"
                         : d.status === "APPROVED"
-                        ? "bg-green-100 text-green-800"
-                        : "bg-surface text-muted"
+                        ? "border-[#4E6051]/30 bg-[#4E6051]/10 text-[#4E6051]"
+                        : "border-[#E6E1D8] bg-[#FAF8F5] text-[#889088]"
                     }`}
                   >
                     {d.status}
                   </span>
                 </div>
-                <p className="text-sm text-ink mt-1">Reason: {d.reason}</p>
-                <p className="text-xs text-muted mt-1">
-                  Tenant: {d.tenantId} · Created: {new Date(d.createdAt).toLocaleDateString()}
+                <p className="text-xs text-[#191C19] mt-1.5 font-medium">Issue: {d.reason}</p>
+                <p className="text-[11px] text-[#889088] mt-1">
+                  Tenant ID: {d.tenantId} · Logged: {new Date(d.createdAt).toLocaleDateString()}
                 </p>
                 {d.resolution && (
-                  <p className="text-xs font-semibold text-accent-deep mt-1">
-                    Resolution: {d.resolution}
+                  <p className="text-xs font-semibold text-[#4E6051] mt-1">
+                    Arbitration Note: {d.resolution}
                   </p>
                 )}
               </div>
               {d.status === "OPEN" && (
-                <div className="flex gap-2 shrink-0">
+                <div className="flex items-center gap-2.5 shrink-0">
                   <button
                     onClick={() => handleResolve(d.id, "APPROVED")}
-                    className="text-xs font-semibold rounded-full bg-accent text-ink px-4 py-2 hover:bg-ink hover:text-board transition-colors"
+                    className="cursor-pointer text-xs font-semibold uppercase tracking-wider rounded-full bg-[#191C19] text-[#FAF8F5] px-5 py-2.5 hover:bg-black transition-all shadow-2xs"
                   >
-                    Approve
+                    Approve Request
                   </button>
                   <button
                     onClick={() => handleResolve(d.id, "REJECTED")}
-                    className="text-xs font-semibold rounded-full border-2 border-ink px-4 py-2 hover:bg-ink hover:text-board transition-colors"
+                    className="cursor-pointer text-xs font-semibold uppercase tracking-wider rounded-full border border-[#E6E1D8] text-[#C2361C] px-5 py-2.5 hover:border-[#F5C2B8] hover:bg-[#FDF2F0] transition-all shadow-2xs"
                   >
-                    Reject
+                    Dismiss
                   </button>
                 </div>
               )}

@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-const PROTECTED_ROUTES = ["/admin", "/owner", "/caretaker", "/tenant"];
+const PROTECTED_ROUTES = ["/admin", "/owner", "/tenant"];
 const AUTH_ROUTES = ["/login", "/register", "/forgot-password", "/reset-password"];
 
 // Maps both backend DB role names (ADMIN, LANDLORD, CARETAKER, TENANT)
@@ -9,14 +9,12 @@ const ROLE_PATH_PREFIX: Record<string, string> = {
   // Backend roles
   ADMIN: "/admin/dashboard",
   LANDLORD: "/owner/dashboard",
-  CARETAKER: "/caretaker/dashboard",
   TENANT: "/tenant/dashboard",
   // Lowercase / aliases
   platform_admin: "/admin/dashboard",
   admin: "/admin/dashboard",
   owner: "/owner/dashboard",
   landlord: "/owner/dashboard",
-  caretaker: "/caretaker/dashboard",
   tenant: "/tenant/dashboard",
   renter: "/tenant/dashboard",
 };
@@ -25,7 +23,6 @@ const ROLE_PATH_PREFIX: Record<string, string> = {
 const ROUTE_ALLOWED_ROLES: Record<string, string[]> = {
   "/admin": ["ADMIN", "platform_admin", "admin"],
   "/owner": ["ADMIN", "LANDLORD", "owner", "landlord"],
-  "/caretaker": ["ADMIN", "CARETAKER", "caretaker"],
   "/tenant": ["ADMIN", "TENANT", "tenant", "renter"],
 };
 

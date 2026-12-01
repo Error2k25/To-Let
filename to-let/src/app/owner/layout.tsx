@@ -8,15 +8,14 @@ const OWNER_NAV = [
   { href: "/owner/utilities", label: "Utilities" },
   { href: "/owner/maintenance", label: "Maintenance" },
   { href: "/owner/reports", label: "Finances & Reports" },
-  { href: "/owner/caretakers", label: "Caretakers" },
 ];
 
 export default function OwnerLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex min-h-dvh bg-bg">
-      <RoleSidebar subtitle="Owner Portal" items={OWNER_NAV} />
+    <div className="flex min-h-dvh bg-[#FAF8F5]">
+      <RoleSidebar subtitle="Owner Portfolio Desk" items={OWNER_NAV} />
       <div className="flex-1 overflow-x-clip">
-        <main className="px-4 sm:px-8 xl:px-12 py-8 sm:py-16">{children}</main>
+        <main className="px-4 sm:px-8 xl:px-12 py-8 sm:py-14">{children}</main>
       </div>
     </div>
   );

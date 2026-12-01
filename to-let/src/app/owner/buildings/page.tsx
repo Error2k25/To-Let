@@ -210,36 +210,48 @@ export default function OwnerBuildings() {
 
   return (
     <section>
-      <div className="mb-8 flex items-center justify-between gap-4">
-        <h1 className="type-sign text-[clamp(1.9rem,4vw,3.5rem)]">My Buildings</h1>
+      <div className="mb-8 sm:mb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span className="text-[10px] font-semibold tracking-[0.24em] uppercase text-[#889088] block mb-1">
+            PORTFOLIO PORTAL
+          </span>
+          <h1 className="font-display text-3xl sm:text-4xl font-normal text-[#191C19] tracking-tight">
+            Curated Real Estate Assets
+          </h1>
+        </div>
         <button
           onClick={() => setShowForm(!showForm)}
-          className="rounded-full border-2 border-ink px-5 py-2.5 text-sm font-semibold hover:bg-ink hover:text-board transition-colors"
+          className="cursor-pointer rounded-full bg-[#191C19] text-[#FAF8F5] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider hover:bg-black transition-all shadow-2xs w-fit"
         >
-          {showForm ? "Cancel" : "+ Add Building"}
+          {showForm ? "Cancel Registration" : "+ Register Building"}
         </button>
       </div>
 
       {showForm && (
-        <form onSubmit={handleSubmit} className="mb-8 rounded-[22px] bg-board p-6 border-2 border-ink shadow-[4px_4px_0_var(--ink)] space-y-4">
-          <h2 className="text-xl font-bold">Register New Building</h2>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <input value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} placeholder="Building name" required className="w-full rounded-xl border-2 border-line px-4 py-3 text-base bg-bg" />
-            <input value={form.city} onChange={e => setForm(f => ({ ...f, city: e.target.value }))} placeholder="City (e.g. Dhaka)" required className="w-full rounded-xl border-2 border-line px-4 py-3 text-base bg-bg" />
-            <input value={form.address} onChange={e => setForm(f => ({ ...f, address: e.target.value }))} placeholder="Full Address" required className="w-full rounded-xl border-2 border-line px-4 py-3 text-base bg-bg sm:col-span-2" />
-            <input value={form.contactPhone} onChange={e => setForm(f => ({ ...f, contactPhone: e.target.value }))} placeholder="Contact phone (optional)" className="w-full rounded-xl border-2 border-line px-4 py-3 text-base bg-bg" />
+        <form onSubmit={handleSubmit} className="mb-8 rounded-2xl border border-[#E6E1D8] bg-white p-6 sm:p-8 shadow-2xs space-y-4">
+          <div>
+            <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#889088] block mb-1">
+              NEW RESIDENCE RECORD
+            </span>
+            <h2 className="font-display text-xl sm:text-2xl font-normal text-[#191C19]">Register New Building</h2>
           </div>
-          <button type="submit" disabled={saving} className="rounded-full bg-accent text-ink px-6 py-3 font-semibold hover:bg-ink hover:text-board disabled:opacity-50">
-            {saving ? "Saving…" : "Save Building"}
+          <div className="grid gap-4 sm:grid-cols-2">
+            <input value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} placeholder="Building name" required className="w-full rounded-xl border border-[#E6E1D8] px-4 py-3 text-sm bg-[#FAF8F5] text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none" />
+            <input value={form.city} onChange={e => setForm(f => ({ ...f, city: e.target.value }))} placeholder="City (e.g. Dhaka)" required className="w-full rounded-xl border border-[#E6E1D8] px-4 py-3 text-sm bg-[#FAF8F5] text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none" />
+            <input value={form.address} onChange={e => setForm(f => ({ ...f, address: e.target.value }))} placeholder="Full Address" required className="w-full rounded-xl border border-[#E6E1D8] px-4 py-3 text-sm bg-[#FAF8F5] text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none sm:col-span-2" />
+            <input value={form.contactPhone} onChange={e => setForm(f => ({ ...f, contactPhone: e.target.value }))} placeholder="Contact phone (optional)" className="w-full rounded-xl border border-[#E6E1D8] px-4 py-3 text-sm bg-[#FAF8F5] text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none" />
+          </div>
+          <button type="submit" disabled={saving} className="cursor-pointer rounded-full bg-[#191C19] text-[#FAF8F5] px-6 py-3 text-xs font-semibold uppercase tracking-wider hover:bg-black disabled:opacity-50 transition-all shadow-2xs">
+            {saving ? "Registering…" : "Save Building Record"}
           </button>
         </form>
       )}
 
       {loading ? (
-        <div className="space-y-4">{[1,2,3].map(i => <div key={i} className="skeleton h-24 rounded-[22px]" />)}</div>
+        <div className="space-y-4">{[1,2,3].map(i => <div key={i} className="h-24 rounded-2xl border border-[#E6E1D8] bg-white animate-pulse" />)}</div>
       ) : buildings.length === 0 ? (
-        <div className="rounded-[22px] bg-board p-6 border-2 border-ink shadow-[4px_4px_0_var(--ink)]">
-          <p className="text-muted">No buildings yet. Add your first building to start managing units and tenants.</p>
+        <div className="rounded-2xl border border-[#E6E1D8] bg-white p-8 sm:p-12 text-center shadow-2xs">
+          <p className="text-sm text-[#586058]">No buildings in portfolio yet. Click &quot;+ Register Building&quot; to initialize your property records.</p>
         </div>
       ) : (
         <div className="space-y-6">
@@ -250,38 +262,38 @@ export default function OwnerBuildings() {
             const isSelected = selectedBuildingId === b.id;
 
             return (
-              <div key={b.id} className="rounded-[22px] bg-board p-6 border-2 border-ink shadow-[4px_4px_0_var(--ink)] space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-line pb-4">
+              <div key={b.id} className="rounded-2xl border border-[#E6E1D8] bg-white p-6 sm:p-8 shadow-2xs space-y-5">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E6E1D8] pb-5">
                   <div>
                     <div className="flex items-center gap-3">
-                      <h2 className="font-bold text-xl text-ink">{b.name}</h2>
-                      <span className={`inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full ${b.isApproved ? "bg-green-100 text-green-800" : "bg-yellow-100 text-yellow-800"}`}>
-                        {b.isApproved ? "Approved" : "Pending approval"}
+                      <h2 className="font-display text-xl sm:text-2xl font-normal text-[#191C19]">{b.name}</h2>
+                      <span className={`inline-block text-[10px] font-semibold tracking-wider uppercase px-2.5 py-0.5 rounded-full border ${b.isApproved ? "border-[#4E6051]/30 bg-[#4E6051]/10 text-[#4E6051]" : "border-[#A46944]/30 bg-[#A46944]/10 text-[#A46944]"}`}>
+                        {b.isApproved ? "Approved Residence" : "Pending Audit Review"}
                       </span>
                     </div>
-                    <p className="text-sm text-muted mt-1">{b.address}, {b.city}</p>
-                    <div className="flex gap-4 text-xs font-semibold mt-2 text-muted">
+                    <p className="text-xs text-[#586058] mt-1">{b.address}, {b.city}</p>
+                    <div className="flex gap-4 text-xs font-semibold mt-2.5 text-[#889088]">
                       <span>Total Units: {buildingUnits.length}</span>
-                      <span className="text-green-700">Occupied: {occupied}</span>
-                      <span className="text-accent-deep">Vacant: {vacant}</span>
+                      <span className="text-[#4E6051]">Occupied: {occupied}</span>
+                      <span className="text-[#A46944]">Vacant: {vacant}</span>
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => startEditBuilding(b)}
-                      className="rounded-full border-2 border-ink px-3 py-1.5 text-xs font-semibold hover:bg-ink hover:text-board transition-colors flex items-center gap-1.5"
+                      className="cursor-pointer rounded-full border border-[#E6E1D8] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#191C19] hover:border-[#191C19] transition-all flex items-center gap-1.5 shadow-2xs"
                     >
                       <Edit2 className="size-3" /> Edit
                     </button>
                     <button
                       onClick={() => setSelectedBuildingId(isSelected ? null : b.id)}
-                      className="rounded-full border-2 border-ink px-4 py-1.5 text-xs font-semibold hover:bg-ink hover:text-board transition-colors"
+                      className="cursor-pointer rounded-full border border-[#E6E1D8] bg-[#FAF8F5] px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#191C19] hover:border-[#191C19] transition-all shadow-2xs"
                     >
                       {isSelected ? "Hide Units" : "Manage Units"}
                     </button>
                     <button
                       onClick={() => handleDelete(b.id)}
-                      className="rounded-full border-2 border-ink px-3 py-1.5 text-xs font-semibold text-accent-deep hover:bg-accent-deep hover:text-board transition-colors flex items-center gap-1.5"
+                      className="cursor-pointer rounded-full border border-[#E6E1D8] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#C2361C] hover:border-[#F5C2B8] hover:bg-[#FDF2F0] transition-all flex items-center gap-1.5 shadow-2xs"
                     >
                       <Trash2 className="size-3" /> Delete
                     </button>
@@ -291,34 +303,34 @@ export default function OwnerBuildings() {
                 {isSelected && (
                   <div className="pt-2 space-y-4">
                     <div className="flex items-center justify-between">
-                      <h3 className="font-bold text-base">Apartment Units & Rooms</h3>
+                      <h3 className="font-display text-lg font-normal text-[#191C19]">Apartment Units & Residences</h3>
                       <button
                         onClick={() => setShowUnitForm(!showUnitForm)}
-                        className="rounded-full bg-accent text-ink px-4 py-1.5 text-xs font-bold hover:bg-ink hover:text-board transition-colors"
+                        className="cursor-pointer rounded-full bg-[#191C19] text-[#FAF8F5] px-4 py-1.5 text-xs font-semibold uppercase tracking-wider hover:bg-black transition-all shadow-2xs"
                       >
                         {showUnitForm ? "Cancel" : "+ Add Unit"}
                       </button>
                     </div>
 
                     {showUnitForm && (
-                      <form onSubmit={handleAddUnit} className="p-4 rounded-xl bg-bg border border-line space-y-3">
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
+                      <form onSubmit={handleAddUnit} className="p-5 rounded-xl bg-[#FAF8F5] border border-[#E6E1D8] space-y-4">
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
                           <div>
-                            <label className="text-xs font-semibold text-muted block mb-1">Unit Number</label>
+                            <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Unit Number</label>
                             <input
                               value={unitForm.unitNumber}
                               onChange={e => setUnitForm(f => ({ ...f, unitNumber: e.target.value }))}
                               placeholder="e.g. 4B, Room 102"
                               required
-                              className="w-full rounded-lg border border-line px-3 py-2 bg-board"
+                              className="w-full rounded-lg border border-[#E6E1D8] px-3 py-2 bg-white text-[#191C19] focus:border-[#191C19] focus:outline-none"
                             />
                           </div>
                           <div>
-                            <label className="text-xs font-semibold text-muted block mb-1">Category</label>
+                            <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Category</label>
                             <select
                               value={unitForm.category}
                               onChange={e => setUnitForm(f => ({ ...f, category: e.target.value }))}
-                              className="w-full rounded-lg border border-line px-3 py-2 bg-board"
+                              className="w-full rounded-lg border border-[#E6E1D8] px-3 py-2 bg-white text-[#191C19] focus:border-[#191C19] focus:outline-none"
                             >
                               <option value="APARTMENT">Apartment</option>
                               <option value="STUDIO">Studio</option>
@@ -327,67 +339,67 @@ export default function OwnerBuildings() {
                             </select>
                           </div>
                           <div>
-                            <label className="text-xs font-semibold text-muted block mb-1">Monthly Rent (৳)</label>
+                            <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Monthly Rent (৳)</label>
                             <input
                               type="number"
                               value={unitForm.rentAmount || ""}
                               onChange={e => setUnitForm(f => ({ ...f, rentAmount: Number(e.target.value) }))}
                               required
-                              className="w-full rounded-lg border border-line px-3 py-2 bg-board"
+                              className="w-full rounded-lg border border-[#E6E1D8] px-3 py-2 bg-white text-[#191C19] focus:border-[#191C19] focus:outline-none"
                             />
                           </div>
                           <div>
-                            <label className="text-xs font-semibold text-muted block mb-1">Square Feet</label>
+                            <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Square Feet</label>
                             <input
                               type="number"
                               value={unitForm.sqft || ""}
                               onChange={e => setUnitForm(f => ({ ...f, sqft: Number(e.target.value) }))}
                               placeholder="e.g. 1400"
-                              className="w-full rounded-lg border border-line px-3 py-2 bg-board"
+                              className="w-full rounded-lg border border-[#E6E1D8] px-3 py-2 bg-white text-[#191C19] focus:border-[#191C19] focus:outline-none"
                             />
                           </div>
                         </div>
                         <button
                           type="submit"
                           disabled={savingUnit}
-                          className="rounded-full bg-accent text-ink px-4 py-2 text-xs font-bold hover:bg-ink hover:text-board disabled:opacity-50"
+                          className="cursor-pointer rounded-full bg-[#191C19] text-[#FAF8F5] px-5 py-2 text-xs font-semibold uppercase tracking-wider hover:bg-black disabled:opacity-50 transition-all shadow-2xs"
                         >
-                          {savingUnit ? "Saving…" : "Save Unit"}
+                          {savingUnit ? "Saving…" : "Save Unit Record"}
                         </button>
                       </form>
                     )}
 
                     {buildingUnits.length === 0 ? (
-                      <p className="text-sm text-muted">No units created yet for this building. Click "+ Add Unit" to add floors and apartment units.</p>
+                      <p className="text-xs text-[#586058]">No units registered yet for this building. Click &quot;+ Add Unit&quot; to configure residences.</p>
                     ) : (
                       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                         {buildingUnits.map(u => (
-                          <div key={u.id} className="p-3.5 rounded-xl bg-bg border border-line flex items-center justify-between gap-3 text-sm">
+                          <div key={u.id} className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E6E1D8] flex items-center justify-between gap-3 text-xs">
                             <div>
-                              <p className="font-bold text-ink">Unit {u.unitNumber}</p>
-                              <p className="text-xs text-muted">{u.category} · {u.sqft ? `${u.sqft} sqft · ` : ""}৳{u.rentAmount.toLocaleString()}/mo</p>
+                              <p className="font-semibold text-sm text-[#191C19]">Unit {u.unitNumber}</p>
+                              <p className="text-[11px] text-[#586058] mt-0.5">{u.category} · {u.sqft ? `${u.sqft} sqft · ` : ""}৳{u.rentAmount.toLocaleString()}/mo</p>
                             </div>
                             <div className="flex items-center gap-1.5">
                               <button
                                 onClick={() => handleToggleUnitStatus(u.id, u.status)}
-                                className={`px-2.5 py-1 rounded-full text-xs font-bold transition-colors ${
+                                className={`cursor-pointer px-2.5 py-1 rounded-full text-[10px] font-semibold tracking-wider uppercase transition-all border ${
                                   u.status === "OCCUPIED"
-                                    ? "bg-green-100 text-green-800 hover:bg-green-200"
-                                    : "bg-surface text-muted hover:bg-line"
+                                    ? "border-[#4E6051]/30 bg-[#4E6051]/10 text-[#4E6051]"
+                                    : "border-[#E6E1D8] bg-white text-[#586058]"
                                 }`}
                               >
                                 {u.status}
                               </button>
                               <button
                                 onClick={() => startEditUnit(u)}
-                                className="p-1 rounded-full border border-line hover:bg-surface text-muted hover:text-ink transition-colors"
+                                className="cursor-pointer p-1.5 rounded-full border border-[#E6E1D8] hover:bg-white text-[#586058] hover:text-[#191C19] transition-all"
                                 title="Edit Unit"
                               >
                                 <Edit2 className="size-3" />
                               </button>
                               <button
                                 onClick={() => handleDeleteUnit(u.id)}
-                                className="p-1 rounded-full border border-line hover:bg-red-50 text-accent-deep transition-colors"
+                                className="cursor-pointer p-1.5 rounded-full border border-[#E6E1D8] hover:bg-[#FDF2F0] text-[#C2361C] transition-all"
                                 title="Delete Unit"
                               >
                                 <Trash2 className="size-3" />
@@ -407,66 +419,66 @@ export default function OwnerBuildings() {
 
       {/* Edit Building Modal */}
       {editingBuilding && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div className="w-full max-w-lg rounded-[22px] bg-board p-6 border-2 border-ink shadow-[6px_6px_0_var(--ink)] space-y-4">
-            <div className="flex items-center justify-between border-b border-line pb-3">
-              <h2 className="text-lg font-bold">Edit Building</h2>
-              <button onClick={() => setEditingBuilding(null)} className="p-1 rounded-full hover:bg-surface">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+          <div className="w-full max-w-lg rounded-2xl bg-white p-6 sm:p-8 border border-[#E6E1D8] shadow-lg space-y-4">
+            <div className="flex items-center justify-between border-b border-[#E6E1D8] pb-3">
+              <h2 className="font-display text-xl font-normal text-[#191C19]">Edit Building Asset</h2>
+              <button onClick={() => setEditingBuilding(null)} className="cursor-pointer p-1.5 rounded-full hover:bg-[#FAF8F5] text-[#586058]">
                 <X className="size-5" />
               </button>
             </div>
-            <form onSubmit={handleEditBuildingSubmit} className="space-y-3">
+            <form onSubmit={handleEditBuildingSubmit} className="space-y-4 text-xs">
               <div>
-                <label className="text-xs font-semibold text-muted block mb-1">Building Name</label>
+                <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Building Name</label>
                 <input
                   value={editBuildingForm.name}
                   onChange={(e) => setEditBuildingForm((f) => ({ ...f, name: e.target.value }))}
                   required
-                  className="w-full rounded-xl border border-line px-3 py-2 bg-bg text-sm"
+                  className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-semibold text-muted block mb-1">City</label>
+                  <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">City</label>
                   <input
                     value={editBuildingForm.city}
                     onChange={(e) => setEditBuildingForm((f) => ({ ...f, city: e.target.value }))}
                     required
-                    className="w-full rounded-xl border border-line px-3 py-2 bg-bg text-sm"
+                    className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-muted block mb-1">Contact Phone</label>
+                  <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Contact Phone</label>
                   <input
                     value={editBuildingForm.contactPhone}
                     onChange={(e) => setEditBuildingForm((f) => ({ ...f, contactPhone: e.target.value }))}
-                    className="w-full rounded-xl border border-line px-3 py-2 bg-bg text-sm"
+                    className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
                   />
                 </div>
               </div>
               <div>
-                <label className="text-xs font-semibold text-muted block mb-1">Address</label>
+                <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Address</label>
                 <input
                   value={editBuildingForm.address}
                   onChange={(e) => setEditBuildingForm((f) => ({ ...f, address: e.target.value }))}
                   required
-                  className="w-full rounded-xl border border-line px-3 py-2 bg-bg text-sm"
+                  className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
                 />
               </div>
-              <div className="flex justify-end gap-2 pt-2">
+              <div className="flex justify-end gap-2.5 pt-3">
                 <button
                   type="button"
                   onClick={() => setEditingBuilding(null)}
-                  className="rounded-full border border-line px-4 py-2 text-xs font-semibold hover:bg-surface"
+                  className="cursor-pointer rounded-full border border-[#E6E1D8] px-5 py-2 text-xs font-semibold uppercase tracking-wider text-[#586058] hover:bg-[#FAF8F5]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={updatingBuilding}
-                  className="rounded-full bg-accent text-ink px-5 py-2 text-xs font-bold hover:bg-ink hover:text-board disabled:opacity-50"
+                  className="cursor-pointer rounded-full bg-[#191C19] text-[#FAF8F5] px-6 py-2 text-xs font-semibold uppercase tracking-wider hover:bg-black disabled:opacity-50 transition-all shadow-2xs"
                 >
-                  {updatingBuilding ? "Saving..." : "Update Building"}
+                  {updatingBuilding ? "Saving…" : "Update Asset"}
                 </button>
               </div>
             </form>
@@ -476,31 +488,31 @@ export default function OwnerBuildings() {
 
       {/* Edit Unit Modal */}
       {editingUnit && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div className="w-full max-w-lg rounded-[22px] bg-board p-6 border-2 border-ink shadow-[6px_6px_0_var(--ink)] space-y-4">
-            <div className="flex items-center justify-between border-b border-line pb-3">
-              <h2 className="text-lg font-bold">Edit Unit</h2>
-              <button onClick={() => setEditingUnit(null)} className="p-1 rounded-full hover:bg-surface">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+          <div className="w-full max-w-lg rounded-2xl bg-white p-6 sm:p-8 border border-[#E6E1D8] shadow-lg space-y-4">
+            <div className="flex items-center justify-between border-b border-[#E6E1D8] pb-3">
+              <h2 className="font-display text-xl font-normal text-[#191C19]">Edit Unit Details</h2>
+              <button onClick={() => setEditingUnit(null)} className="cursor-pointer p-1.5 rounded-full hover:bg-[#FAF8F5] text-[#586058]">
                 <X className="size-5" />
               </button>
             </div>
-            <form onSubmit={handleEditUnitSubmit} className="space-y-3">
+            <form onSubmit={handleEditUnitSubmit} className="space-y-4 text-xs">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-semibold text-muted block mb-1">Unit Number</label>
+                  <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Unit Number</label>
                   <input
                     value={editUnitForm.unitNumber}
                     onChange={(e) => setEditUnitForm((f) => ({ ...f, unitNumber: e.target.value }))}
                     required
-                    className="w-full rounded-xl border border-line px-3 py-2 bg-bg text-sm"
+                    className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-muted block mb-1">Category</label>
+                  <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Category</label>
                   <select
                     value={editUnitForm.category}
                     onChange={(e) => setEditUnitForm((f) => ({ ...f, category: e.target.value }))}
-                    className="w-full rounded-xl border border-line px-3 py-2 bg-bg text-sm"
+                    className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
                   >
                     <option value="APARTMENT">Apartment</option>
                     <option value="STUDIO">Studio</option>
@@ -511,51 +523,51 @@ export default function OwnerBuildings() {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-semibold text-muted block mb-1">Monthly Rent (৳)</label>
+                  <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Monthly Rent (৳)</label>
                   <input
                     type="number"
                     value={editUnitForm.rentAmount}
                     onChange={(e) => setEditUnitForm((f) => ({ ...f, rentAmount: Number(e.target.value) }))}
                     required
-                    className="w-full rounded-xl border border-line px-3 py-2 bg-bg text-sm"
+                    className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-muted block mb-1">Square Feet</label>
+                  <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Square Feet</label>
                   <input
                     type="number"
                     value={editUnitForm.sqft}
                     onChange={(e) => setEditUnitForm((f) => ({ ...f, sqft: Number(e.target.value) }))}
-                    className="w-full rounded-xl border border-line px-3 py-2 bg-bg text-sm"
+                    className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
                   />
                 </div>
               </div>
               <div>
-                <label className="text-xs font-semibold text-muted block mb-1">Status</label>
+                <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Status</label>
                 <select
                   value={editUnitForm.status}
                   onChange={(e) => setEditUnitForm((f) => ({ ...f, status: e.target.value }))}
-                  className="w-full rounded-xl border border-line px-3 py-2 bg-bg text-sm"
+                  className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
                 >
                   <option value="VACANT">VACANT</option>
                   <option value="OCCUPIED">OCCUPIED</option>
                   <option value="MAINTENANCE">MAINTENANCE</option>
                 </select>
               </div>
-              <div className="flex justify-end gap-2 pt-2">
+              <div className="flex justify-end gap-2.5 pt-3">
                 <button
                   type="button"
                   onClick={() => setEditingUnit(null)}
-                  className="rounded-full border border-line px-4 py-2 text-xs font-semibold hover:bg-surface"
+                  className="cursor-pointer rounded-full border border-[#E6E1D8] px-5 py-2 text-xs font-semibold uppercase tracking-wider text-[#586058] hover:bg-[#FAF8F5]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={updatingUnit}
-                  className="rounded-full bg-accent text-ink px-5 py-2 text-xs font-bold hover:bg-ink hover:text-board disabled:opacity-50"
+                  className="cursor-pointer rounded-full bg-[#191C19] text-[#FAF8F5] px-6 py-2 text-xs font-semibold uppercase tracking-wider hover:bg-black disabled:opacity-50 transition-all shadow-2xs"
                 >
-                  {updatingUnit ? "Saving..." : "Update Unit"}
+                  {updatingUnit ? "Saving…" : "Update Unit"}
                 </button>
               </div>
             </form>

@@ -97,16 +97,21 @@ export default function OwnerReports() {
 
   return (
     <section>
-      <div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="mb-8 sm:mb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="type-sign text-[clamp(1.9rem,4vw,3.5rem)]">Finances & Reports</h1>
-          <p className="text-muted text-sm mt-1">Track monthly rent collections, utility revenues, and operational expenses.</p>
+          <span className="text-[10px] font-semibold tracking-[0.24em] uppercase text-[#889088] block mb-1">
+            FINANCIAL INTELLIGENCE
+          </span>
+          <h1 className="font-display text-3xl sm:text-4xl font-normal text-[#191C19] tracking-tight">
+            Portfolio Financial Ledger
+          </h1>
+          <p className="text-[#586058] text-xs sm:text-sm mt-1">Track monthly rent collections, utility revenues, and operational expenses.</p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <select
             value={selectedBuilding}
             onChange={(e) => setSelectedBuilding(e.target.value)}
-            className="rounded-xl border-2 border-ink px-4 py-2 text-sm bg-board font-semibold"
+            className="rounded-full border border-[#E6E1D8] px-4 py-2 text-xs bg-white text-[#191C19] font-medium shadow-2xs focus:border-[#191C19] focus:outline-none"
           >
             <option value="">All Buildings</option>
             {buildings.map((b) => (
@@ -115,30 +120,35 @@ export default function OwnerReports() {
           </select>
           <button
             onClick={() => setShowAddExpense(!showAddExpense)}
-            className="rounded-full bg-accent text-ink px-4 py-2 text-sm font-bold hover:bg-ink hover:text-board transition-colors flex items-center gap-1.5"
+            className="cursor-pointer rounded-full bg-[#191C19] text-[#FAF8F5] px-4 py-2 text-xs font-semibold uppercase tracking-wider hover:bg-black transition-all shadow-2xs flex items-center gap-1.5"
           >
-            <PlusCircle className="size-4" /> {showAddExpense ? "Cancel" : "Add Expense"}
+            <PlusCircle className="size-3.5" /> {showAddExpense ? "Cancel" : "Add Expense"}
           </button>
           <button
             onClick={() => window.print()}
-            className="rounded-full border-2 border-ink px-4 py-2 text-sm font-semibold hover:bg-ink hover:text-board transition-colors flex items-center gap-1.5"
+            className="cursor-pointer rounded-full border border-[#E6E1D8] bg-white px-4 py-2 text-xs font-semibold text-[#191C19] hover:border-[#191C19] transition-all flex items-center gap-1.5 shadow-2xs"
           >
-            <Printer className="size-4" /> Print / PDF
+            <Printer className="size-3.5" /> Print / PDF
           </button>
         </div>
       </div>
 
       {showAddExpense && (
-        <form onSubmit={handleAddExpense} className="mb-8 rounded-[22px] bg-board p-6 border-2 border-ink shadow-[4px_4px_0_var(--ink)] space-y-4">
-          <h2 className="font-bold text-lg text-ink">Record Building / Operational Expense</h2>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <form onSubmit={handleAddExpense} className="mb-8 rounded-2xl border border-[#E6E1D8] bg-white p-6 sm:p-8 shadow-2xs space-y-4">
+          <div>
+            <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#889088] block mb-1">
+              RECORD EXPENDITURE
+            </span>
+            <h2 className="font-display text-xl sm:text-2xl font-normal text-[#191C19]">Operational Expense Record</h2>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 text-xs">
             <div>
-              <label className="text-sm font-semibold text-muted block mb-1">Building</label>
+              <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Building Asset</label>
               <select
                 value={form.buildingId}
                 onChange={(e) => setForm((f) => ({ ...f, buildingId: e.target.value }))}
                 required
-                className="w-full rounded-xl border-2 border-line px-4 py-2.5 text-sm bg-bg"
+                className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
               >
                 <option value="">Select Building</option>
                 {buildings.map((b) => (
@@ -147,11 +157,11 @@ export default function OwnerReports() {
               </select>
             </div>
             <div>
-              <label className="text-sm font-semibold text-muted block mb-1">Category</label>
+              <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Category</label>
               <select
                 value={form.category}
                 onChange={(e) => setForm((f) => ({ ...f, category: e.target.value }))}
-                className="w-full rounded-xl border-2 border-line px-4 py-2.5 text-sm bg-bg"
+                className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
               >
                 <option value="MAINTENANCE">Maintenance</option>
                 <option value="UTILITY">Utility</option>
@@ -161,43 +171,43 @@ export default function OwnerReports() {
               </select>
             </div>
             <div>
-              <label className="text-sm font-semibold text-muted block mb-1">Amount (৳)</label>
+              <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Amount (৳)</label>
               <input
                 type="number"
                 value={form.amount || ""}
                 onChange={(e) => setForm((f) => ({ ...f, amount: Number(e.target.value) }))}
                 placeholder="Amount"
                 required
-                className="w-full rounded-xl border-2 border-line px-4 py-2.5 text-sm bg-bg"
+                className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
               />
             </div>
             <div>
-              <label className="text-sm font-semibold text-muted block mb-1">Date</label>
+              <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Date</label>
               <input
                 type="date"
                 value={form.date}
                 onChange={(e) => setForm((f) => ({ ...f, date: e.target.value }))}
                 required
-                className="w-full rounded-xl border-2 border-line px-4 py-2.5 text-sm bg-bg"
+                className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
               />
             </div>
           </div>
-          <div>
-            <label className="text-sm font-semibold text-muted block mb-1">Description / Memo</label>
+          <div className="text-xs">
+            <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Description / Memo</label>
             <input
               type="text"
               value={form.description}
               onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
-              placeholder="e.g. Water motor rewinding, lift maintenance..."
-              className="w-full rounded-xl border-2 border-line px-4 py-2.5 text-sm bg-bg"
+              placeholder="e.g. Water motor rewinding, elevator maintenance..."
+              className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
             />
           </div>
           <button
             type="submit"
             disabled={saving}
-            className="rounded-full bg-accent text-ink px-6 py-2.5 font-bold hover:bg-ink hover:text-board transition-colors disabled:opacity-50"
+            className="cursor-pointer rounded-full bg-[#191C19] text-[#FAF8F5] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider hover:bg-black transition-all disabled:opacity-50 shadow-2xs"
           >
-            {saving ? "Saving..." : "Save Expense"}
+            {saving ? "Saving…" : "Save Expense Record"}
           </button>
         </form>
       )}
@@ -205,76 +215,81 @@ export default function OwnerReports() {
       {loading ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="skeleton h-28 rounded-[22px]" />
+            <div key={i} className="h-28 rounded-2xl border border-[#E6E1D8] bg-white animate-pulse" />
           ))}
         </div>
       ) : (
         <div className="space-y-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="rounded-[22px] p-5 border-2 border-ink shadow-[4px_4px_0_var(--ink)] bg-board">
-              <div className="flex items-center justify-between text-muted text-sm font-semibold">
+            <div className="rounded-2xl p-6 border border-[#E6E1D8] bg-white shadow-2xs">
+              <div className="flex items-center justify-between text-[#889088] text-[10px] font-semibold uppercase tracking-wider">
                 <span>Rent Collections</span>
-                <TrendingUp className="size-4 text-emerald-600" />
+                <TrendingUp className="size-3.5 text-[#4E6051]" />
               </div>
-              <p className="mt-2 text-2xl font-black text-ink">৳{(summary?.totalRentCollected ?? 0).toLocaleString()}</p>
-              <p className="text-xs text-muted mt-1">Outstanding: ৳{(summary?.outstandingRent ?? 0).toLocaleString()}</p>
+              <p className="mt-2 font-display text-2xl sm:text-3xl font-normal text-[#191C19]">৳{(summary?.totalRentCollected ?? 0).toLocaleString()}</p>
+              <p className="text-xs text-[#889088] mt-1">Outstanding: ৳{(summary?.outstandingRent ?? 0).toLocaleString()}</p>
             </div>
 
-            <div className="rounded-[22px] p-5 border-2 border-ink shadow-[4px_4px_0_var(--ink)] bg-board">
-              <div className="flex items-center justify-between text-muted text-sm font-semibold">
+            <div className="rounded-2xl p-6 border border-[#E6E1D8] bg-white shadow-2xs">
+              <div className="flex items-center justify-between text-[#889088] text-[10px] font-semibold uppercase tracking-wider">
                 <span>Utility Collections</span>
-                <TrendingUp className="size-4 text-emerald-600" />
+                <TrendingUp className="size-3.5 text-[#4E6051]" />
               </div>
-              <p className="mt-2 text-2xl font-black text-ink">৳{(summary?.totalUtilitiesCollected ?? 0).toLocaleString()}</p>
-              <p className="text-xs text-muted mt-1">Unpaid: ৳{(summary?.outstandingUtilities ?? 0).toLocaleString()}</p>
+              <p className="mt-2 font-display text-2xl sm:text-3xl font-normal text-[#191C19]">৳{(summary?.totalUtilitiesCollected ?? 0).toLocaleString()}</p>
+              <p className="text-xs text-[#889088] mt-1">Unpaid: ৳{(summary?.outstandingUtilities ?? 0).toLocaleString()}</p>
             </div>
 
-            <div className="rounded-[22px] p-5 border-2 border-ink shadow-[4px_4px_0_var(--ink)] bg-board">
-              <div className="flex items-center justify-between text-muted text-sm font-semibold">
+            <div className="rounded-2xl p-6 border border-[#E6E1D8] bg-white shadow-2xs">
+              <div className="flex items-center justify-between text-[#889088] text-[10px] font-semibold uppercase tracking-wider">
                 <span>Total Expenses</span>
-                <TrendingDown className="size-4 text-accent-deep" />
+                <TrendingDown className="size-3.5 text-[#A46944]" />
               </div>
-              <p className="mt-2 text-2xl font-black text-accent-deep">৳{(summary?.totalExpenses ?? 0).toLocaleString()}</p>
-              <p className="text-xs text-muted mt-1">Direct & Maintenance</p>
+              <p className="mt-2 font-display text-2xl sm:text-3xl font-normal text-[#A46944]">৳{(summary?.totalExpenses ?? 0).toLocaleString()}</p>
+              <p className="text-xs text-[#889088] mt-1">Direct & Maintenance</p>
             </div>
 
-            <div className="rounded-[22px] p-5 border-2 border-ink shadow-[4px_4px_0_var(--ink)] bg-accent/20">
-              <div className="flex items-center justify-between text-muted text-sm font-semibold">
+            <div className="rounded-2xl p-6 border border-[#4E6051]/30 bg-[#4E6051]/5 shadow-2xs">
+              <div className="flex items-center justify-between text-[#889088] text-[10px] font-semibold uppercase tracking-wider">
                 <span>Net Monthly Income</span>
-                <DollarSign className="size-4 text-ink" />
+                <DollarSign className="size-3.5 text-[#4E6051]" />
               </div>
-              <p className="mt-2 text-2xl font-black text-ink">৳{(summary?.netIncome ?? 0).toLocaleString()}</p>
-              <p className="text-xs font-semibold text-emerald-800 mt-1">Collections - Expenses</p>
+              <p className="mt-2 font-display text-2xl sm:text-3xl font-normal text-[#191C19]">৳{(summary?.netIncome ?? 0).toLocaleString()}</p>
+              <p className="text-xs font-semibold text-[#4E6051] mt-1">Collections - Expenses</p>
             </div>
           </div>
 
           {/* Expenses Table */}
-          <div className="rounded-[22px] bg-board p-6 border-2 border-ink shadow-[4px_4px_0_var(--ink)]">
-            <h2 className="text-xl font-bold mb-4">Recent Operational Expenses</h2>
+          <div className="rounded-2xl bg-white border border-[#E6E1D8] shadow-2xs overflow-hidden">
+            <div className="p-6 border-b border-[#E6E1D8]">
+              <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#889088] block mb-1">
+                LEDGER AUDIT
+              </span>
+              <h2 className="font-display text-xl sm:text-2xl font-normal text-[#191C19]">Recent Operational Expenses</h2>
+            </div>
             {expenses.length === 0 ? (
-              <p className="text-muted text-sm">No expenses recorded yet.</p>
+              <p className="text-[#586058] text-xs p-6">No operational expenses recorded yet.</p>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-sm">
-                  <thead className="border-b-2 border-line text-xs uppercase text-muted">
+                <table className="w-full text-left text-xs">
+                  <thead className="border-b border-[#E6E1D8] bg-[#FAF8F5] text-[10px] uppercase font-semibold text-[#889088] tracking-wider">
                     <tr>
-                      <th className="py-3 px-4">Date</th>
-                      <th className="py-3 px-4">Category</th>
-                      <th className="py-3 px-4">Description</th>
-                      <th className="py-3 px-4 text-right">Amount (৳)</th>
+                      <th className="py-3 px-6">Date</th>
+                      <th className="py-3 px-6">Category</th>
+                      <th className="py-3 px-6">Description</th>
+                      <th className="py-3 px-6 text-right">Amount (৳)</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-line">
+                  <tbody className="divide-y divide-[#E6E1D8]">
                     {expenses.map((e) => (
-                      <tr key={e.id} className="hover:bg-bg/50">
-                        <td className="py-3 px-4 text-muted">{new Date(e.date).toLocaleDateString()}</td>
-                        <td className="py-3 px-4">
-                          <span className="font-semibold text-xs px-2.5 py-1 rounded-full bg-surface border border-line">
+                      <tr key={e.id} className="hover:bg-[#FAF8F5]/50 transition-colors">
+                        <td className="py-3.5 px-6 text-[#586058]">{new Date(e.date).toLocaleDateString()}</td>
+                        <td className="py-3.5 px-6">
+                          <span className="font-semibold text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#FAF8F5] border border-[#E6E1D8] text-[#586058]">
                             {e.category}
                           </span>
                         </td>
-                        <td className="py-3 px-4 font-medium text-ink">{e.description || "—"}</td>
-                        <td className="py-3 px-4 text-right font-bold text-accent-deep">৳{e.amount.toLocaleString()}</td>
+                        <td className="py-3.5 px-6 font-medium text-[#191C19]">{e.description || "—"}</td>
+                        <td className="py-3.5 px-6 text-right font-medium text-[#A46944]">৳{e.amount.toLocaleString()}</td>
                       </tr>
                     ))}
                   </tbody>

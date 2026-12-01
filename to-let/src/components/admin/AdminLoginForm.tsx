@@ -27,14 +27,14 @@ export function AdminLoginForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 max-w-[28ch]">
+    <form onSubmit={handleSubmit} className="space-y-5">
       <FormField id="email" label="Email address" hint="Platform admin email">
         <input
           id="email"
           type="email"
           autoComplete="email"
           required
-          className="input"
+          className="w-full rounded-xl border border-[#E6E1D8] bg-[#FAF8F5] px-4 py-3 text-sm text-[#191C19] placeholder-[#889088] transition-all focus:border-[#191C19] focus:bg-white focus:outline-none"
           value={email}
           onChange={(e: React.ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
         />
@@ -45,24 +45,22 @@ export function AdminLoginForm() {
           type="password"
           autoComplete="current-password"
           required
-          className="input"
+          className="w-full rounded-xl border border-[#E6E1D8] bg-[#FAF8F5] px-4 py-3 text-sm text-[#191C19] placeholder-[#889088] transition-all focus:border-[#191C19] focus:bg-white focus:outline-none"
           value={password}
           onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)}
         />
       </FormField>
       {error && (
-        <p id="login-error" role="alert" className="mt-1.5 text-sm font-semibold text-accent-deep">
+        <div id="login-error" role="alert" className="rounded-xl border border-[#F5C2B8] bg-[#FDF2F0] p-3 text-xs font-semibold text-[#C2361C]">
           {error}
-        </p>
+        </div>
       )}
       <button
         type="submit"
         disabled={busy}
-        className={`rounded-full px-5 py-3 font-bold disabled:opacity-70 ${
-          busy ? "bg-surface text-muted" : "bg-accent text-ink hover:bg-ink hover:text-board"
-        }`}
+        className="w-full cursor-pointer rounded-full bg-[#191C19] px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#FAF8F5] transition-all hover:bg-black disabled:opacity-50"
       >
-        {busy ? "Signing in…" : "Sign in"}
+        {busy ? "Authenticating…" : "Authenticate Session"}
       </button>
     </form>
   );

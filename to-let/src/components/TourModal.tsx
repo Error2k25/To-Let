@@ -30,23 +30,22 @@ export function TourModal({ slug, title }: { slug: string; title: string }) {
     <>
       <button
         onClick={() => setOpen(true)}
-        className="w-full rounded-full bg-accent px-4 sm:px-6 py-4 font-bold text-ink hover:bg-ink hover:text-board"
+        className="w-full rounded-full bg-[#191C19] px-6 py-4 font-semibold text-xs tracking-wider uppercase text-[#FAF8F5] hover:bg-[#2B302B] active:scale-[0.98] transition-all duration-300 shadow-sm"
       >
-        {booked ? "Change tour" : "Book a tour"}
+        {booked ? "Reschedule Private Viewing" : "Schedule Private Viewing"}
       </button>
       {booked && (
-        <p className="mt-3 text-center text-sm text-muted">
-          Tour booked for {pretty(booked.date)} at {booked.time}
+        <p className="mt-3 text-center text-xs text-[#586058] font-medium">
+          Viewing scheduled for <span className="font-semibold text-[#191C19]">{pretty(booked.date)} at {booked.time}</span>
         </p>
       )}
 
-      {/* Portal: the sticky sidebar's stacking context would keep the overlay under the header. */}
       {mounted &&
         createPortal(
           <AnimatePresence>
             {open && (
               <motion.div
-                className="fixed inset-0 z-[60] grid place-items-end bg-ink/40 backdrop-blur-sm sm:place-items-center"
+                className="fixed inset-0 z-[60] grid place-items-end bg-[#191C19]/60 backdrop-blur-sm sm:place-items-center"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -55,13 +54,13 @@ export function TourModal({ slug, title }: { slug: string; title: string }) {
                 <motion.div
                   role="dialog"
                   aria-modal="true"
-                  aria-label={`Book a tour of ${title}`}
+                  aria-label={`Schedule a private viewing of ${title}`}
                   onClick={(e) => e.stopPropagation()}
-                  initial={{ y: 40, opacity: 0 }}
+                  initial={{ y: 24, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
-                  exit={{ y: 40, opacity: 0 }}
+                  exit={{ y: 24, opacity: 0 }}
                   transition={{ type: "spring", damping: 28, stiffness: 320 }}
-                  className="max-h-[92dvh] w-full overflow-y-auto rounded-t-[28px] border-2 border-ink bg-bg p-4 sm:max-w-lg sm:rounded-[28px] sm:p-8"
+                  className="max-h-[92dvh] w-full overflow-y-auto rounded-t-3xl border border-[#E6E1D8] bg-[#FAF8F5] p-6 sm:max-w-lg sm:rounded-3xl sm:p-8 shadow-[0_24px_64px_rgba(25,28,25,0.2)]"
                 >
                   <TourForm
                     title={title}
@@ -114,7 +113,6 @@ function TourForm({
       num: dt.getDate(),
     };
   });
-  // A previous booking's day may have passed; only reuse it if it's still offered.
   const [date, setDate] = useState(days.some((d) => d.iso === initial?.date) ? initial!.date : days[0].iso);
   const [time, setTime] = useState(initial?.time ?? TIMES[1]);
   const [name, setName] = useState(initial?.name ?? "");
@@ -123,39 +121,41 @@ function TourForm({
   if (done)
     return (
       <div className="flex flex-col items-center py-4 text-center">
-        {/* Stamp: slams down onto the card, then settles. */}
         <motion.div
-          initial={{ scale: 2.4, rotate: -18, opacity: 0 }}
-          animate={{ scale: 1, rotate: -4, opacity: 1 }}
-          transition={{ type: "spring", stiffness: 420, damping: 18 }}
+          initial={{ scale: 1.4, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ type: "spring", stiffness: 280, damping: 20 }}
+          className="w-full max-w-xs"
         >
           <Sign>
-            <p className="type-sign text-5xl sm:text-6xl">Booked</p>
-            <p className="mt-1 border-t-2 border-ink pt-2 text-base sm:text-lg font-bold text-ink">
+            <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#4E6051] block mb-1">
+              CONFIRMED
+            </span>
+            <p className="font-display text-4xl sm:text-5xl font-normal text-[#191C19]">Reserved</p>
+            <p className="mt-2 border-t border-[#E6E1D8] pt-2 text-xs sm:text-sm font-semibold text-[#191C19]">
               {pretty(date)}, {time}
             </p>
           </Sign>
         </motion.div>
-        <motion.p initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }} className="mt-6 sm:mt-8 text-base sm:text-lg">
-          See you there, {name.split(" ")[0]}.
+        <motion.p initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="font-display mt-6 sm:mt-8 text-xl sm:text-2xl text-[#191C19]">
+          We look forward to meeting you, {name.split(" ")[0]}.
         </motion.p>
-        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }} className="mt-1 text-muted">
-          {title}. Find it any time under your list in the header.
+        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="mt-1 text-xs sm:text-sm text-[#586058] max-w-xs">
+          Your private viewing for {title} is confirmed. A concierge advisor will welcome you.
         </motion.p>
         <button
           onClick={onClose}
-          className="mt-6 sm:mt-8 rounded-full bg-ink px-4 sm:px-6 py-3 font-bold text-board"
+          className="mt-6 sm:mt-8 rounded-full bg-[#191C19] px-7 py-3 text-xs font-semibold uppercase tracking-wider text-[#FAF8F5] hover:bg-[#2B302B] transition-all"
         >
-          Done
+          Close Window
         </button>
       </div>
     );
 
   const chip = (on: boolean) =>
-    `relative rounded-2xl border-2 px-3 py-2.5 text-sm transition-colors ${on ? "border-ink text-board" : "border-line hover:border-ink"}`;
-  // Selected chip background slides between options.
+    `relative rounded-xl border px-3 py-2 text-xs transition-colors ${on ? "border-[#191C19] text-[#FAF8F5]" : "border-[#E6E1D8] bg-white text-[#191C19] hover:border-[#191C19]"}`;
   const pill = (id: string) => (
-    <motion.span layoutId={id} className="absolute -inset-[2px] rounded-2xl bg-ink" transition={{ type: "spring", stiffness: 500, damping: 36 }} />
+    <motion.span layoutId={id} className="absolute -inset-[1px] rounded-xl bg-[#191C19]" transition={{ type: "spring", stiffness: 500, damping: 36 }} />
   );
 
   return (
@@ -168,21 +168,24 @@ function TourForm({
     >
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h2 className="type-sign text-4xl sm:text-5xl">Book a tour</h2>
-          <p className="mt-1 text-muted">{title}</p>
+          <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#889088] block mb-1">
+            ATELIER PRIVATE VIEWING
+          </span>
+          <h2 className="font-display text-2xl sm:text-3xl font-normal text-[#191C19]">Book an appointment</h2>
+          <p className="mt-1 text-xs text-[#586058] truncate max-w-sm">{title}</p>
         </div>
         <button
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="rounded-full p-2 hover:bg-surface"
+          className="grid size-9 place-items-center rounded-full border border-[#E6E1D8] text-[#586058] hover:bg-[#FAF8F5] hover:text-[#191C19] transition-all"
         >
-          <X className="size-5" />
+          <X className="size-4" />
         </button>
       </div>
 
-      <fieldset className="mt-6 sm:mt-8">
-        <legend className="mb-3 text-sm text-muted">Day</legend>
+      <fieldset className="mt-6">
+        <legend className="mb-2 text-xs font-semibold tracking-wider uppercase text-[#889088]">Select Preferred Day</legend>
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
           {days.map((d) => (
             <button
@@ -193,22 +196,22 @@ function TourForm({
               aria-pressed={date === d.iso}
             >
               {date === d.iso && pill("tour-day")}
-              <span className="relative block text-sm opacity-80">{d.day}</span>
-              <span className="relative text-base sm:text-lg font-bold">{d.num}</span>
+              <span className="relative block text-[10px] opacity-75">{d.day}</span>
+              <span className="relative text-sm sm:text-base font-semibold">{d.num}</span>
             </button>
           ))}
         </div>
       </fieldset>
 
-      <fieldset className="mt-4 sm:mt-6">
-        <legend className="mb-3 text-sm text-muted">Time</legend>
+      <fieldset className="mt-5">
+        <legend className="mb-2 text-xs font-semibold tracking-wider uppercase text-[#889088]">Select Time Window</legend>
         <div className="grid grid-cols-4 gap-2">
           {TIMES.map((t) => (
             <button
               type="button"
               key={t}
               onClick={() => setTime(t)}
-              className={`${chip(time === t)} font-semibold`}
+              className={`${chip(time === t)} font-medium`}
               aria-pressed={time === t}
             >
               {time === t && pill("tour-time")}
@@ -218,26 +221,27 @@ function TourForm({
         </div>
       </fieldset>
 
-      <label className="mt-4 sm:mt-6 block">
-        <span className="mb-2 block text-sm text-muted">Your name</span>
+      <label className="mt-5 block">
+        <span className="mb-2 block text-xs font-semibold tracking-wider uppercase text-[#889088]">Your Full Name</span>
         <input
           required
           minLength={2}
           maxLength={60}
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="w-full rounded-2xl border-2 border-line bg-board px-4 py-3 outline-none focus:border-ink"
+          placeholder="e.g. Rafiq Ahmed"
+          className="w-full rounded-xl border border-[#E6E1D8] bg-white px-4 py-3 text-xs sm:text-sm text-[#191C19] outline-none focus:border-[#191C19] transition-colors"
         />
       </label>
 
       <button
         type="submit"
-        className="mt-6 sm:mt-8 w-full rounded-full bg-accent px-4 sm:px-6 py-4 font-bold text-ink hover:bg-ink hover:text-board"
+        className="mt-6 w-full rounded-full bg-[#191C19] px-6 py-3.5 font-semibold text-xs tracking-wider uppercase text-[#FAF8F5] hover:bg-[#2B302B] transition-all duration-300 shadow-sm"
       >
-        Book tour
+        Confirm Viewing Request
       </button>
-      <p className="mt-3 text-center text-sm text-muted">
-        This is a demo. Your booking is saved on this device only.
+      <p className="mt-3 text-center text-[11px] text-[#889088]">
+        Viewing requests are held for 24 hours. A representative will confirm by phone.
       </p>
     </form>
   );

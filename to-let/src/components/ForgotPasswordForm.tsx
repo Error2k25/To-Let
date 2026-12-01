@@ -20,7 +20,7 @@ const resetRules = {
 };
 
 const STRENGTH = ["Too short", "Weak", "Fair", "Good", "Strong"];
-const slide = { initial: { opacity: 0, x: 40 }, animate: { opacity: 1, x: 0 }, exit: { opacity: 0, x: -40 }, transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] as const } };
+const slide = { initial: { opacity: 0, x: 20 }, animate: { opacity: 1, x: 0 }, exit: { opacity: 0, x: -20 }, transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] as const } };
 
 export function ForgotPasswordForm() {
   const router = useRouter();
@@ -110,9 +110,15 @@ export function ForgotPasswordForm() {
 
   const err = (k: string) => ({ "aria-invalid": Boolean(errors[k]), "aria-describedby": errors[k] ? `${k}-error` : undefined });
   const alert = failure && (
-    <motion.p role="alert" initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: [0, -6, 6, -3, 0] }} exit={{ opacity: 0 }} transition={{ type: "tween", duration: 0.4 }} className="rounded-2xl border-2 border-accent-deep bg-board px-4 py-3 text-sm font-semibold text-accent-deep">
+    <motion.div
+      role="alert"
+      initial={{ opacity: 0, y: -6 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0 }}
+      className="rounded-2xl border border-[#F5C2B8] bg-[#FDF2F0] px-4 py-3 text-xs font-medium text-[#C2361C]"
+    >
       {failure}
-    </motion.p>
+    </motion.div>
   );
 
   return (
@@ -121,23 +127,37 @@ export function ForgotPasswordForm() {
         <motion.form key="phone" {...slide} onSubmit={handleRequestOtp} noValidate onChange={clearOnEdit(setErrors)} className="space-y-5">
           <AnimatePresence>{alert}</AnimatePresence>
 
-          <p className="text-sm text-muted">
-            Enter the mobile number registered with your account. We will send an SMS with a 6-digit verification code.
+          <p className="text-xs text-[#586058] leading-relaxed">
+            Enter the registered mobile phone number associated with your account. A 6-digit verification code will be dispatched via SMS.
           </p>
 
-          <FormField id="phone" label="Registered mobile number" error={errors.phone}>
-            <input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="01712-345678" maxLength={20} className={inputClass} {...err("phone")} />
+          <FormField id="phone" label="Registered Mobile Number" error={errors.phone}>
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              placeholder="01712-345678"
+              maxLength={20}
+              className={inputClass}
+              {...err("phone")}
+            />
           </FormField>
 
-          <button type="submit" disabled={busy} className="flex w-full items-center justify-center gap-2 rounded-full bg-accent px-4 py-4 font-bold text-ink hover:bg-ink hover:text-board disabled:opacity-70 sm:px-6">
-            {busy && <Loader2 className="size-4 animate-spin" />}
-            {busy ? "Sending code…" : "Send verification code"}
+          <button
+            type="submit"
+            disabled={busy}
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-[#191C19] px-6 py-3.5 text-xs font-semibold tracking-wider uppercase text-[#FAF8F5] hover:bg-[#2B302B] transition-all shadow-xs disabled:opacity-60"
+          >
+            {busy && <Loader2 className="size-3.5 animate-spin" />}
+            {busy ? "Transmitting Code…" : "Dispatch Recovery Code"}
           </button>
 
-          <p className="text-center text-muted">
-            Remember your password?{" "}
-            <Link href="/login" className="font-bold text-ink underline">
-              Log in
+          <p className="text-center text-xs text-[#586058] pt-1">
+            Recalled your password?{" "}
+            <Link href="/login" className="font-semibold text-[#191C19] underline underline-offset-2 hover:text-[#4E6051]">
+              Sign in
             </Link>
           </p>
         </motion.form>
@@ -151,71 +171,97 @@ export function ForgotPasswordForm() {
               setFailure("");
               setStep("phone");
             }}
-            className="flex items-center gap-2 text-sm font-semibold text-muted hover:text-ink"
+            className="flex items-center gap-1.5 text-xs font-semibold text-[#586058] hover:text-[#191C19]"
           >
-            <ArrowLeft className="size-4" /> Change phone number
+            <ArrowLeft className="size-3.5" /> Adjust mobile number
           </button>
 
           <div>
-            <h2 className="text-lg font-bold sm:text-xl">Enter verification code</h2>
-            <p className="mt-1 text-muted">We sent a 6-digit code to {phone}.</p>
+            <h2 className="font-display text-lg font-normal sm:text-xl text-[#191C19]">
+              Enter Recovery Code
+            </h2>
+            <p className="mt-1 text-xs text-[#586058]">
+              A 6-digit recovery code was transmitted to {phone}.
+            </p>
           </div>
 
           <AnimatePresence>{alert}</AnimatePresence>
 
           <CodeInput value={otp} onChange={setOtp} />
 
-          <div className="flex items-center justify-between text-sm">
-            <span className="text-muted">Didn&rsquo;t receive code?</span>
+          <div className="flex items-center justify-between text-xs">
+            <span className="text-[#889088]">Didn&rsquo;t receive code?</span>
             <button
               type="button"
               onClick={handleResend}
               disabled={resendCooldown > 0 || resendBusy}
-              className="flex items-center gap-1.5 font-bold text-ink underline disabled:text-muted disabled:no-underline"
+              className="flex items-center gap-1.5 font-semibold text-[#191C19] underline disabled:text-[#889088] disabled:no-underline"
             >
-              {resendBusy && <RotateCw className="size-3.5 animate-spin" />}
+              {resendBusy && <RotateCw className="size-3 animate-spin" />}
               {resendCooldown > 0 ? `Resend in ${resendCooldown}s` : "Resend code"}
             </button>
           </div>
 
           <div>
-            <FormField id="newPassword" label="New password" error={errors.newPassword}>
-              <PasswordInput id="newPassword" name="newPassword" autoComplete="new-password" maxLength={128} value={newPassword} onChange={(e) => setNewPassword(e.target.value)} {...err("newPassword")} />
+            <FormField id="newPassword" label="New Password" error={errors.newPassword}>
+              <PasswordInput
+                id="newPassword"
+                name="newPassword"
+                autoComplete="new-password"
+                maxLength={128}
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                placeholder="Minimum 8 characters"
+                {...err("newPassword")}
+              />
             </FormField>
             <div className="mt-2 flex items-center gap-3" aria-live="polite">
               <div className="flex flex-1 gap-1.5">
                 {[1, 2, 3, 4].map((n) => (
-                  <span key={n} className="h-1.5 flex-1 overflow-hidden rounded-full bg-line">
-                    <motion.span className={`block h-full rounded-full ${score <= 1 ? "bg-accent-deep" : score === 2 ? "bg-accent" : "bg-lagoon"}`} initial={false} animate={{ width: score >= n ? "100%" : "0%" }} transition={{ duration: 0.3 }} />
+                  <span key={n} className="h-1 flex-1 overflow-hidden rounded-full bg-[#E6E1D8]">
+                    <motion.span
+                      className={`block h-full rounded-full ${score <= 1 ? "bg-[#C2361C]" : score === 2 ? "bg-[#A46944]" : "bg-[#4E6051]"}`}
+                      initial={false}
+                      animate={{ width: score >= n ? "100%" : "0%" }}
+                      transition={{ duration: 0.3 }}
+                    />
                   </span>
                 ))}
               </div>
-              <span className="w-20 text-right text-sm font-semibold text-muted">{newPassword ? STRENGTH[score] : "8+ characters"}</span>
+              <span className="w-24 text-right text-[11px] font-mono text-[#889088]">
+                {newPassword ? STRENGTH[score] : "8+ characters"}
+              </span>
             </div>
           </div>
 
-          <button type="submit" disabled={busy} className="flex w-full items-center justify-center gap-2 rounded-full bg-accent px-4 py-4 font-bold text-ink hover:bg-ink hover:text-board disabled:opacity-70 sm:px-6">
-            {busy && <Loader2 className="size-4 animate-spin" />}
-            {busy ? "Resetting password…" : "Reset password"}
+          <button
+            type="submit"
+            disabled={busy}
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-[#191C19] px-6 py-3.5 text-xs font-semibold tracking-wider uppercase text-[#FAF8F5] hover:bg-[#2B302B] transition-all shadow-xs disabled:opacity-60"
+          >
+            {busy && <Loader2 className="size-3.5 animate-spin" />}
+            {busy ? "Updating…" : "Reset & Save Password"}
           </button>
         </motion.form>
       )}
 
       {step === "done" && (
         <motion.div key="done" {...slide} className="flex flex-col items-start gap-4 sm:gap-6">
-          <div className="flex items-center gap-3 text-lagoon">
-            <CheckCircle2 className="size-8" />
-            <h2 className="text-xl font-bold sm:text-2xl text-ink">Password reset successful</h2>
+          <div className="flex items-center gap-3 text-[#4E6051]">
+            <CheckCircle2 className="size-6" />
+            <h2 className="font-display text-xl sm:text-2xl font-normal text-[#191C19]">
+              Password reset verified
+            </h2>
           </div>
-          <p className="text-base text-muted">
-            Your account password has been updated. You can now log in using your registered email and new password.
+          <p className="text-xs sm:text-sm text-[#586058] leading-relaxed">
+            Your account credentials have been securely refreshed. You may now sign in using your updated password.
           </p>
           <button
             type="button"
             onClick={() => router.push("/login")}
-            className="rounded-full bg-accent px-6 py-3 font-bold text-ink hover:bg-ink hover:text-board"
+            className="rounded-full bg-[#191C19] px-7 py-3 text-xs font-semibold tracking-wider uppercase text-[#FAF8F5] hover:bg-[#2B302B] transition-all shadow-xs"
           >
-            Log in now
+            Sign in now
           </button>
         </motion.div>
       )}

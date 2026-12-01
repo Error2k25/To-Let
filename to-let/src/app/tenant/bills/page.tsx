@@ -41,42 +41,61 @@ export default function TenantBills() {
     });
   }, []);
 
-  const statusColor: Record<string, string> = {
-    PAID: "bg-green-100 text-green-800",
-    PARTIAL: "bg-yellow-100 text-yellow-800",
-    UNPAID: "bg-red-100 text-red-800",
+  const statusBadgeStyle: Record<string, string> = {
+    PAID: "border-[#4E6051]/30 bg-[#4E6051]/10 text-[#4E6051]",
+    PARTIAL: "border-[#A46944]/30 bg-[#A46944]/10 text-[#A46944]",
+    UNPAID: "border-[#F5C2B8] bg-[#FDF2F0] text-[#C2361C]",
   };
 
   return (
     <section>
-      <div className="mb-8 flex items-center justify-between gap-4">
-        <h1 className="type-sign text-[clamp(1.9rem,4vw,3.5rem)]">My Bills</h1>
-        <a href="/tenant/payments" className="rounded-full bg-accent text-ink px-5 py-2.5 text-sm font-semibold hover:bg-ink hover:text-board">
+      <div className="mb-8 sm:mb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span className="text-[10px] font-semibold tracking-[0.24em] uppercase text-[#889088] block mb-1">
+            ACCOUNT BILLING
+          </span>
+          <h1 className="font-display text-3xl sm:text-4xl font-normal text-[#191C19] tracking-tight">
+            Invoices & Statements
+          </h1>
+          <p className="text-[#586058] text-xs sm:text-sm mt-1">
+            Review rent statements and utility billing allocated to your residential suite.
+          </p>
+        </div>
+        <a
+          href="/tenant/payments"
+          className="cursor-pointer rounded-full bg-[#191C19] text-[#FAF8F5] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider hover:bg-black transition-all shadow-2xs self-start sm:self-auto"
+        >
           Make Payment →
         </a>
       </div>
 
       {loading ? (
-        <div className="space-y-4">{[1,2,3].map(i => <div key={i} className="skeleton h-20 rounded-[22px]" />)}</div>
+        <div className="space-y-4">{[1,2,3].map(i => <div key={i} className="h-20 rounded-2xl border border-[#E6E1D8] bg-white animate-pulse" />)}</div>
       ) : bills.length === 0 ? (
-        <div className="rounded-[22px] bg-board p-6 border-2 border-ink shadow-[4px_4px_0_var(--ink)]">
-          <p className="text-muted">No bills found for your account.</p>
+        <div className="rounded-2xl border border-[#E6E1D8] bg-white p-8 sm:p-12 text-center shadow-2xs">
+          <p className="text-sm text-[#586058]">No statements or bills found for your residence.</p>
         </div>
       ) : (
         <div className="space-y-4">
           {bills.map(b => (
-            <div key={`${b.source}-${b.id}`} className="rounded-[22px] bg-board p-5 border-2 border-ink shadow-[4px_4px_0_var(--ink)] flex items-center justify-between gap-4">
+            <div
+              key={`${b.source}-${b.id}`}
+              className="rounded-2xl border border-[#E6E1D8] bg-white p-6 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all hover:border-[#191C19]/30"
+            >
               <div>
-                <div className="flex items-center gap-2">
-                  <span className="font-bold text-lg">{b.type}</span>
-                  <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${statusColor[b.status] ?? "bg-surface text-ink"}`}>
+                <div className="flex items-center gap-2.5">
+                  <span className="font-display text-lg sm:text-xl font-normal text-[#191C19]">{b.type}</span>
+                  <span className={`text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${statusBadgeStyle[b.status] ?? "border-[#E6E1D8] bg-[#FAF8F5] text-[#586058]"}`}>
                     {b.status}
                   </span>
                 </div>
-                <p className="text-sm text-muted mt-1">Period: {b.period} · Amount: ৳{b.amount.toLocaleString()}</p>
+                <p className="text-xs text-[#586058] mt-1">Period: {b.period} · Invoice Amount: <strong className="text-[#191C19] font-medium">৳{b.amount.toLocaleString()}</strong></p>
               </div>
               {b.status !== "PAID" && (
-                <a href="/tenant/payments" className="text-xs font-semibold rounded-full border-2 border-ink px-3 py-1.5 hover:bg-ink hover:text-board">
+                <a
+                  href="/tenant/payments"
+                  className="cursor-pointer rounded-full bg-[#191C19] text-[#FAF8F5] px-4 py-1.5 text-xs font-semibold uppercase tracking-wider hover:bg-black transition-all shadow-2xs w-fit"
+                >
                   Pay Now
                 </a>
               )}

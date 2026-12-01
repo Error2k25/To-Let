@@ -13,12 +13,6 @@ test.describe("Authentication & Route Protection", () => {
     expect(page.url()).toContain("/login");
   });
 
-  test("unauthenticated user accessing /caretaker is redirected to /login", async ({ page }) => {
-    await page.goto("/caretaker/dashboard");
-    await page.waitForURL((url) => url.pathname === "/login");
-    expect(page.url()).toContain("/login");
-  });
-
   test("unauthenticated user accessing /tenant is redirected to /login", async ({ page }) => {
     await page.goto("/tenant/dashboard");
     await page.waitForURL((url) => url.pathname === "/login");
@@ -67,14 +61,6 @@ test.describe("Authentication & Route Protection", () => {
 
   test("owner subpages require authentication", async ({ page }) => {
     for (const path of ["/owner/buildings", "/owner/tenants", "/owner/rent", "/owner/utilities"]) {
-      await page.goto(path);
-      await page.waitForURL((url) => url.pathname === "/login");
-      expect(page.url()).toContain("/login");
-    }
-  });
-
-  test("caretaker subpages require authentication", async ({ page }) => {
-    for (const path of ["/caretaker/meters", "/caretaker/maintenance", "/caretaker/tenants"]) {
       await page.goto(path);
       await page.waitForURL((url) => url.pathname === "/login");
       expect(page.url()).toContain("/login");
@@ -156,22 +142,6 @@ test.describe("Authentication & Route Protection", () => {
 
     const dashboardLink = page.locator('aside nav a[href="/admin/dashboard"]');
     await expect(dashboardLink).not.toHaveClass(/bg-accent/);
-  });
-
-  test("caretaker login succeeds and can navigate to meters and tenants", async ({ page }) => {
-    await page.goto("/login");
-    await page.getByLabel("Email address").fill("caretaker@tolet.com");
-    await page.locator('input[type="password"]').fill("Caretaker@123456");
-    await page.getByRole("button", { name: "Log in" }).click();
-
-    await page.waitForURL((url) => url.pathname.includes("/caretaker"), { timeout: 15000 });
-    expect(page.url()).toContain("/caretaker");
-
-    await page.goto("/caretaker/meters");
-    await expect(page.getByRole("heading", { name: "Meter Readings" })).toBeVisible();
-
-    await page.goto("/caretaker/tenants");
-    await expect(page.getByRole("heading", { name: "Tenant Directory" })).toBeVisible();
   });
 
   test("tenant can access maintenance, disputes, profile, and notifications", async ({ page }) => {

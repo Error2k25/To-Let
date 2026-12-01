@@ -66,38 +66,53 @@ export default function TenantMaintenance() {
     }
   }
 
-  const statusColor: Record<string, string> = {
-    OPEN: "bg-red-100 text-red-800",
-    IN_PROGRESS: "bg-yellow-100 text-yellow-800",
-    RESOLVED: "bg-green-100 text-green-800",
-    REJECTED: "bg-surface text-muted",
+  const statusBadgeStyle: Record<string, string> = {
+    RESOLVED: "border-[#4E6051]/30 bg-[#4E6051]/10 text-[#4E6051]",
+    IN_PROGRESS: "border-[#191C19]/30 bg-[#191C19]/5 text-[#191C19]",
+    REJECTED: "border-[#E6E1D8] bg-[#FAF8F5] text-[#889088]",
+    OPEN: "border-[#A46944]/30 bg-[#A46944]/10 text-[#A46944]",
   };
 
   return (
     <section>
-      <div className="mb-8 flex items-center justify-between gap-4">
-        <h1 className="type-sign text-[clamp(1.9rem,4vw,3.5rem)]">Maintenance Requests</h1>
+      <div className="mb-8 sm:mb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span className="text-[10px] font-semibold tracking-[0.24em] uppercase text-[#889088] block mb-1">
+            FACILITIES DISPATCH
+          </span>
+          <h1 className="font-display text-3xl sm:text-4xl font-normal text-[#191C19] tracking-tight">
+            Maintenance Requests
+          </h1>
+          <p className="text-[#586058] text-xs sm:text-sm mt-1">
+            Submit repair requests and track maintenance resolution for your residential suite.
+          </p>
+        </div>
         <button
           onClick={() => setShowForm(!showForm)}
-          className="rounded-full bg-accent text-ink px-5 py-2.5 text-sm font-semibold hover:bg-ink hover:text-board transition-colors"
+          className="cursor-pointer rounded-full bg-[#191C19] text-[#FAF8F5] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider hover:bg-black transition-all shadow-2xs self-start sm:self-auto"
         >
-          {showForm ? "Cancel" : "+ New Request"}
+          {showForm ? "Cancel Request" : "+ New Request"}
         </button>
       </div>
 
       {showForm && (
         <form
           onSubmit={handleSubmit}
-          className="mb-8 rounded-[22px] bg-board p-6 border-2 border-ink shadow-[4px_4px_0_var(--ink)] space-y-4 max-w-xl"
+          className="mb-8 rounded-2xl border border-[#E6E1D8] bg-white p-6 sm:p-8 shadow-2xs space-y-4 max-w-xl"
         >
-          <h2 className="text-xl font-bold">Submit Maintenance Request</h2>
+          <div>
+            <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#889088] block mb-1">
+              ISSUE INTAKE
+            </span>
+            <h2 className="font-display text-xl sm:text-2xl font-normal text-[#191C19]">Submit Maintenance Ticket</h2>
+          </div>
 
           <div>
-            <label className="text-sm font-semibold text-muted block mb-1">Issue Category</label>
+            <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Issue Category</label>
             <select
               value={form.category}
               onChange={(e) => setForm((f) => ({ ...f, category: e.target.value }))}
-              className="w-full rounded-xl border-2 border-line px-4 py-3 text-base bg-bg"
+              className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
             >
               <option value="PLUMBING">Plumbing (Leakage, Tap, Toilet)</option>
               <option value="ELECTRICAL">Electrical (Wiring, Switch, Light)</option>
@@ -109,23 +124,23 @@ export default function TenantMaintenance() {
           </div>
 
           <div>
-            <label className="text-sm font-semibold text-muted block mb-1">Problem Description</label>
+            <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Problem Description</label>
             <textarea
               value={form.description}
               onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
               placeholder="Describe the issue in detail (e.g. Master bathroom faucet dripping since yesterday)..."
               rows={4}
               required
-              className="w-full rounded-xl border-2 border-line px-4 py-3 text-base bg-bg"
+              className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
             />
           </div>
 
           <button
             type="submit"
             disabled={saving}
-            className="rounded-full bg-accent text-ink px-6 py-3 font-semibold hover:bg-ink hover:text-board disabled:opacity-50 transition-colors"
+            className="cursor-pointer rounded-full bg-[#191C19] text-[#FAF8F5] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider hover:bg-black disabled:opacity-50 transition-all shadow-2xs"
           >
-            {saving ? "Submitting…" : "Submit Request"}
+            {saving ? "Submitting…" : "Submit Request Ticket"}
           </button>
         </form>
       )}
@@ -133,35 +148,35 @@ export default function TenantMaintenance() {
       {loading ? (
         <div className="space-y-4">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="skeleton h-24 rounded-[22px]" />
+            <div key={i} className="h-24 rounded-2xl border border-[#E6E1D8] bg-white animate-pulse" />
           ))}
         </div>
       ) : requests.length === 0 ? (
-        <div className="rounded-[22px] bg-board p-6 border-2 border-ink shadow-[4px_4px_0_var(--ink)]">
-          <p className="text-muted">No maintenance requests submitted yet. Click "+ New Request" to report a problem.</p>
+        <div className="rounded-2xl border border-[#E6E1D8] bg-white p-8 sm:p-12 text-center shadow-2xs">
+          <p className="text-sm text-[#586058]">No maintenance requests submitted yet. Click &quot;+ New Request&quot; to report a problem.</p>
         </div>
       ) : (
         <div className="space-y-4">
           {requests.map((m) => (
             <div
               key={m.id}
-              className="rounded-[22px] bg-board p-5 border-2 border-ink shadow-[4px_4px_0_var(--ink)]"
+              className="rounded-2xl border border-[#E6E1D8] bg-white p-6 shadow-2xs transition-all hover:border-[#191C19]/30"
             >
               <div className="flex items-center justify-between gap-4 mb-2">
-                <span className="font-bold text-lg">{m.category}</span>
+                <span className="font-display text-lg sm:text-xl font-normal text-[#191C19]">{m.category}</span>
                 <span
-                  className={`text-xs font-semibold px-2 py-0.5 rounded-full ${
-                    statusColor[m.status] ?? "bg-surface text-ink"
+                  className={`text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${
+                    statusBadgeStyle[m.status] ?? "border-[#E6E1D8] bg-[#FAF8F5] text-[#889088]"
                   }`}
                 >
                   {m.status}
                 </span>
               </div>
-              <p className="text-sm text-ink">{m.description}</p>
-              <div className="flex items-center gap-4 text-xs text-muted mt-3">
+              <p className="text-xs sm:text-sm text-[#586058] leading-relaxed">{m.description}</p>
+              <div className="flex items-center gap-4 text-[11px] text-[#889088] mt-3">
                 <span>Submitted: {new Date(m.createdAt).toLocaleDateString()}</span>
                 {m.resolvedAt && (
-                  <span className="text-green-700 font-semibold">
+                  <span className="text-[#4E6051] font-semibold">
                     Resolved: {new Date(m.resolvedAt).toLocaleDateString()}
                   </span>
                 )}

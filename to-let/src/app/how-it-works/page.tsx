@@ -2,94 +2,147 @@ import { Check } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
-import { Sign } from "@/components/Sign";
 
 export const metadata: Metadata = {
-  title: "How it works",
-  description: "How renting with Tolet works: browse homes we've visited, book a tour, and move in knowing what you're paying for.",
+  title: "How It Works | Tolet Atelier",
+  description: "How renting with Tolet Atelier works: browse surveyed residences, book private hosted viewings, and move in with total clarity.",
 };
 
 const steps = [
-  ["Browse and save", "Every home on Tolet has been visited in person. Save the ones you like and compare them side by side."],
-  ["Book a tour", "Pick a day and a time slot on the home's page. You'll get a confirmation straight away."],
-  ["Tour with a Tolet host", "We meet you at the gate and walk through with you, so you can ask about bills, rules and the building."],
-  ["Agree and move in", "Once you and the owner agree, sign the tenancy agreement and pay the advance and deposit to the owner."],
+  ["01", "Browse & Curate", "Every residence on Atelier has been verified in person. Bookmark candidate homes to your private dossier and compare spatial specifications side by side."],
+  ["02", "Reserve a Private Viewing", "Select a convenient date and private time slot directly from the residence dossier for immediate confirmation."],
+  ["03", "Walkthrough with an Atelier Host", "Our concierge meets you at the gate to escort you through the property, answering building, generator, and utility inquiries."],
+  ["04", "Formalize & Settle", "Upon bilateral agreement with the property owner, execute standard tenancy documentation with verified advance and security terms."],
 ];
 
 const checks = [
-  "Water pressure on every floor and a working pump",
-  "Gas line, or whether cooking needs cylinders",
-  "Generator or IPS backup, and what it covers",
-  "Lift, stairs and parking access",
-  "Natural light in the afternoon",
-  "Mobile signal and internet providers in the building",
-  "Damp, leaks and the state of the bathrooms",
+  "Water pressure across all levels and subterranean pump operations",
+  "Dedicated gas pipelines versus LPG cylinder infrastructure",
+  "Standby diesel generator coverage (elevators, common areas, apartment power)",
+  "Elevator servicing certifications and private parking ingress/egress",
+  "Diurnal natural light and acoustic insulation from thoroughfares",
+  "Fibre-optic high-speed internet availability and carrier signal strength",
+  "Waterproofing, moisture detection, and bathroom sanitary fitting condition",
 ];
 
 const costs = [
-  ["Advance", "Usually one to three months' rent, paid before you move in and adjusted against later rent."],
-  ["Security deposit", "Often one month's rent, returned when you leave if the home is in good condition."],
-  ["Service charge", "Covers lifts, guards, cleaning and generator fuel in apartment buildings. Ask whether it's included in the rent."],
-  ["Utilities", "Electricity is usually prepaid or metered per flat. Gas, water and internet vary by building."],
+  ["Advance Rental", "Typically one to three months of advance rental upon signing, adjusted chronologically against future tenancy periods."],
+  ["Security Deposit", "Generally one month of rental, held in escrow and fully refundable upon conclusion of tenancy in prime condition."],
+  ["Building Service Charge", "Covers elevator maintenance, security personnel, custodial cleaning, and standby generator fuel."],
+  ["Utility Provisions", "Sub-metered or prepaid electricity per apartment. Municipal water and domestic gas billed per building association rules."],
 ];
 
 export default function HowItWorksPage() {
   return (
-    <>
-      <PageHeader title="Renting, without the guesswork" intro="Tolet is for people who'd rather see a home properly once than chase ten To-Let signs. Here's what happens from first click to move-in." />
+    <div className="bg-[#FAF8F5] min-h-screen">
+      <PageHeader
+        eyebrow="RESIDENTIAL LEASING PROTOCOL"
+        title="Renting, without the guesswork."
+        intro="Atelier is designed for discerning tenants who value verified architectural integrity and calm, hosted viewings over unvetted listings."
+      />
 
-      <section className="px-4 pb-6 sm:pb-14 sm:px-8 xl:px-12">
-        <ol className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
-          {steps.map(([title, body], i) => (
-            <li key={title} className="border-t-2 border-ink pt-4">
-              <span className="type-sign text-4xl sm:text-5xl text-accent">{i + 1}</span>
-              <h2 className="mt-2 text-base sm:text-lg font-bold">{title}</h2>
-              <p className="mt-1 text-muted">{body}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="grid grid-cols-1 gap-7 sm:gap-10 bg-lagoon px-4 py-6 sm:py-14 text-board sm:px-8 lg:grid-cols-[1fr_1.2fr] xl:px-12">
-        <div>
-          <h2 className="type-sign text-[clamp(1.9rem,4vw,3.5rem)]">What we check on every visit</h2>
-          <p className="mt-3 max-w-[44ch] text-board/75">Before a home is listed, someone from Tolet walks through it. These are the things photos never tell you.</p>
-        </div>
-        <ul>
-          {checks.map((c) => (
-            <li key={c} className="flex items-center gap-3 border-b border-board/20 py-3 text-base sm:text-lg last:border-0">
-              <Check className="size-5 shrink-0 text-accent" /> {c}
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="px-4 py-6 sm:py-14 sm:px-8 xl:px-12">
-        <h2 className="type-sign text-[clamp(1.9rem,4vw,3.5rem)]">What you&rsquo;ll pay, and when</h2>
-        <p className="mt-3 max-w-[60ch] text-muted">Every owner sets their own terms, and each listing says what they ask for. These are the usual costs when renting in Dhaka.</p>
-        <dl className="mt-6 sm:mt-8 grid grid-cols-1 gap-x-7 sm:gap-x-10 gap-y-4 sm:gap-y-6 md:grid-cols-2">
-          {costs.map(([k, v]) => (
-            <div key={k} className="border-t border-line pt-4">
-              <dt className="text-base sm:text-lg font-bold">{k}</dt>
-              <dd className="mt-1 max-w-[52ch] text-muted">{v}</dd>
+      {/* 4-Step Process Grid */}
+      <section className="px-4 pb-12 sm:pb-20 sm:px-8 xl:px-12">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
+          {steps.map(([num, title, body]) => (
+            <div
+              key={title}
+              className="rounded-2xl border border-[#E6E1D8] bg-white p-6 shadow-2xs transition-all duration-300 hover:shadow-md"
+            >
+              <span className="font-display text-2xl sm:text-3xl font-normal text-[#4E6051] block mb-3">
+                {num}
+              </span>
+              <h2 className="font-display text-base sm:text-lg font-normal text-[#191C19] leading-snug">
+                {title}
+              </h2>
+              <p className="mt-2 text-xs text-[#586058] leading-relaxed">
+                {body}
+              </p>
             </div>
           ))}
-        </dl>
+        </div>
       </section>
 
-      <section className="flex flex-col items-start gap-4 sm:gap-6 px-4 pb-7 sm:pb-16 sm:px-8 md:flex-row md:items-center md:justify-between xl:px-12">
-        <Sign className="-rotate-2">
-          <p className="type-sign text-3xl sm:text-4xl">Ready to look?</p>
-        </Sign>
+      {/* Verification Matrix (Dark Architectural Band) */}
+      <section className="bg-[#191C19] text-[#FAF8F5] px-4 py-14 sm:py-20 sm:px-8 xl:px-12">
+        <div className="grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-[1fr_1.4fr] items-start">
+          <div>
+            <span className="text-[10px] font-semibold tracking-[0.24em] uppercase text-white/60 block mb-1">
+              THE 7-POINT ATELIER STANDARD
+            </span>
+            <h2 className="font-display text-3xl sm:text-4xl font-normal text-[#FAF8F5] tracking-tight">
+              What we inspect on every physical survey.
+            </h2>
+            <p className="mt-3 max-w-[44ch] text-xs sm:text-sm text-[#889088] leading-relaxed">
+              Before any residence is presented in our portfolio, an Atelier advisor conducts an in-person audit of the mechanical and environmental conditions photography cannot capture.
+            </p>
+          </div>
+
+          <ul className="space-y-1">
+            {checks.map((c) => (
+              <li
+                key={c}
+                className="flex items-center gap-3 border-b border-white/10 py-3.5 text-xs sm:text-sm font-normal text-[#FAF8F5]/90 last:border-0"
+              >
+                <div className="grid size-5 shrink-0 place-items-center rounded-full bg-[#4E6051]/30 text-[#FAF8F5]">
+                  <Check className="size-3" />
+                </div>
+                <span>{c}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Cost Transparency */}
+      <section className="border-t border-[#E6E1D8] px-4 py-12 sm:py-20 sm:px-8 xl:px-12">
+        <div className="max-w-2xl mb-8">
+          <span className="text-[10px] font-semibold tracking-[0.24em] uppercase text-[#889088] block mb-1">
+            FINANCIAL TRANSPARENCY
+          </span>
+          <h2 className="font-display text-3xl sm:text-4xl font-normal text-[#191C19] tracking-tight">
+            Standard leasing commitments.
+          </h2>
+          <p className="mt-2 max-w-[60ch] text-xs sm:text-sm text-[#586058] leading-relaxed">
+            Every property owner establishes specific leasing terms clearly detailed on each residence page. Below are standard practices for Dhaka residential tenancies.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2">
+          {costs.map(([k, v]) => (
+            <div key={k} className="rounded-2xl border border-[#E6E1D8] bg-white p-6 shadow-2xs">
+              <h3 className="font-display text-base sm:text-lg font-normal text-[#191C19] mb-1.5">{k}</h3>
+              <p className="text-xs sm:text-sm text-[#586058] leading-relaxed">{v}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Final Action CTA */}
+      <section className="border-t border-[#E6E1D8] flex flex-col items-start gap-4 sm:gap-6 px-4 py-10 sm:py-16 sm:px-8 md:flex-row md:items-center md:justify-between xl:px-12">
+        <div>
+          <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#889088] block mb-1">
+            BEGIN YOUR SEARCH
+          </span>
+          <h3 className="font-display text-2xl sm:text-3xl font-normal text-[#191C19]">
+            Ready to discover exceptional living?
+          </h3>
+        </div>
         <div className="flex flex-wrap gap-3">
-          <Link href="/explore" className="rounded-full bg-accent px-4 sm:px-6 py-3 font-bold text-ink hover:bg-ink hover:text-board">
-            Browse homes
+          <Link
+            href="/explore"
+            className="rounded-full bg-[#191C19] px-7 py-3 text-xs font-semibold tracking-wider uppercase text-[#FAF8F5] hover:bg-[#2B302B] transition-all shadow-xs"
+          >
+            Explore Residences
           </Link>
-          <Link href="/faq" className="rounded-full border-2 border-ink px-4 sm:px-6 py-3 font-bold hover:bg-ink hover:text-board">
-            Read the FAQ
+          <Link
+            href="/faq"
+            className="rounded-full border border-[#E6E1D8] bg-white px-7 py-3 text-xs font-semibold tracking-wider uppercase text-[#191C19] hover:border-[#191C19] transition-all shadow-2xs"
+          >
+            Review FAQ
           </Link>
         </div>
       </section>
-    </>
+    </div>
   );
 }

@@ -79,38 +79,53 @@ export default function TenantDisputes() {
     }
   }
 
-  const statusColor: Record<string, string> = {
-    OPEN: "bg-yellow-100 text-yellow-800",
-    APPROVED: "bg-green-100 text-green-800",
-    REJECTED: "bg-surface text-muted",
+  const statusBadgeStyle: Record<string, string> = {
+    APPROVED: "border-[#4E6051]/30 bg-[#4E6051]/10 text-[#4E6051]",
+    OPEN: "border-[#A46944]/30 bg-[#A46944]/10 text-[#A46944]",
+    REJECTED: "border-[#E6E1D8] bg-[#FAF8F5] text-[#889088]",
   };
 
   return (
     <section>
-      <div className="mb-8 flex items-center justify-between gap-4">
-        <h1 className="type-sign text-[clamp(1.9rem,4vw,3.5rem)]">Bill Disputes</h1>
+      <div className="mb-8 sm:mb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span className="text-[10px] font-semibold tracking-[0.24em] uppercase text-[#889088] block mb-1">
+            ACCOUNT RECONCILIATION
+          </span>
+          <h1 className="font-display text-3xl sm:text-4xl font-normal text-[#191C19] tracking-tight">
+            Billing Disputes & Claims
+          </h1>
+          <p className="text-[#586058] text-xs sm:text-sm mt-1">
+            Report inaccurate utility meters or fee calculations for management audit.
+          </p>
+        </div>
         <button
           onClick={() => setShowForm(!showForm)}
-          className="rounded-full bg-accent text-ink px-5 py-2.5 text-sm font-semibold hover:bg-ink hover:text-board transition-colors"
+          className="cursor-pointer rounded-full bg-[#191C19] text-[#FAF8F5] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider hover:bg-black transition-all shadow-2xs self-start sm:self-auto"
         >
-          {showForm ? "Cancel" : "+ File Dispute"}
+          {showForm ? "Cancel Claim" : "+ File Dispute"}
         </button>
       </div>
 
       {showForm && (
         <form
           onSubmit={handleSubmit}
-          className="mb-8 rounded-[22px] bg-board p-6 border-2 border-ink shadow-[4px_4px_0_var(--ink)] space-y-4 max-w-xl"
+          className="mb-8 rounded-2xl border border-[#E6E1D8] bg-white p-6 sm:p-8 shadow-2xs space-y-4 max-w-xl"
         >
-          <h2 className="text-xl font-bold">Report Inaccurate Bill</h2>
+          <div>
+            <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#889088] block mb-1">
+              STATEMENT REVISION
+            </span>
+            <h2 className="font-display text-xl sm:text-2xl font-normal text-[#191C19]">Report Inaccurate Statement</h2>
+          </div>
 
           <div>
-            <label className="text-sm font-semibold text-muted block mb-1">Select Disputed Bill</label>
+            <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Select Disputed Bill</label>
             {bills.length > 0 ? (
               <select
                 value={form.utilityBillId}
                 onChange={(e) => setForm((f) => ({ ...f, utilityBillId: e.target.value }))}
-                className="w-full rounded-xl border-2 border-line px-4 py-3 text-base bg-bg"
+                className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
               >
                 {bills.map((b) => (
                   <option key={b.id} value={b.id}>
@@ -124,29 +139,29 @@ export default function TenantDisputes() {
                 onChange={(e) => setForm((f) => ({ ...f, utilityBillId: e.target.value }))}
                 placeholder="Utility Bill ID"
                 required
-                className="w-full rounded-xl border-2 border-line px-4 py-3 text-base bg-bg"
+                className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
               />
             )}
           </div>
 
           <div>
-            <label className="text-sm font-semibold text-muted block mb-1">Dispute Reason & Details</label>
+            <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Dispute Reason & Clarification</label>
             <textarea
               value={form.reason}
               onChange={(e) => setForm((f) => ({ ...f, reason: e.target.value }))}
               placeholder="Explain why this bill calculation is inaccurate (e.g. meter reading was recorded incorrectly, was away for 2 weeks)..."
               rows={4}
               required
-              className="w-full rounded-xl border-2 border-line px-4 py-3 text-base bg-bg"
+              className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
             />
           </div>
 
           <button
             type="submit"
             disabled={saving}
-            className="rounded-full bg-accent text-ink px-6 py-3 font-semibold hover:bg-ink hover:text-board disabled:opacity-50 transition-colors"
+            className="cursor-pointer rounded-full bg-[#191C19] text-[#FAF8F5] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider hover:bg-black disabled:opacity-50 transition-all shadow-2xs"
           >
-            {saving ? "Submitting…" : "Submit Dispute"}
+            {saving ? "Submitting…" : "Submit Claim for Audit"}
           </button>
         </form>
       )}
@@ -154,43 +169,43 @@ export default function TenantDisputes() {
       {loading ? (
         <div className="space-y-4">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="skeleton h-24 rounded-[22px]" />
+            <div key={i} className="h-24 rounded-2xl border border-[#E6E1D8] bg-white animate-pulse" />
           ))}
         </div>
       ) : disputes.length === 0 ? (
-        <div className="rounded-[22px] bg-board p-6 border-2 border-ink shadow-[4px_4px_0_var(--ink)]">
-          <p className="text-muted">No bill disputes submitted. If a utility calculation appears incorrect, file a dispute.</p>
+        <div className="rounded-2xl border border-[#E6E1D8] bg-white p-8 sm:p-12 text-center shadow-2xs">
+          <p className="text-sm text-[#586058]">No bill disputes submitted. If a utility calculation appears incorrect, file a dispute.</p>
         </div>
       ) : (
         <div className="space-y-4">
           {disputes.map((d) => (
             <div
               key={d.id}
-              className="rounded-[22px] bg-board p-5 border-2 border-ink shadow-[4px_4px_0_var(--ink)]"
+              className="rounded-2xl border border-[#E6E1D8] bg-white p-6 shadow-2xs transition-all hover:border-[#191C19]/30"
             >
               <div className="flex items-center justify-between gap-4 mb-2">
-                <span className="font-bold text-lg">Dispute #{d.id.slice(0, 8)}</span>
+                <span className="font-display text-lg sm:text-xl font-normal text-[#191C19]">Dispute #{d.id.slice(0, 8)}</span>
                 <span
-                  className={`text-xs font-semibold px-2 py-0.5 rounded-full ${
-                    statusColor[d.status] ?? "bg-surface text-ink"
+                  className={`text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${
+                    statusBadgeStyle[d.status] ?? "border-[#E6E1D8] bg-[#FAF8F5] text-[#889088]"
                   }`}
                 >
                   {d.status}
                 </span>
               </div>
-              <p className="text-sm text-ink">{d.reason}</p>
+              <p className="text-xs sm:text-sm text-[#586058] leading-relaxed">{d.reason}</p>
               {d.resolution && (
-                <div className="mt-3 p-3 rounded-xl bg-bg border border-line text-sm">
-                  <p className="font-semibold text-accent-deep">Owner/Admin Resolution:</p>
-                  <p className="text-muted mt-0.5">{d.resolution}</p>
+                <div className="mt-3.5 p-4 rounded-xl bg-[#FAF8F5] border border-[#E6E1D8] text-xs space-y-1">
+                  <p className="font-semibold text-[#191C19]">Management Audit Resolution:</p>
+                  <p className="text-[#586058] leading-relaxed">{d.resolution}</p>
                   {d.correctedAmount != null && (
-                    <p className="font-bold text-ink mt-1">
-                      Corrected Amount: ৳{d.correctedAmount.toLocaleString()}
+                    <p className="font-semibold text-[#4E6051] pt-1">
+                      Adjusted Statement Amount: ৳{d.correctedAmount.toLocaleString()}
                     </p>
                   )}
                 </div>
               )}
-              <p className="text-xs text-muted mt-3">Filed on: {new Date(d.createdAt).toLocaleDateString()}</p>
+              <p className="text-[11px] text-[#889088] mt-3 font-medium">Filed: {new Date(d.createdAt).toLocaleDateString()}</p>
             </div>
           ))}
         </div>

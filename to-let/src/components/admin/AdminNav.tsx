@@ -25,7 +25,7 @@ export function AdminNav() {
   }
 
   return (
-    <nav className="border-t-2 border-ink bg-board px-4 sm:px-8 xl:px-12 py-3 shadow-[4px_4px_0_var(--ink)] overflow-x-auto">
+    <nav className="border-b border-[#E6E1D8] bg-white px-4 sm:px-8 xl:px-12 py-3 shadow-2xs overflow-x-auto">
       <div className="flex items-center gap-2 sm:gap-3 min-w-max">
         {NAV.map((item) => {
           const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -33,13 +33,13 @@ export function AdminNav() {
             <Link
               key={item.href}
               href={item.href}
-              className={`flex items-center gap-2 px-3 py-1.5 rounded-xl text-sm font-semibold transition-colors ${
+              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all ${
                 active
-                  ? "bg-accent text-ink shadow-[2px_2px_0_var(--ink)]"
-                  : "text-muted hover:bg-surface hover:text-ink"
+                  ? "bg-[#191C19] text-[#FAF8F5] shadow-xs"
+                  : "text-[#586058] hover:bg-[#FAF8F5] hover:text-[#191C19]"
               }`}
             >
-              <item.icon className="size-4" />
+              <item.icon className="size-3.5" />
               <span>{item.label}</span>
             </Link>
           );
@@ -47,9 +47,9 @@ export function AdminNav() {
         <button
           type="button"
           onClick={handleLogout}
-          className="ml-auto flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-semibold text-accent-deep hover:bg-surface transition-colors cursor-pointer"
+          className="ml-auto flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#C2361C] hover:bg-[#FDF2F0] transition-colors cursor-pointer"
         >
-          <LogOut className="size-4" /> Log out
+          <LogOut className="size-3.5" /> Sign out
         </button>
       </div>
     </nav>

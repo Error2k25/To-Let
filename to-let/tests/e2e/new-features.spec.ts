@@ -16,7 +16,7 @@ test.describe("New Features End-to-End Verification", () => {
     await expect(page.getByRole("button", { name: "Print / PDF" })).toBeVisible();
   });
 
-  test("Owner can view Maintenance Tickets and Caretakers portal", async ({ page }) => {
+  test("Owner can view Maintenance Tickets", async ({ page }) => {
     await page.goto("/login");
     await page.getByLabel("Email address").fill("landlord@tolet.com");
     await page.locator('input[type="password"]').fill("Landlord@123456");
@@ -27,31 +27,6 @@ test.describe("New Features End-to-End Verification", () => {
     // Maintenance
     await page.goto("/owner/maintenance");
     await expect(page.getByRole("heading", { name: "Maintenance & Repairs" })).toBeVisible();
-
-    // Caretakers
-    await page.goto("/owner/caretakers");
-    await expect(page.getByRole("heading", { name: "Caretaker Staff" })).toBeVisible();
-  });
-
-  test("Caretaker can access Assigned Buildings, Rent collection, and Staff Notifications", async ({ page }) => {
-    await page.goto("/login");
-    await page.getByLabel("Email address").fill("caretaker@tolet.com");
-    await page.locator('input[type="password"]').fill("Caretaker@123456");
-    await page.getByRole("button", { name: "Log in" }).click();
-
-    await page.waitForURL((url) => url.pathname.includes("/caretaker"), { timeout: 15000 });
-
-    // Buildings
-    await page.goto("/caretaker/buildings");
-    await expect(page.getByRole("heading", { name: "Assigned Buildings" })).toBeVisible();
-
-    // Rent
-    await page.goto("/caretaker/rent");
-    await expect(page.getByRole("heading", { name: "Rent Collection & Receipts" })).toBeVisible();
-
-    // Notifications
-    await page.goto("/caretaker/notifications");
-    await expect(page.getByRole("heading", { name: "Staff Announcements & Alerts" })).toBeVisible();
   });
 
   test("Tenant can access Payments and Notifications", async ({ page }) => {

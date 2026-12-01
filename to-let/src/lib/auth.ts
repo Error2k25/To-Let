@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 import { apiRequest, ApiError } from "./api";
 
-export type Role = "renter" | "owner" | "admin" | "caretaker";
-export type ApiRole = "TENANT" | "LANDLORD" | "ADMIN" | "CARETAKER";
+export type Role = "renter" | "owner" | "admin";
+export type ApiRole = "TENANT" | "LANDLORD" | "ADMIN";
 
 export function getRoleDashboard(role?: string): string {
   switch (role?.toUpperCase()) {
@@ -13,8 +13,6 @@ export function getRoleDashboard(role?: string): string {
     case "LANDLORD":
     case "OWNER":
       return "/owner/dashboard";
-    case "CARETAKER":
-      return "/caretaker/dashboard";
     case "TENANT":
     case "RENTER":
     default:
@@ -57,7 +55,6 @@ const SESSION = "tolet:session";
 export function toApiRole(role?: Role | ApiRole | string): ApiRole {
   const r = role?.toUpperCase();
   if (r === "ADMIN") return "ADMIN";
-  if (r === "CARETAKER") return "CARETAKER";
   if (r === "OWNER" || r === "LANDLORD") return "LANDLORD";
   return "TENANT";
 }
@@ -65,7 +62,6 @@ export function toApiRole(role?: Role | ApiRole | string): ApiRole {
 export function toDisplayRole(role?: Role | ApiRole | string): Role {
   const r = role?.toUpperCase();
   if (r === "ADMIN") return "admin";
-  if (r === "CARETAKER") return "caretaker";
   if (r === "LANDLORD" || r === "OWNER") return "owner";
   return "renter";
 }

@@ -20,30 +20,60 @@ export default function OwnerDashboard() {
 
   return (
     <section>
-      <div className="mb-8 flex items-center justify-between gap-4">
-        <h1 className="type-sign text-[clamp(1.9rem,4vw,3.5rem)]">Owner Dashboard</h1>
+      <div className="mb-8 sm:mb-10 flex items-center justify-between gap-4">
+        <div>
+          <span className="text-[10px] font-semibold tracking-[0.24em] uppercase text-[#889088] block mb-1">
+            PORTFOLIO OVERVIEW
+          </span>
+          <h1 className="font-display text-3xl sm:text-4xl font-normal text-[#191C19] tracking-tight">
+            Owner Portfolio Desk
+          </h1>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-3">
-        <StatCard title="Buildings" value={loading ? "…" : stats.buildings} />
-        <StatCard title="Total units" value={loading ? "…" : stats.units} />
-        <StatCard title="Total rent billed" value={loading ? "…" : `৳${stats.rent.toLocaleString()}`} />
+        <StatCard title="Real Estate Assets" value={loading ? "…" : stats.buildings} />
+        <StatCard title="Residential Suites" value={loading ? "…" : stats.units} />
+        <StatCard title="Total Rent Invoiced" value={loading ? "…" : `৳${stats.rent.toLocaleString()}`} />
       </div>
 
-      <div className="mt-12">
-        <h2 className="type-sign text-[clamp(1.5rem,3vw,2rem)] mb-4">Quick actions</h2>
-        <div className="flex flex-wrap gap-4">
-          <a href="/owner/buildings" className="rounded-full border-2 border-ink px-5 py-2.5 text-sm font-semibold hover:bg-ink hover:text-board">
-            Manage buildings →
+      <div className="mt-10 sm:mt-12 rounded-2xl border border-[#E6E1D8] bg-white p-6 sm:p-8 shadow-2xs">
+        <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#889088] block mb-1">
+          OPERATIONAL DIRECTORIES
+        </span>
+        <h2 className="font-display text-xl sm:text-2xl font-normal text-[#191C19] mb-4">
+          Direct Property Management Actions
+        </h2>
+        <div className="flex flex-wrap gap-3">
+          <a
+            href="/owner/buildings"
+            className="rounded-full border border-[#E6E1D8] bg-[#FAF8F5] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#191C19] hover:border-[#191C19] transition-all shadow-2xs"
+          >
+            Manage Buildings →
           </a>
-          <a href="/owner/tenants" className="rounded-full border-2 border-ink px-5 py-2.5 text-sm font-semibold hover:bg-ink hover:text-board">
-            Manage tenants →
+          <a
+            href="/owner/tenants"
+            className="rounded-full border border-[#E6E1D8] bg-[#FAF8F5] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#191C19] hover:border-[#191C19] transition-all shadow-2xs"
+          >
+            Resident Directory →
           </a>
-          <a href="/owner/rent" className="rounded-full border-2 border-ink px-5 py-2.5 text-sm font-semibold hover:bg-ink hover:text-board">
-            Rent collection →
+          <a
+            href="/owner/rent"
+            className="rounded-full border border-[#E6E1D8] bg-[#FAF8F5] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#191C19] hover:border-[#191C19] transition-all shadow-2xs"
+          >
+            Rent Invoicing & Ledger →
           </a>
-          <a href="/owner/utilities" className="rounded-full border-2 border-ink px-5 py-2.5 text-sm font-semibold hover:bg-ink hover:text-board">
-            Utility bills →
+          <a
+            href="/owner/utilities"
+            className="rounded-full border border-[#E6E1D8] bg-[#FAF8F5] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#191C19] hover:border-[#191C19] transition-all shadow-2xs"
+          >
+            Utility Statements →
+          </a>
+          <a
+            href="/owner/reports"
+            className="rounded-full border border-[#E6E1D8] bg-[#FAF8F5] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#191C19] hover:border-[#191C19] transition-all shadow-2xs"
+          >
+            Financial Analytics →
           </a>
         </div>
       </div>
@@ -53,9 +83,9 @@ export default function OwnerDashboard() {
 
 function StatCard({ title, value }: { title: string; value: string | number }) {
   return (
-    <div className="rounded-[22px] bg-board p-4 sm:p-6 border-2 border-ink shadow-[4px_4px_0_var(--ink)]">
-      <p className="text-sm sm:text-base text-muted">{title}</p>
-      <p className="mt-1 text-[clamp(1.5rem,3vw,2rem)] font-bold text-ink">{value}</p>
+    <div className="rounded-2xl border border-[#E6E1D8] bg-white p-6 shadow-2xs">
+      <p className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#889088]">{title}</p>
+      <p className="mt-2 font-display text-2xl sm:text-3xl font-normal text-[#191C19]">{value}</p>
     </div>
   );
 }
