@@ -114,7 +114,22 @@ export class ListingService {
         address: data.address,
         city: data.city,
         contactPhone: null,
+        images: data.images || [],
+        youtubeUrl: data.youtubeUrl || null,
         isApproved: false,
+        ...(data.images && data.images.length > 0
+          ? {
+              buildingImages: {
+                create: data.images.map((url, idx) => ({
+                  url,
+                  isPrimary: idx === 0,
+                })),
+              },
+            }
+          : {}),
+      },
+      include: {
+        buildingImages: true,
       },
     });
 
@@ -131,6 +146,9 @@ export class ListingService {
 
     return {
       ...listing,
+      images: listing.images,
+      youtubeUrl: listing.youtubeUrl,
+      buildingImages: listing.buildingImages,
       createdAt: listing.createdAt.toISOString(),
       updatedAt: listing.updatedAt.toISOString(),
     };
@@ -159,6 +177,8 @@ export class ListingService {
         ...(data.title ? { name: data.title } : {}),
         ...(data.address ? { address: data.address } : {}),
         ...(data.city ? { city: data.city } : {}),
+        ...(data.images !== undefined ? { images: data.images } : {}),
+        ...(data.youtubeUrl !== undefined ? { youtubeUrl: data.youtubeUrl } : {}),
       },
     });
 

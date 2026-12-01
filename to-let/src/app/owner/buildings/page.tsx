@@ -21,6 +21,8 @@ interface Building {
   city: string;
   contactPhone?: string | null;
   isApproved: boolean;
+  images?: string[];
+  youtubeUrl?: string | null;
   createdAt: string;
 }
 
@@ -272,6 +274,23 @@ export default function OwnerBuildings() {
                       </span>
                     </div>
                     <p className="text-xs text-[#586058] mt-1">{b.address}, {b.city}</p>
+                    {(b.images?.length ?? 0) > 0 && (
+                      <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        {b.images!.map((img, idx) => (
+                          <img key={idx} src={img} alt={`Photo ${idx + 1}`} className="rounded-xl aspect-[4/3] object-cover border border-[#E6E1D8]" />
+                        ))}
+                      </div>
+                    )}
+                    {b.youtubeUrl && (
+                      <div className="mt-3 rounded-xl overflow-hidden border border-[#E6E1D8] bg-[#FAF8F5] aspect-[16/9]">
+                        <iframe
+                          src={`https://www.youtube.com/embed/${new URL(b.youtubeUrl).searchParams.get("v") || b.youtubeUrl.split("/").pop()}`}
+                          title="Property tour"
+                          className="w-full h-full border-0"
+                          allowFullScreen
+                        />
+                      </div>
+                    )}
                     <div className="flex gap-4 text-xs font-semibold mt-2.5 text-[#889088]">
                       <span>Total Units: {buildingUnits.length}</span>
                       <span className="text-[#4E6051]">Occupied: {occupied}</span>

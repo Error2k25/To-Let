@@ -710,6 +710,8 @@ Creates a new property listing. Automatically evicts the listing Redis cache (`c
   | `rentAmount` | `number` | Yes | Monthly rent amount |
   | `bedrooms` | `integer`| No | Minimum 1 (Default: `1`) |
   | `bathrooms` | `integer`| No | Minimum 1 (Default: `1`) |
+  | `images` | `file[]` | No | Multiple property photo files (multipart upload, base64 stored) |
+  | `youtubeUrl` | `string` | No | YouTube video URL for a virtual tour |
 
 **Request Example:**
 ```json
@@ -721,7 +723,9 @@ Creates a new property listing. Automatically evicts the listing Redis cache (`c
   "city": "Miami",
   "rentAmount": 5500,
   "bedrooms": 3,
-  "bathrooms": 3
+  "bathrooms": 3,
+  "images": [],
+  "youtubeUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
 }
 ```
 
@@ -740,10 +744,15 @@ Creates a new property listing. Automatically evicts the listing Redis cache (`c
   "bathrooms": 3,
   "isAvailable": true,
   "status": "AVAILABLE",
+  "images": [],
+  "youtubeUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+  "buildingImages": [],
   "createdAt": "2026-11-14T10:30:00.000Z",
   "updatedAt": "2026-11-14T10:30:00.000Z"
 }
 ```
+
+> **Note:** This endpoint consumes `multipart/form-data`. Image files are sent as `images` field parts and stored as base64 data URLs in the `images` String[] field and as separate `BuildingImage` records. The `youtubeUrl` is sent as a text field and returned as-is; the frontend extracts the YouTube video ID for embed playback via `youtube.com/embed/<videoId>`.
 
 ---
 

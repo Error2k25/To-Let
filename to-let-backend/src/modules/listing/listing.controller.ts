@@ -20,8 +20,34 @@ export class ListingController {
     return reply.status(200).send(listings);
   };
 
-  create = async (request: FastifyRequest<{ Body: CreateListingBody }>, reply: FastifyReply) => {
-    const listing = await this.listingService.createListing(request.user.sub, request.body, request.ip);
+  create = async (request: FastifyRequest, reply: FastifyReply) => {
+    const parts = request.parts();
+    const fields: Record<string, string> = {};
+    const images: string[] = [];
+
+    for await (const part of parts) {
+      if (part.type === 'field') {
+        fields[part.fieldname] = part.value as string;
+      } else if (part.type === 'file') {
+        const buf = await part.toBuffer();
+        images.push(`data:${part.mimetype};base64,${buf.toString('base64')}`);
+      }
+    }
+
+    const data = {
+      title: fields.title || '',
+      description: fields.description || '',
+      propertyType: fields.propertyType || 'APARTMENT',
+      address: fields.address || '',
+      city: fields.city || '',
+      rentAmount: Number(fields.rentAmount) || 0,
+      bedrooms: fields.bedrooms ? Number(fields.bedrooms) : undefined,
+      bathrooms: fields.bathrooms ? Number(fields.bathrooms) : undefined,
+      images,
+      youtubeUrl: fields.youtubeUrl || undefined,
+    };
+
+    const listing = await this.listingService.createListing(request.user.sub, data as any, request.ip);
     return reply.status(201).send(listing);
   };
 

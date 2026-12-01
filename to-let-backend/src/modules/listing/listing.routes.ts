@@ -55,12 +55,12 @@ export const listingRoutes: FastifyPluginAsync = async (fastify) => {
     handler: controller.getById,
   });
 
-  // POST /api/v1/listings (Landlord creates property listing)
+  // POST /api/v1/listings (Landlord creates property listing — multipart)
   fastify.post('/', {
     schema: {
       tags: ['Listings'],
-      summary: 'Create a new property listing (Landlords)',
-      body: CreateListingBodySchema,
+      summary: 'Create a new property listing with images and YouTube link (Landlords)',
+      consumes: ['multipart/form-data'],
       response: {
         201: PropertyListingSchema,
       },

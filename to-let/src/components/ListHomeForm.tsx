@@ -18,7 +18,14 @@ const rules = {
   phone: (v: string) => (isBdMobile(v) ? null : "Enter a Bangladeshi mobile number, like 017XX-XXXXXX."),
   email: (v: string) => (!v || isEmail(v) ? null : "Check the email address, or leave it blank."),
   area: (v: string) => (v ? null : "Choose where the home is."),
-  rent: (v: string) => (Number(v) >= 5000 && Number(v) <= 2000000 ? null : "Enter a monthly rent between ৳5,000 and ৳20,00,000."),
+  title: (v: string) => (v && v.length >= 3 ? null : "Enter a listing title (min 3 chars)."),
+  address: (v: string) => (v && v.length >= 3 ? null : "Enter the property address."),
+  city: (v: string) => (v && v.length >= 2 ? null : "Enter the city."),
+  rentAmount: (v: string) => (Number(v) >= 5000 && Number(v) <= 2000000 ? null : "Enter a monthly rent between ৳5,000 and ৳20,00,000."),
+  youtubeUrl: (v: string) => {
+    if (!v) return null;
+    try { new URL(v); return null; } catch { return "Enter a valid YouTube URL."; }
+  },
   consent: (v: string) => (v === "on" ? null : "You need to agree before we can contact you."),
 };
 
@@ -26,19 +33,81 @@ export function ListHomeForm() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [sent, setSent] = useState<Request | null>(null);
   const [, setRequests] = useStored("tolet:list-requests", NO_REQUESTS);
+  const [submitting, setSubmitting] = useState(false);
 
-  function submit(e: React.FormEvent<HTMLFormElement>) {
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const values = Object.fromEntries([...new FormData(e.currentTarget)].map(([k, v]) => [k, String(v).slice(0, 1000)]));
-    const found = validate(values, rules);
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+
+    const title = formData.get("title");
+    const description = formData.get("description");
+    const propertyType = formData.get("propertyType") || "APARTMENT";
+    const address = formData.get("address");
+    const city = formData.get("city");
+    const rentAmount = formData.get("rentAmount");
+    const bedrooms = formData.get("bedrooms");
+    const bathrooms = formData.get("bathrooms");
+    const youtubeUrl = formData.get("youtubeUrl");
+
+    const fd = (k: string) => String(formData.get(k) ?? "");
+    const found = validate(
+      {
+        name: fd("name"),
+        phone: fd("phone"),
+        email: fd("email"),
+        area: fd("area"),
+        title: fd("title"),
+        address: fd("address"),
+        city: fd("city"),
+        rentAmount: fd("rentAmount"),
+        youtubeUrl: fd("youtubeUrl"),
+        consent: fd("consent"),
+      },
+      rules,
+    );
     setErrors(found);
     if (Object.keys(found).length) {
       document.getElementById(Object.keys(found)[0])?.focus();
       return;
     }
-    const req = { ...values, sentAt: new Date().toISOString() };
-    setRequests((all) => [...all, req]);
-    setSent(req);
+
+    const imageInputs = form.querySelectorAll('input[name="images"]');
+    imageInputs.forEach((input) => {
+      const files = (input as HTMLInputElement).files;
+      if (files) {
+        for (let i = 0; i < files.length; i++) {
+          formData.append("images", files[i]);
+        }
+      }
+    });
+    const singleImageInput = form.querySelector('input[name="singleImage"]');
+    const singleFiles = (singleImageInput as HTMLInputElement)?.files;
+    if (singleFiles) {
+      for (let i = 0; i < singleFiles.length; i++) {
+        formData.append("singleImage", singleFiles[i]);
+      }
+    }
+
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/v1/listings", {
+        method: "POST",
+        body: formData,
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({ message: "Upload failed" }));
+        throw new Error(err.message || "Upload failed");
+      }
+
+      const req = { sentAt: new Date().toISOString() };
+      setRequests((all) => [...all, req]);
+      setSent(req);
+    } catch (err: any) {
+      alert(err.message || "Failed to submit listing. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   const err = (k: string) => ({ "aria-invalid": Boolean(errors[k]), "aria-describedby": errors[k] ? `${k}-error` : undefined });
@@ -116,6 +185,52 @@ export function ListHomeForm() {
             </FormField>
             <FormField id="rent" label="Target Rent (৳)" error={errors.rent}>
               <input id="rent" name="rent" type="number" inputMode="numeric" min={5000} step={1000} placeholder="85,000" className={inputClass} {...err("rent")} />
+            </FormField>
+          </div>
+          <div className="sm:col-span-2">
+            <FormField id="title" label="Listing Title" error={errors.title}>
+              <input id="title" name="title" maxLength={200} placeholder="e.g. 3BR Flat in Gulshan" className={inputClass} {...err("title")} />
+            </FormField>
+          </div>
+          <div className="sm:col-span-2">
+            <FormField id="description" label="Description" hint="optional">
+              <textarea id="description" name="description" rows={3} maxLength={1000} placeholder="Tell us about the residence..." className={inputClass} />
+            </FormField>
+          </div>
+          <div className="sm:col-span-2">
+            <FormField id="address" label="Address" error={errors.address}>
+              <input id="address" name="address" maxLength={200} placeholder="e.g. House 12, Road 4, Gulshan-1" className={inputClass} {...err("address")} />
+            </FormField>
+          </div>
+          <div className="sm:col-span-2">
+            <FormField id="city" label="City" error={errors.city}>
+              <input id="city" name="city" maxLength={100} placeholder="e.g. Dhaka" className={inputClass} {...err("city")} />
+            </FormField>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <FormField id="rentAmount" label="Monthly Rent (৳)" error={errors.rentAmount}>
+              <input id="rentAmount" name="rentAmount" type="number" inputMode="numeric" min={5000} step={1000} placeholder="85,000" className={inputClass} {...err("rentAmount")} />
+            </FormField>
+            <FormField id="bathrooms" label="Bathrooms">
+              <Select id="bathrooms" name="bathrooms" defaultValue="2" options={[1, 2, 3, 4].map((b) => ({ value: String(b), label: `${b} Baths` }))} className={inputClass} panelClassName="w-full" />
+            </FormField>
+          </div>
+          <div className="sm:col-span-2">
+            <FormField id="images" label="Property Photos (multiple)">
+              <input id="images" name="images" type="file" accept="image/*" multiple className="block w-full text-sm text-[#586058] file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-[#FAF8F5] file:text-[#191C19] hover:file:bg-[#E6E1D8]" {...err("images")} />
+              <p className="text-[10px] text-[#889088] mt-1">Select multiple photos of the residence.</p>
+            </FormField>
+          </div>
+          <div className="sm:col-span-2">
+            <FormField id="singleImage" label="Featured / Cover Photo">
+              <input id="singleImage" name="singleImage" type="file" accept="image/*" className="block w-full text-sm text-[#586058] file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-[#FAF8F5] file:text-[#191C19] hover:file:bg-[#E6E1D8]" {...err("singleImage")} />
+              <p className="text-[10px] text-[#889088] mt-1">One cover image shown first on the listing card.</p>
+            </FormField>
+          </div>
+          <div className="sm:col-span-2">
+            <FormField id="youtubeUrl" label="YouTube Video Link" hint="optional" error={errors.youtubeUrl}>
+              <input id="youtubeUrl" name="youtubeUrl" type="url" placeholder="https://youtu.be/..." maxLength={500} className={inputClass} {...err("youtubeUrl")} />
+              <p className="text-[10px] text-[#889088] mt-1">Paste a YouTube link for a virtual tour.</p>
             </FormField>
           </div>
           <div className="sm:col-span-2">

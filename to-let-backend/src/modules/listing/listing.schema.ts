@@ -13,6 +13,8 @@ export const PropertyListingSchema = Type.Object({
   bathrooms: Type.Integer(),
   isAvailable: Type.Boolean(),
   status: Type.String(),
+  images: Type.Array(Type.String()),
+  youtubeUrl: Type.Optional(Type.String({ format: 'uri' })),
   createdAt: Type.String(),
   updatedAt: Type.String(),
   landlord: Type.Optional(Type.Object({
@@ -33,6 +35,8 @@ export const CreateListingBodySchema = Type.Object({
   rentAmount: Type.Number({ minimum: 1 }),
   bedrooms: Type.Optional(Type.Integer({ minimum: 1, default: 1 })),
   bathrooms: Type.Optional(Type.Integer({ minimum: 1, default: 1 })),
+  images: Type.Optional(Type.Array(Type.String())),
+  youtubeUrl: Type.Optional(Type.String({ format: 'uri' })),
 });
 export type CreateListingBody = Static<typeof CreateListingBodySchema>;
 

@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.8.0] - 2026-12-01 00:00:00 +06:00
+
+### Added
+- **Multi-Image Upload + YouTube Link for Property Listings (`/api/v1/listings`)**:
+  - `POST /api/v1/listings` now accepts `multipart/form-data` with multiple `images` file parts and an optional `youtubeUrl` text field (Landlord/Owner only, `listing:create` permission).
+  - Images stored as base64 data URLs in `Building.images String[]` and as separate `BuildingImage` records (url, isPrimary, createdAt).
+  - `Building.youtubeUrl String?` added to Prisma schema; YouTube video ID extracted for embed playback (`youtube.com/embed/<videoId>`).
+  - Frontend `ListHomeForm.tsx` posts multipart `FormData` to `/api/v1/listings` with multiple image files, optional cover photo, and YouTube link.
+  - Owner buildings page (`/owner/buildings`) renders image gallery and YouTube embed per building.
+  - Registered `@fastify/multipart` plugin in backend `app.ts` with file upload limits.
+- **API Documentation (`to-let-backend/USER_API.md`)**:
+  - Documented `images` and `youtubeUrl` fields on `POST /api/v1/listings` request and response, plus multipart upload and YouTube embed playback notes.
+
+### Changed
+- **Prisma Schema (`to-let-backend/prisma/schema.prisma`)**:
+  - Added `Building.images String[] @default([])` and `Building.youtubeUrl String?`.
+  - Added `BuildingImage` model with `id`, `buildingId`, `url`, `isPrimary`, `createdAt` and relation to `Building`.
+
+### Deploy
+- **Docker Image & Container Update**:
+  - Rebuilt `to-let-backend` Docker container with `--no-cache` to include `@fastify/multipart` and updated Prisma schema.
+  - Restarted backend service via Docker Compose.
+
+---
+
 ## [1.7.0] - 2026-11-29 23:45:00 +06:00
 
 ### Fixed

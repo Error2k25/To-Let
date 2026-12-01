@@ -1,4 +1,5 @@
 import Fastify, { type FastifyInstance } from 'fastify';
+import fastifyMultipart from '@fastify/multipart';
 import { createLoggerConfig } from './plugins/logger.js';
 import prismaPlugin from './plugins/prisma.js';
 import mongodbPlugin from './plugins/mongodb.js';
@@ -39,15 +40,18 @@ export async function buildApp(): Promise<FastifyInstance> {
     }
   });
 
-  // 2. Database plugins
+  // 2. Multipart (file uploads)
+  await app.register(fastifyMultipart, { limits: { fields: 20, files: 10, fieldNameSize: 100, fieldSize: 10 * 1024 * 1024 } });
+
+  // 3. Database plugins
   await app.register(prismaPlugin);
   await app.register(mongodbPlugin);
   await app.register(redisPlugin);
 
-  // 3. Security, Rate Limit & Documentation
+  // 4. Security, Rate Limit & Documentation
   await app.register(securityPlugin);
 
-  // 4. Fastify-Native JWT & Dynamic RBAC
+  // 5. Fastify-Native JWT & Dynamic RBAC
   await app.register(jwtPlugin);
   await app.register(rbacPlugin);
 

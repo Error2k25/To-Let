@@ -87,11 +87,27 @@ model Building {
   expenses  Expense[]
   utilityBills UtilityBill[] @relation("UtilityBillBuilding")
   units     Unit[] @relation("UnitOwner")
+  images    String[]   @default([])
+  youtubeUrl String?
+  buildingImages BuildingImage[]
 
   @@index([ownerId])
   @@index([isApproved])
   @@index([city])
   @@map("buildings")
+}
+
+model BuildingImage {
+  id        String   @id @default(cuid())
+  buildingId String
+  url       String
+  isPrimary Boolean @default(false)
+  createdAt DateTime @default(now())
+
+  building Building @relation(fields: [buildingId], references: [id], onDelete: Cascade)
+
+  @@index([buildingId])
+  @@map("building_images")
 }
 
 model Floor {

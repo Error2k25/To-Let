@@ -71,6 +71,16 @@ editorial aesthetic inspired by luxury real-estate portfolios.
 - Duplicate old code fragment in `owner/buildings/page.tsx` causing parse error.
 - Missing `filtered` variable in `owner/maintenance/page.tsx` causing type error.
 
+### Added
+
+- **Multi-Image Upload + YouTube Link for Property Submission (`ListHomeForm.tsx`)**:
+  - `POST` multipart `FormData` to `/api/v1/listings` with multiple `images` file parts, optional `singleImage` cover photo, and optional `youtubeUrl` text field.
+  - YouTube link validated as a URL and submitted alongside the listing request.
+- **Owner Buildings Page (`owner/buildings/page.tsx`)**:
+  - Building interface extended with `images?: string[]` and `youtubeUrl?: string | null`.
+  - Image gallery renders multiple property photos per building.
+  - YouTube embed player renders virtual tour video per building (video ID extracted from URL).
+
 ### Preserved
 
 - 100% of all existing functionality, API contracts, mutations, queries, and role flows.
