@@ -58,7 +58,7 @@ export function ReceiptModal({ receipt, onClose }: ReceiptModalProps) {
 
           <div className="rounded-2xl border-2 border-line bg-bg p-4 space-y-2.5 text-sm">
             <div className="flex justify-between">
-              <span className="text-muted">Tenant Name:</span>
+              <span className="text-muted">User Name:</span>
               <span className="font-bold text-ink">{receipt.tenantName}</span>
             </div>
             {receipt.unitNumber && (

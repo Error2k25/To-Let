@@ -14,7 +14,7 @@ const groups: [string, [string, string][]][] = [
     [
       ["How much advance rental and security deposit will I provide?", "Terms depend on the property owner's covenant, transparently noted on each residence page. In Dhaka prime districts, one to three months' advance rental plus a one-month security deposit is standard. Advance is adjusted chronologically against future rent; deposit is held in escrow and returned upon move-out."],
       ["Is the building service charge included in the stated rent?", "Certain residences include it; others itemize it separately. Service charges fund continuous generator diesel, 24/7 security concierge, elevator servicing, and communal janitorial care. The exact terms are clearly published on the dossier."],
-      ["Are residences open to bachelors, diplomats, or families?", "Property owners state tenant profile preferences. If a residence accommodates only families, diplomatic personnel, or executive professionals, we state this upfront so viewings are strictly qualified."],
+      ["Are residences open to bachelors, diplomats, or families?", "Property owners state user profile preferences. If a residence accommodates only families, diplomatic personnel, or executive professionals, we state this upfront so viewings are strictly qualified."],
       ["What notice period governs termination of tenancy?", "Typically 60 days of written notice, formalized in the bilingual Atelier Tenancy Agreement before move-in."],
     ],
   ],

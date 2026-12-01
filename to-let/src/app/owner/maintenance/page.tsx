@@ -88,7 +88,7 @@ export default function OwnerMaintenance() {
             Maintenance & Repairs
           </h1>
           <p className="text-[#586058] text-xs sm:text-sm mt-1">
-            Review tenant repair tickets, track work progress, and record repair expenses.
+            Review user repair tickets, track work progress, and record repair expenses.
           </p>
         </div>
         <div className="flex items-center gap-3">

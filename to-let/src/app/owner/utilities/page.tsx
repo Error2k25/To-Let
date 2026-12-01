@@ -135,7 +135,7 @@ export default function OwnerUtilities() {
         <div className="space-y-4">{[1,2,3].map(i => <div key={i} className="h-20 rounded-2xl border border-[#E6E1D8] bg-white animate-pulse" />)}</div>
       ) : bills.length === 0 ? (
         <div className="rounded-2xl border border-[#E6E1D8] bg-white p-8 sm:p-12 text-center shadow-2xs">
-          <p className="text-sm text-[#586058]">No utility bills recorded yet. Create a bill to split among tenants.</p>
+          <p className="text-sm text-[#586058]">No utility bills recorded yet. Create a bill to split among users.</p>
         </div>
       ) : (
         <div className="space-y-4">

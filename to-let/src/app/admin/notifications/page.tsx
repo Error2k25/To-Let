@@ -61,8 +61,7 @@ export default function AdminNotifications() {
             >
               <option value="ALL">All Network Members</option>
               <option value="LANDLORD">Property Owners & Landlords</option>
-              <option value="CARETAKER">Building Caretakers</option>
-              <option value="TENANT">Residents & Tenants</option>
+              <option value="TENANT">Residents & Users</option>
             </select>
           </div>
 

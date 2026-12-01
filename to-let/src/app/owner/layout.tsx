@@ -3,7 +3,7 @@ import { RoleSidebar } from "@/components/RoleSidebar";
 const OWNER_NAV = [
   { href: "/owner/dashboard", label: "Dashboard" },
   { href: "/owner/buildings", label: "Buildings" },
-  { href: "/owner/tenants", label: "Tenants" },
+  { href: "/owner/tenants", label: "Users" },
   { href: "/owner/rent", label: "Rent" },
   { href: "/owner/utilities", label: "Utilities" },
   { href: "/owner/maintenance", label: "Maintenance" },

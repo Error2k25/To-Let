@@ -186,9 +186,8 @@ export default function AdminUsers() {
                 onChange={(e) => setForm((f) => ({ ...f, role: e.target.value }))}
                 className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
               >
-                <option value="TENANT">Tenant / Resident</option>
+                <option value="TENANT">User / Resident</option>
                 <option value="LANDLORD">Building Owner / Landlord</option>
-                <option value="CARETAKER">Property Caretaker</option>
                 <option value="ADMIN">Platform Executive Admin</option>
               </select>
             </div>

@@ -38,7 +38,7 @@ export default function HowItWorksPage() {
       <PageHeader
         eyebrow="RESIDENTIAL LEASING PROTOCOL"
         title="Renting, without the guesswork."
-        intro="Atelier is designed for discerning tenants who value verified architectural integrity and calm, hosted viewings over unvetted listings."
+        intro="Atelier is designed for discerning users who value verified architectural integrity and calm, hosted viewings over unvetted listings."
       />
 
       {/* 4-Step Process Grid */}

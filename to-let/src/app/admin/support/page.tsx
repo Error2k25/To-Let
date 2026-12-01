@@ -58,7 +58,7 @@ export default function AdminSupport() {
         </div>
       ) : disputes.length === 0 ? (
         <div className="rounded-2xl border border-[#E6E1D8] bg-white p-8 sm:p-12 text-center shadow-2xs">
-          <p className="text-sm text-[#586058]">No tenant disputes or concierge escalations open.</p>
+          <p className="text-sm text-[#586058]">No user disputes or concierge escalations open.</p>
         </div>
       ) : (
         <div className="space-y-4">
@@ -84,7 +84,7 @@ export default function AdminSupport() {
                 </div>
                 <p className="text-xs text-[#191C19] mt-1.5 font-medium">Issue: {d.reason}</p>
                 <p className="text-[11px] text-[#889088] mt-1">
-                  Tenant ID: {d.tenantId} · Logged: {new Date(d.createdAt).toLocaleDateString()}
+                  User ID: {d.tenantId} · Logged: {new Date(d.createdAt).toLocaleDateString()}
                 </p>
                 {d.resolution && (
                   <p className="text-xs font-semibold text-[#4E6051] mt-1">

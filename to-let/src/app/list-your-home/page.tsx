@@ -6,14 +6,14 @@ import { YieldCalculator } from "@/components/YieldCalculator";
 
 export const metadata: Metadata = {
   title: "Private Owner Advisory & Listing | Tolet Atelier",
-  description: "Rent out your flat or residence in Dhaka with Tolet Atelier. We inspect, photograph, and curate, bringing you tenants who appreciate quality living.",
+  description: "Rent out your flat or residence in Dhaka with Tolet Atelier. We inspect, photograph, and curate, bringing you users who appreciate quality living.",
 };
 
 const steps = [
   ["01", "Initial Specifications", "Share the property location, spatial proportions, and anticipated rental yield. Completed in under two minutes."],
   ["02", "Curated Architectural Survey", "An Atelier advisor conducts an in-person spatial audit, inspecting climate, backup generators, and finishes before professional architectural photography."],
   ["03", "Private Listing Publication", "Review and approve your bespoke residence presentation and narrative before public or discreet private placement."],
-  ["04", "Vetted Private Viewings", "We manage private showings, credential tenant backgrounds, and present qualified candidates directly for your selection."],
+  ["04", "Vetted Private Viewings", "We manage private showings, credential user backgrounds, and present qualified candidates directly for your selection."],
 ];
 
 export default function ListYourHomePage() {
@@ -22,7 +22,7 @@ export default function ListYourHomePage() {
       <PageHeader
         eyebrow="OWNER ADVISORY & CURATION"
         title="Let your residence with Tolet."
-        intro="Distinguished property owners in Gulshan, Dhanmondi, Baridhara, and Banani partner with Atelier for verified occupancy, discreet representation, and vetted tenants."
+        intro="Distinguished property owners in Gulshan, Dhanmondi, Baridhara, and Banani partner with Atelier for verified occupancy, discreet representation, and vetted users."
       />
 
       {/* 4-step process row */}

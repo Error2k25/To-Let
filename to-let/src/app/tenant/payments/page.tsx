@@ -50,7 +50,7 @@ export default function TenantPayments() {
       setActiveReceipt({
         receiptNumber: `REC-${Date.now().toString().slice(-6)}`,
         date: new Date().toISOString(),
-        tenantName: "Tenant",
+        tenantName: "User",
         unitNumber: "Resident Unit",
         amount: form.amount,
         method: form.method,
@@ -179,7 +179,7 @@ export default function TenantPayments() {
                   setActiveReceipt({
                     receiptNumber: `REC-${p.id.slice(-6).toUpperCase()}`,
                     date: p.paidAt,
-                    tenantName: "Tenant",
+                    tenantName: "User",
                     unitNumber: "Resident Unit",
                     amount: p.amount,
                     method: p.method,

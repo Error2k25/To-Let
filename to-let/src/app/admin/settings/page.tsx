@@ -72,7 +72,7 @@ export default function AdminSettings() {
             </h2>
           </div>
           <p className="text-xs text-[#586058] leading-relaxed">
-            Refresh cached roles, tenant permissions, and query invalidation across the distributed Redis cluster.
+            Refresh cached roles, user permissions, and query invalidation across the distributed Redis cluster.
           </p>
 
           <button

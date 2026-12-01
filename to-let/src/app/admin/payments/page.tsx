@@ -53,7 +53,7 @@ export default function AdminPayments() {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-[#E6E1D8] bg-[#FAF8F5]">
-                  <th className="py-3 px-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#889088]">Tenant</th>
+                  <th className="py-3 px-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#889088]">User</th>
                   <th className="py-3 px-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#889088]">Amount</th>
                   <th className="py-3 px-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#889088]">Channel</th>
                   <th className="py-3 px-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#889088]">Trx Reference</th>

@@ -29,7 +29,7 @@ export default function OwnerTenants() {
   });
   const [saving, setSaving] = useState(false);
 
-  // Edit Tenant state
+  // Edit User state
   const [editingTenant, setEditingTenant] = useState<Tenant | null>(null);
   const [editForm, setEditForm] = useState({
     name: "",
@@ -75,7 +75,7 @@ export default function OwnerTenants() {
       setShowForm(false);
       load();
     } catch (err: any) {
-      alert(err.message || "Failed to create tenant");
+      alert(err.message || "Failed to create user");
     }
     setSaving(false);
   }
@@ -111,18 +111,18 @@ export default function OwnerTenants() {
       setEditingTenant(null);
       load();
     } catch (err: any) {
-      alert(err.message || "Failed to update tenant");
+      alert(err.message || "Failed to update user");
     }
     setUpdating(false);
   }
 
   async function handleDelete(id: string) {
-    if (!confirm("Are you sure you want to remove this tenant?")) return;
+    if (!confirm("Are you sure you want to remove this user?")) return;
     try {
       await apiRequest(`/tenants/${id}`, { method: "DELETE" });
       load();
     } catch (err: any) {
-      alert(err.message || "Failed to delete tenant");
+      alert(err.message || "Failed to delete user");
     }
   }
 
@@ -137,14 +137,14 @@ export default function OwnerTenants() {
             Resident Directory
           </h1>
           <p className="text-[#586058] text-xs sm:text-sm mt-1">
-            Manage your registered tenants, contact records, and tenancy information.
+            Manage your registered users, contact records, and tenancy information.
           </p>
         </div>
         <button
           onClick={() => setShowForm(!showForm)}
           className="cursor-pointer rounded-full bg-[#191C19] text-[#FAF8F5] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider hover:bg-black transition-all shadow-2xs flex items-center gap-2 self-start sm:self-auto"
         >
-          <Plus className="size-3.5" /> {showForm ? "Cancel Registration" : "+ Register Tenant"}
+          <Plus className="size-3.5" /> {showForm ? "Cancel Registration" : "+ Register User"}
         </button>
       </div>
 
@@ -157,7 +157,7 @@ export default function OwnerTenants() {
             <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#889088] block mb-1">
               NEW RESIDENT PROFILE
             </span>
-            <h2 className="font-display text-xl sm:text-2xl font-normal text-[#191C19]">Register New Tenant</h2>
+            <h2 className="font-display text-xl sm:text-2xl font-normal text-[#191C19]">Register New User</h2>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 text-xs">
             <div>
@@ -246,7 +246,7 @@ export default function OwnerTenants() {
         </div>
       ) : tenants.length === 0 ? (
         <div className="rounded-2xl border border-[#E6E1D8] bg-white p-8 sm:p-12 text-center shadow-2xs">
-          <p className="text-sm text-[#586058]">No tenants registered yet. Add a tenant to assign them to residential suites.</p>
+          <p className="text-sm text-[#586058]">No users registered yet. Add a user to assign them to residential suites.</p>
         </div>
       ) : (
         <div className="space-y-4">
@@ -270,14 +270,14 @@ export default function OwnerTenants() {
                 <button
                   onClick={() => startEdit(t)}
                   className="cursor-pointer rounded-full border border-[#E6E1D8] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#191C19] hover:border-[#191C19] transition-all flex items-center gap-1.5 shadow-2xs"
-                  title="Edit Tenant"
+                  title="Edit User"
                 >
                   <Edit2 className="size-3" /> Edit
                 </button>
                 <button
                   onClick={() => handleDelete(t.id)}
                   className="cursor-pointer rounded-full border border-[#E6E1D8] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#C2361C] hover:border-[#F5C2B8] hover:bg-[#FDF2F0] transition-all flex items-center gap-1.5 shadow-2xs"
-                  title="Delete Tenant"
+                  title="Delete User"
                 >
                   <Trash2 className="size-3" /> Delete
                 </button>

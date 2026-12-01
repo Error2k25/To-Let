@@ -63,9 +63,9 @@ export default function Home() {
                 98%
               </span>
               <span className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#889088] mt-1 block">
-                Tenant Retention
+                User Retention
               </span>
-              <p className="text-xs text-[#586058] mt-1 hidden sm:block">Diplomatic & executive tenants</p>
+              <p className="text-xs text-[#586058] mt-1 hidden sm:block">Diplomatic & executive users</p>
             </div>
             <div>
               <span className="font-display text-3xl sm:text-4xl lg:text-5xl font-normal text-[#191C19] tracking-tight block">

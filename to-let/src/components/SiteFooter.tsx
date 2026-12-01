@@ -9,7 +9,7 @@ const COLUMNS: [string, [string, string][]][] = [
       ["/explore", "Explore Residences"],
       ["/how-it-works", "Our Curation Standards"],
       ["/saved", "Saved Residences"],
-      ["/faq", "Tenant FAQ"],
+      ["/faq", "User FAQ"],
     ],
   ],
   [
@@ -47,7 +47,7 @@ export function SiteFooter() {
               Let’s find your next <span className="italic text-[#DCD6CA]">exceptional</span> space.
             </h2>
             <p className="mt-3 text-sm sm:text-base text-[#889088] max-w-xl">
-              Whether you are looking for an architectural residence or seeking discerning tenants for your property, our team is at your service.
+              Whether you are looking for an architectural residence or seeking discerning users for your property, our team is at your service.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">

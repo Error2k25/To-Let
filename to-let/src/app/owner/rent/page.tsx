@@ -154,7 +154,7 @@ export default function OwnerRent() {
             Rent Ledger & Invoicing
           </h1>
           <p className="text-[#586058] text-xs sm:text-sm mt-1">
-            Track rent collections, monthly dues, and view digital tenant receipts.
+            Track rent collections, monthly dues, and view digital user receipts.
           </p>
         </div>
         <button
@@ -287,7 +287,7 @@ export default function OwnerRent() {
                 </div>
                 <p className="text-xs text-[#586058] mt-1">
                   Unit: <span className="font-semibold text-[#191C19]">{r.unitNumber || `Unit (${r.unitId.slice(0, 6)})`}</span>
-                  {r.tenantName && <span> · Tenant: <span className="font-medium text-[#191C19]">{r.tenantName}</span></span>}
+                  {r.tenantName && <span> · User: <span className="font-medium text-[#191C19]">{r.tenantName}</span></span>}
                   {" · "}
                   Amount: <span className="font-semibold text-[#191C19]">৳{r.amount.toLocaleString()}</span> · Paid: <span className="font-medium text-[#4E6051]">৳{(r.paidAmount || 0).toLocaleString()}</span>
                 </p>
@@ -300,7 +300,7 @@ export default function OwnerRent() {
                       setActiveReceipt({
                         receiptNumber: `REC-${r.id.slice(-6).toUpperCase()}`,
                         date: r.paidAt || new Date().toISOString(),
-                        tenantName: r.tenantName || `Tenant (${r.tenantId.slice(0, 8)})`,
+                        tenantName: r.tenantName || `User (${r.tenantId.slice(0, 8)})`,
                         unitNumber: r.unitNumber || `Unit (${r.unitId.slice(0, 6)})`,
                         amount: r.amount,
                         method: "VERIFIED",
