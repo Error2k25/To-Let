@@ -55,7 +55,6 @@ src/
 │   ├── explore/                # List / map workspace, pre-filtered by ?q=&type=&beds=
 │   ├── homes/[slug]/           # Home detail (+ opengraph-image.tsx share card)
 │   ├── neighborhoods/          # Index + [slug] guides
-│   ├── list-your-home/         # Owner steps, request form, yield calculator (#calculator)
 │   ├── saved/                  # Side-by-side comparison of saved homes (noindex)
 │   ├── login/  register/       # AuthShell + LoginForm / RegisterForm (phone, password, 6-digit code)
 │   ├── how-it-works/  about/  faq/  contact/

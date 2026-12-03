@@ -102,7 +102,7 @@ export function AccountMenu() {
               {(
                 [
                   ["/saved", "Saved Dossier", Heart],
-                  ["/list-your-home", account.role === "owner" ? "List a Residence" : "Owner Advisory", Home],
+                  ["/owner/buildings", "Owner Buildings", Home],
                 ] as const
               ).map(([href, label, Icon]) => (
                 <Link

@@ -1,9 +1,10 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { BACKEND_URL } from "./lib/backendUrl";
 
 const PROTECTED_ROUTES = ["/admin", "/owner", "/user"];
 const AUTH_ROUTES = ["/login", "/register", "/forgot-password", "/reset-password"];
 
-// Maps both backend DB role names (ADMIN, LANDLORD, CARETAKER, TENANT)
+// Maps backend DB role names (ADMIN, LANDLORD, TENANT)
 // and frontend display role names to their home dashboards.
 const ROLE_PATH_PREFIX: Record<string, string> = {
   // Backend roles
@@ -59,7 +60,7 @@ export async function proxy(req: NextRequest) {
   let sessionRole: string | null = null;
   if (sessionCookie?.value && (isProtectedRoute(pathname) || isAuthRoute(pathname))) {
     try {
-      const meRes = await fetch("http://localhost:3000/api/v1/auth/me", {
+      const meRes = await fetch(`${BACKEND_URL}/api/v1/auth/me`, {
         headers: {
           Authorization: `Bearer ${sessionCookie.value}`,
           Cookie: `tolet_session=${sessionCookie.value}`,

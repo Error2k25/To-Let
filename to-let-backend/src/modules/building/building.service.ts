@@ -18,7 +18,22 @@ export class BuildingService {
         address: data.address,
         city: data.city,
         contactPhone: data.contactPhone ? data.contactPhone.trim() : null,
+        images: data.images || [],
+        youtubeUrl: data.youtubeUrl || null,
         isApproved: false,
+        ...(data.images && data.images.length > 0
+          ? {
+              buildingImages: {
+                create: data.images.map((url, idx) => ({
+                  url,
+                  isPrimary: idx === 0,
+                })),
+              },
+            }
+          : {}),
+      },
+      include: {
+        buildingImages: true,
       },
     });
     await this.cacheService.delByPattern("cache:buildings:*");

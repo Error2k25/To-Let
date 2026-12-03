@@ -9,7 +9,6 @@ export const RegisterBodySchema = Type.Object({
   role: Type.Optional(Type.Union([
     Type.Literal('TENANT'),
     Type.Literal('LANDLORD'),
-    Type.Literal('CARETAKER'),
   ], { default: 'TENANT' })),
 });
 export type RegisterBody = Static<typeof RegisterBodySchema>;

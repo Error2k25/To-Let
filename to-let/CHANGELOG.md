@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased]
+
+### Changed
+
+- **Merged `/list-your-home` into `/owner/buildings`**: All listing-creation features (multi-image upload, featured cover photo, YouTube tour link, listing title/description/property type/bedrooms/bathrooms/rent) are now available on the `/owner/buildings` page. Owners create buildings with images and YouTube via multipart `POST /api/v1/buildings` from the owner portal. The `/list-your-home` page and `ListHomeForm` component have been deleted, and all references across the frontend (nav, header, account menu, register redirect, homepage, footer, sitemap, dictionary) now point to `/owner/buildings` or have been removed.
+- **Footer removed from dashboard routes**: `SiteFooter` is no longer rendered on `/admin/*`, `/owner/*`, or `/user/*` pages. The root layout skips `SiteFooter` via `usePathname()` when the pathname starts with an admin/owner/user prefix, keeping the footer only on public marketing pages.
+- **Removed Caretaker role**: Removed `CARETAKER` badge styling from the Admin Users panel (`src/app/admin/users/page.tsx`) and removed caretaker mentions from `src/proxy.ts`. Only Admin, Landlord/Owner, and Tenant/User roles remain.
+- **Linked `/user/bills` to `/user/payments`**: Bills page now groups rent vs utility bills with source filter chips, and each "Pay Now" links to `/user/payments?bill=<id>&amount=<amount>&type=<rent|utility>` carrying the specific bill context. The payments page auto-opens the payment form and pre-fills the amount from the bill. Both pages split into server page + client component under `<Suspense>` to satisfy `useSearchParams` requirements.
+- **Fixed client-side navigation between `/user/bills?source=` filter chips**: Replaced `<a href>` with Next.js `<Link>` so switching between All / Rent / Utilities no longer triggers full page refreshes.
+- **Added profile photo upload for all roles**: Admin, Landlord/Owner, and Tenant/User can now upload a profile photo on `/user/profile`. Backend `PUT /api/v1/users/profile` accepts `multipart/form-data`, stores the photo as a base64 data URL in `User.profilePhoto` (new Prisma column), and returns it in the profile response. Frontend shows a photo preview and file picker on the profile page for all roles.
+
 ## [2.0.0] — 2026-12-01
 
 ### Changed — Northline Atelier Complete Architectural Redesign

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Plus_Jakarta_Sans, Hind_Siliguri } from "next/font/google";
 import { MotionProvider } from "@/components/MotionProvider";
-import { SiteFooter } from "@/components/SiteFooter";
+import { FooterWrapper } from "@/components/FooterWrapper";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -53,7 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <MotionProvider>
           <SiteHeader />
           <main id="main" tabIndex={-1} className="flex-1 outline-none">{children}</main>
-          <SiteFooter />
+          <FooterWrapper />
         </MotionProvider>
       </body>
     </html>

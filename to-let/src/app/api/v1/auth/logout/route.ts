@@ -1,10 +1,11 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { BACKEND_URL } from "../../../../../lib/backendUrl";
 
 async function clearSessionAndRespond(req: NextRequest) {
   const sessionCookie = req.cookies.get("tolet_session")?.value;
   if (sessionCookie) {
     try {
-      await fetch("http://localhost:3000/api/v1/auth/logout", {
+      await fetch(`${BACKEND_URL}/api/v1/auth/logout`, {
         method: "POST",
         headers: {
           Authorization: `Bearer ${sessionCookie}`,

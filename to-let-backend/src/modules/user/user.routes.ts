@@ -1,7 +1,7 @@
 import type { FastifyPluginAsync } from 'fastify';
 import { UserService } from './user.service.js';
 import { UserController } from './user.controller.js';
-import { UpdateProfileBodySchema, UserProfileResponseSchema } from './user.schema.js';
+import { UserProfileResponseSchema } from './user.schema.js';
 
 export const userRoutes: FastifyPluginAsync = async (fastify) => {
   const userService = new UserService(fastify.prisma);
@@ -22,12 +22,16 @@ export const userRoutes: FastifyPluginAsync = async (fastify) => {
     handler: controller.getProfile,
   });
 
-  // PUT /api/v1/users/profile
+  // PUT /api/v1/users/profile (multipart/form-data for profile photo upload)
+  // NOTE: body is intentionally NOT declared as a JSON schema here because the
+  // request is multipart/form-data (file + fields), which is parsed manually in
+  // the controller via req.parts(). Declaring a JSON body schema causes Fastify
+  // to reject multipart requests with 415 Unsupported Media Type.
   fastify.put('/profile', {
     schema: {
       tags: ['Users'],
       summary: 'Update current user profile',
-      body: UpdateProfileBodySchema,
+      consumes: ['multipart/form-data'],
       response: {
         200: UserProfileResponseSchema,
       },

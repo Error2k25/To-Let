@@ -184,7 +184,7 @@ export default function Home() {
           </h2>
           <p className="mt-3 text-xs sm:text-sm text-[#586058]">
             Adjust the sliders to project net annual yield after service charges, vacancy, and maintenance. When ready,{" "}
-            <Link href="/list-your-home" className="font-medium text-[#191C19] underline decoration-[#E6E1D8] underline-offset-4 hover:decoration-[#191C19]">
+            <Link href="/owner/buildings" className="font-medium text-[#191C19] underline decoration-[#E6E1D8] underline-offset-4 hover:decoration-[#191C19]">
               submit your residence to our collection
             </Link>
             .

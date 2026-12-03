@@ -17,6 +17,14 @@ export const CreateBuildingSchema = Type.Object({
   address: Type.String({ minLength: 3, maxLength: 500 }),
   city: Type.String({ minLength: 2, maxLength: 100 }),
   contactPhone: Type.Optional(Type.Union([Type.String({ maxLength: 30 }), Type.Null()])),
+  title: Type.Optional(Type.String({ minLength: 3, maxLength: 200 })),
+  description: Type.Optional(Type.String({ minLength: 1, maxLength: 1000 })),
+  propertyType: Type.Optional(Type.String({ default: 'APARTMENT' })),
+  rentAmount: Type.Optional(Type.Number({ minimum: 1 })),
+  bedrooms: Type.Optional(Type.Integer({ minimum: 1, default: 1 })),
+  bathrooms: Type.Optional(Type.Integer({ minimum: 1, default: 1 })),
+  images: Type.Optional(Type.Array(Type.String())),
+  youtubeUrl: Type.Optional(Type.String({ format: 'uri' })),
 });
 
 export const UpdateBuildingSchema = Type.Partial(CreateBuildingSchema);

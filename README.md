@@ -1,6 +1,6 @@
 # To-Let (BhaRaKhata) — Full-Stack Rent & Property Management Platform
 
-A modern, production-ready property and rental management platform built for Dhaka and beyond. Includes a public rental discovery showcase, multi-building management, tenant onboarding, digital rent tracking, utility bill management, digital payments (bKash/Nagad/Cash), role-based dashboards (`/admin`, `/owner`, `/caretaker`, `/tenant`), and bilingual support (English & বাংলা).
+A modern, production-ready property and rental management platform built for Dhaka and beyond. Includes a public rental discovery showcase, multi-building management, tenant onboarding, digital rent tracking, utility bill management, digital payments (bKash/Nagad/Cash), role-based dashboards (`/admin`, `/owner`, `/user`), and bilingual support (English & বাংলা).
 
 ---
 
@@ -13,8 +13,7 @@ A modern, production-ready property and rental management platform built for Dha
                                       │                                        │
                                       │  Public:  /, /explore, /homes/[slug]   │
                                       │  Auth:    /login, /register            │
-                                      │  Roles:   /admin, /owner, /caretaker,  │
-                                      │           /tenant                      │
+                                      │  Roles:   /admin, /owner, /user        │
                                       │  Proxy:   /api/v1/* Route Handlers     │
                                       │           (Cookie -> Bearer forward)   │
                                       └──────────────────┬─────────────────────┘
@@ -137,7 +136,6 @@ The database is pre-seeded with sample users for all roles:
 | **Platform Admin** | `admin@tolet.com` | `Admin@123456` | `+1234567890` | `/admin/*`, All Portals |
 | **Landlord / Owner** | `landlord@tolet.com` | `Landlord@123456` | `+1987654321` | `/owner/*`, Public |
 | **Tenant** | `tenant@tolet.com` | `Tenant@123456` | `+1122334455` | `/tenant/*`, Public |
-| **Caretaker** | `caretaker@tolet.com` | `Caretaker@123456` | `+1555666777` | `/caretaker/*`, Public |
 
 ---
 
@@ -168,12 +166,6 @@ The database is pre-seeded with sample users for all roles:
   - Tenants: `/owner/tenants` — Register tenants, record security deposits
   - Rent: `/owner/rent` — Monthly rent tracking, payment reconciliation
   - Utilities: `/owner/utilities` — Create electricity/gas/water bills with split modes
-
-- **Caretaker (`/caretaker`)**:
-  - Dashboard: `/caretaker/dashboard` — Assigned building workload
-  - Maintenance: `/caretaker/maintenance` — Work orders (Open → In Progress → Resolved)
-  - Meters: `/caretaker/meters` — Utility meter reading entry
-  - Tenants: `/caretaker/tenants` — Tenant roster
 
 - **Tenant (`/tenant`)**:
   - Dashboard: `/tenant/dashboard` — Outstanding rent and utility balances

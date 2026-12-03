@@ -225,6 +225,14 @@ async function main() {
     });
   }
 
+  console.log('Removing stale caretaker data...');
+  // Remove any users assigned to a CARETAKER role (role no longer exists)
+  const caretakerRole = await prisma.role.findUnique({ where: { name: 'CARETAKER' } });
+  if (caretakerRole) {
+    await prisma.user.deleteMany({ where: { roleId: caretakerRole.id } });
+    await prisma.role.delete({ where: { id: caretakerRole.id } });
+  }
+
   console.log('Seeding default users...');
   const hashedPassword = await bcrypt.hash('Admin@123456', 10);
   const landlordPassword = await bcrypt.hash('Landlord@123456', 10);

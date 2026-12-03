@@ -15,8 +15,8 @@ const COLUMNS: [string, [string, string][]][] = [
   [
     "Owners",
     [
-      ["/list-your-home", "List a Property"],
-      ["/list-your-home#calculator", "Yield Calculator"],
+      ["/owner/buildings", "Owner Buildings"],
+      ["/owner/buildings", "Yield Calculator"],
       ["/how-it-works", "Verification Protocol"],
     ],
   ],
@@ -58,10 +58,10 @@ export function SiteFooter() {
               Explore Homes <ArrowUpRight className="size-4" />
             </Link>
             <Link
-              href="/list-your-home"
+              href="/owner/buildings"
               className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-xs font-semibold tracking-[0.14em] uppercase text-[#FAF8F5] transition-all duration-300 hover:border-white hover:bg-white/10"
             >
-              List a Property
+              Owner Buildings
             </Link>
           </div>
         </div>

@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { apiRequest } from "@/lib/api";
 import { Plus, X, Edit2, Trash2 } from "lucide-react";
+import Link from "next/link";
 
 interface Unit {
   id: string;
@@ -31,12 +32,27 @@ export default function OwnerBuildings() {
   const [units, setUnits] = useState<Unit[]>([]);
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
-  const [form, setForm] = useState({ name: "", address: "", city: "", contactPhone: "" });
+  const [form, setForm] = useState({
+    name: "",
+    title: "",
+    description: "",
+    propertyType: "APARTMENT",
+    address: "",
+    city: "",
+    contactPhone: "",
+    rentAmount: "",
+    bedrooms: "3",
+    bathrooms: "2",
+    youtubeUrl: "",
+  });
   const [saving, setSaving] = useState(false);
 
   // Edit Building
   const [editingBuilding, setEditingBuilding] = useState<Building | null>(null);
-  const [editBuildingForm, setEditBuildingForm] = useState({ name: "", address: "", city: "", contactPhone: "" });
+  const [editBuildingForm, setEditBuildingForm] = useState({
+    name: "", address: "", city: "", contactPhone: "", title: "", description: "",
+    propertyType: "APARTMENT", rentAmount: "", bedrooms: "3", bathrooms: "2", youtubeUrl: "",
+  });
   const [updatingBuilding, setUpdatingBuilding] = useState(false);
 
   // Unit management
@@ -85,10 +101,33 @@ export default function OwnerBuildings() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    const formEl = e.currentTarget as HTMLFormElement;
+    const formData = new FormData(formEl);
+
+    const imageInputs = formEl.querySelectorAll('input[name="images"]');
+    imageInputs.forEach((input) => {
+      const files = (input as HTMLInputElement).files;
+      if (files) {
+        for (let i = 0; i < files.length; i++) {
+          formData.append("images", files[i]);
+        }
+      }
+    });
+    const singleImageInput = formEl.querySelector('input[name="singleImage"]');
+    const singleFiles = (singleImageInput as HTMLInputElement)?.files;
+    if (singleFiles) {
+      for (let i = 0; i < singleFiles.length; i++) {
+        formData.append("singleImage", singleFiles[i]);
+      }
+    }
+
     setSaving(true);
     try {
-      await apiRequest("/buildings", { method: "POST", body: JSON.stringify(form) });
-      setForm({ name: "", address: "", city: "", contactPhone: "" });
+      await apiRequest("/buildings", { method: "POST", body: formData });
+      setForm({
+        name: "", title: "", description: "", propertyType: "APARTMENT",
+        address: "", city: "", contactPhone: "", rentAmount: "", bedrooms: "3", bathrooms: "2", youtubeUrl: "",
+      });
       setShowForm(false);
       load();
     } catch (err: any) {
@@ -102,20 +141,40 @@ export default function OwnerBuildings() {
     setEditingBuilding(b);
     setEditBuildingForm({
       name: b.name,
+      title: b.name,
+      description: "",
       address: b.address,
       city: b.city,
       contactPhone: b.contactPhone || "",
+      propertyType: "APARTMENT",
+      rentAmount: "",
+      bedrooms: "3",
+      bathrooms: "2",
+      youtubeUrl: b.youtubeUrl || "",
     });
   }
 
   async function handleEditBuildingSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!editingBuilding) return;
+    const formEl = e.currentTarget as HTMLFormElement;
+    const formData = new FormData(formEl);
+
+    const imageInputs = formEl.querySelectorAll('input[name="images"]');
+    imageInputs.forEach((input) => {
+      const files = (input as HTMLInputElement).files;
+      if (files) {
+        for (let i = 0; i < files.length; i++) {
+          formData.append("images", files[i]);
+        }
+      }
+    });
+
     setUpdatingBuilding(true);
     try {
       await apiRequest(`/buildings/${editingBuilding.id}`, {
         method: "PUT",
-        body: JSON.stringify(editBuildingForm),
+        body: formData,
       });
       setEditingBuilding(null);
       load();
@@ -210,6 +269,8 @@ export default function OwnerBuildings() {
     }
   }
 
+  const fileInputClass = "block w-full text-sm text-[#586058] file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-[#FAF8F5] file:text-[#191C19] hover:file:bg-[#E6E1D8]";
+
   return (
     <section>
       <div className="mb-8 sm:mb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -230,7 +291,7 @@ export default function OwnerBuildings() {
       </div>
 
       {showForm && (
-        <form onSubmit={handleSubmit} className="mb-8 rounded-2xl border border-[#E6E1D8] bg-white p-6 sm:p-8 shadow-2xs space-y-4">
+        <form onSubmit={handleSubmit} className="mb-8 rounded-2xl border border-[#E6E1D8] bg-white p-6 sm:p-8 shadow-2xs space-y-4" encType="multipart/form-data">
           <div>
             <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#889088] block mb-1">
               NEW RESIDENCE RECORD
@@ -238,14 +299,133 @@ export default function OwnerBuildings() {
             <h2 className="font-display text-xl sm:text-2xl font-normal text-[#191C19]">Register New Building</h2>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
-            <input value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} placeholder="Building name" required className="w-full rounded-xl border border-[#E6E1D8] px-4 py-3 text-sm bg-[#FAF8F5] text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none" />
-            <input value={form.city} onChange={e => setForm(f => ({ ...f, city: e.target.value }))} placeholder="City (e.g. Dhaka)" required className="w-full rounded-xl border border-[#E6E1D8] px-4 py-3 text-sm bg-[#FAF8F5] text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none" />
-            <input value={form.address} onChange={e => setForm(f => ({ ...f, address: e.target.value }))} placeholder="Full Address" required className="w-full rounded-xl border border-[#E6E1D8] px-4 py-3 text-sm bg-[#FAF8F5] text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none sm:col-span-2" />
-            <input value={form.contactPhone} onChange={e => setForm(f => ({ ...f, contactPhone: e.target.value }))} placeholder="Contact phone (optional)" className="w-full rounded-xl border border-[#E6E1D8] px-4 py-3 text-sm bg-[#FAF8F5] text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none" />
+            <div className="sm:col-span-2">
+              <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Building Name</label>
+              <input
+                name="name" defaultValue={form.name}
+                placeholder="Building name" required
+                className="w-full rounded-xl border border-[#E6E1D8] px-4 py-3 text-sm bg-[#FAF8F5] text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Listing Title</label>
+              <input
+                name="title" defaultValue={form.title}
+                placeholder="e.g. 3BR Flat in Gulshan"
+                className="w-full rounded-xl border border-[#E6E1D8] px-4 py-3 text-sm bg-[#FAF8F5] text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Description</label>
+              <textarea
+                name="description" defaultValue={form.description} rows={3}
+                placeholder="Tell us about the residence..."
+                className="w-full rounded-xl border border-[#E6E1D8] px-4 py-3 text-sm bg-[#FAF8F5] text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
+              />
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Property Type</label>
+                <select
+                  name="propertyType" defaultValue={form.propertyType}
+                  className="w-full rounded-xl border border-[#E6E1D8] px-4 py-3 text-sm bg-[#FAF8F5] text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
+                >
+                  <option value="APARTMENT">Apartment</option>
+                  <option value="HOUSE">House</option>
+                  <option value="PENTHOUSE">Penthouse</option>
+                  <option value="STUDIO">Studio</option>
+                </select>
+              </div>
+              <div>
+                <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Bedrooms</label>
+                <select
+                  name="bedrooms" defaultValue={form.bedrooms}
+                  className="w-full rounded-xl border border-[#E6E1D8] px-4 py-3 text-sm bg-[#FAF8F5] text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
+                >
+                  {[1, 2, 3, 4, 5, 6].map((b) => (
+                    <option key={b} value={String(b)}>{`${b} Beds`}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Bathrooms</label>
+                <select
+                  name="bathrooms" defaultValue={form.bathrooms}
+                  className="w-full rounded-xl border border-[#E6E1D8] px-4 py-3 text-sm bg-[#FAF8F5] text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
+                >
+                  {[1, 2, 3, 4].map((b) => (
+                    <option key={b} value={String(b)}>{`${b} Baths`}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Monthly Rent (৳)</label>
+                <input
+                  name="rentAmount" type="number" inputMode="numeric" min={5000} step={1000} defaultValue={form.rentAmount}
+                  placeholder="85,000"
+                  className="w-full rounded-xl border border-[#E6E1D8] px-4 py-3 text-sm bg-[#FAF8F5] text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
+                />
+              </div>
+            </div>
+            <div className="sm:col-span-2">
+              <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">City</label>
+              <input
+                name="city" defaultValue={form.city}
+                placeholder="City (e.g. Dhaka)" required
+                className="w-full rounded-xl border border-[#E6E1D8] px-4 py-3 text-sm bg-[#FAF8F5] text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Full Address</label>
+              <input
+                name="address" defaultValue={form.address}
+                placeholder="e.g. House 12, Road 4, Gulshan-1" required
+                className="w-full rounded-xl border border-[#E6E1D8] px-4 py-3 text-sm bg-[#FAF8F5] text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none sm:col-span-2"
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Contact Phone</label>
+              <input
+                name="contactPhone" defaultValue={form.contactPhone}
+                placeholder="Contact phone (optional)"
+                className="w-full rounded-xl border border-[#E6E1D8] px-4 py-3 text-sm bg-[#FAF8F5] text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Property Photos (multiple)</label>
+              <input
+                name="images" type="file" accept="image/*" multiple
+                className={fileInputClass}
+              />
+              <p className="text-[10px] text-[#889088] mt-1">Select multiple photos of the residence.</p>
+            </div>
+            <div className="sm:col-span-2">
+              <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Featured / Cover Photo</label>
+              <input
+                name="singleImage" type="file" accept="image/*"
+                className={fileInputClass}
+              />
+              <p className="text-[10px] text-[#889088] mt-1">One cover image shown first on the listing card.</p>
+            </div>
+            <div className="sm:col-span-2">
+              <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">YouTube Video Link</label>
+              <input
+                name="youtubeUrl" type="url" defaultValue={form.youtubeUrl}
+                placeholder="https://youtu.be/..." maxLength={500}
+                className="w-full rounded-xl border border-[#E6E1D8] px-4 py-3 text-sm bg-[#FAF8F5] text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
+              />
+              <p className="text-[10px] text-[#889088] mt-1">Paste a YouTube link for a virtual tour.</p>
+            </div>
+            <button
+              type="submit"
+              disabled={saving}
+              className="cursor-pointer rounded-full bg-[#191C19] text-[#FAF8F5] px-6 py-3 text-xs font-semibold uppercase tracking-wider hover:bg-black disabled:opacity-50 transition-all shadow-2xs sm:col-span-2 sm:justify-self-start"
+            >
+              {saving ? "Registering…" : "Save Building Record"}
+            </button>
           </div>
-          <button type="submit" disabled={saving} className="cursor-pointer rounded-full bg-[#191C19] text-[#FAF8F5] px-6 py-3 text-xs font-semibold uppercase tracking-wider hover:bg-black disabled:opacity-50 transition-all shadow-2xs">
-            {saving ? "Registering…" : "Save Building Record"}
-          </button>
         </form>
       )}
 
@@ -446,12 +626,11 @@ export default function OwnerBuildings() {
                 <X className="size-5" />
               </button>
             </div>
-            <form onSubmit={handleEditBuildingSubmit} className="space-y-4 text-xs">
+            <form onSubmit={handleEditBuildingSubmit} className="space-y-4 text-xs" encType="multipart/form-data">
               <div>
                 <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Building Name</label>
                 <input
-                  value={editBuildingForm.name}
-                  onChange={(e) => setEditBuildingForm((f) => ({ ...f, name: e.target.value }))}
+                  name="name" defaultValue={editBuildingForm.name}
                   required
                   className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
                 />
@@ -460,8 +639,7 @@ export default function OwnerBuildings() {
                 <div>
                   <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">City</label>
                   <input
-                    value={editBuildingForm.city}
-                    onChange={(e) => setEditBuildingForm((f) => ({ ...f, city: e.target.value }))}
+                    name="city" defaultValue={editBuildingForm.city}
                     required
                     className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
                   />
@@ -469,19 +647,32 @@ export default function OwnerBuildings() {
                 <div>
                   <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Contact Phone</label>
                   <input
-                    value={editBuildingForm.contactPhone}
-                    onChange={(e) => setEditBuildingForm((f) => ({ ...f, contactPhone: e.target.value }))}
+                    name="contactPhone" defaultValue={editBuildingForm.contactPhone}
                     className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
                   />
                 </div>
               </div>
-              <div>
+              <div className="sm:col-span-2">
                 <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Address</label>
                 <input
-                  value={editBuildingForm.address}
-                  onChange={(e) => setEditBuildingForm((f) => ({ ...f, address: e.target.value }))}
+                  name="address" defaultValue={editBuildingForm.address}
                   required
                   className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">YouTube Video Link</label>
+                <input
+                  name="youtubeUrl" type="url" defaultValue={editBuildingForm.youtubeUrl}
+                  placeholder="https://youtu.be/..."
+                  className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Property Photos (multiple)</label>
+                <input
+                  name="images" type="file" accept="image/*" multiple
+                  className={fileInputClass}
                 />
               </div>
               <div className="flex justify-end gap-2.5 pt-3">

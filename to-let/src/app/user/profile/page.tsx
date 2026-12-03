@@ -8,6 +8,7 @@ interface UserProfile {
   firstName: string;
   lastName: string;
   phone: string;
+  profilePhoto: string | null;
   role: string;
   isActive: boolean;
   createdAt: string;
@@ -17,6 +18,8 @@ export default function UserProfile() {
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
   const [editForm, setEditForm] = useState({ firstName: "", lastName: "", phone: "" });
+  const [photoFile, setPhotoFile] = useState<File | null>(null);
+  const [photoPreview, setPhotoPreview] = useState<string | null>(null);
   const [savingProfile, setSavingProfile] = useState(false);
   const [profileMsg, setProfileMsg] = useState("");
 
@@ -33,6 +36,7 @@ export default function UserProfile() {
           lastName: data.lastName || "",
           phone: data.phone || "",
         });
+        setPhotoPreview(data.profilePhoto || null);
       })
       .catch(() => setProfile(null))
       .finally(() => setLoading(false));
@@ -43,11 +47,19 @@ export default function UserProfile() {
     setSavingProfile(true);
     setProfileMsg("");
     try {
+      const formData = new FormData();
+      if (editForm.firstName) formData.append("firstName", editForm.firstName);
+      if (editForm.lastName) formData.append("lastName", editForm.lastName);
+      if (editForm.phone) formData.append("phone", editForm.phone);
+      if (photoFile) formData.append("profilePhoto", photoFile);
+
       const updated = await apiRequest<UserProfile>("/users/profile", {
         method: "PUT",
-        body: JSON.stringify(editForm),
+        body: formData,
       });
       setProfile((prev) => (prev ? { ...prev, ...updated } : updated));
+      setPhotoPreview(updated.profilePhoto || null);
+      setPhotoFile(null);
       setProfileMsg("Profile updated successfully!");
     } catch (err: any) {
       setProfileMsg(err.message || "Failed to update profile");
@@ -141,6 +153,33 @@ export default function UserProfile() {
                   onChange={(e) => setEditForm((f) => ({ ...f, phone: e.target.value }))}
                   required
                   className="w-full rounded-xl border border-[#E6E1D8] px-3.5 py-2.5 bg-[#FAF8F5] text-sm text-[#191C19] focus:border-[#191C19] focus:bg-white focus:outline-none"
+                />
+              </div>
+
+              {photoPreview && (
+                <div className="flex items-center gap-4">
+                  <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Profile Photo</label>
+                  <img
+                    src={photoPreview}
+                    alt="Profile"
+                    className="size-16 rounded-full object-cover border border-[#E6E1D8]"
+                  />
+                </div>
+              )}
+              <div>
+                <label className="text-[10px] font-semibold uppercase tracking-wider text-[#889088] block mb-1">Upload Profile Photo</label>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0] ?? null;
+                    setPhotoFile(file);
+                    if (file) {
+                      const url = URL.createObjectURL(file);
+                      setPhotoPreview(url);
+                    }
+                  }}
+                  className="block w-full text-xs text-[#586058] file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-[#FAF8F5] file:text-[#191C19] hover:file:bg-[#E6E1D8]"
                 />
               </div>
 

@@ -24,6 +24,7 @@ export class UserService {
       firstName: user.firstName,
       lastName: user.lastName,
       phone: user.phone,
+      profilePhoto: user.profilePhoto ?? null,
       isActive: user.isActive,
       isVerified: user.isVerified,
       role: user.role.name,
@@ -39,6 +40,7 @@ export class UserService {
         ...(data.firstName ? { firstName: data.firstName } : {}),
         ...(data.lastName ? { lastName: data.lastName } : {}),
         ...(data.phone !== undefined ? { phone: data.phone } : {}),
+        ...(data.profilePhoto !== undefined ? { profilePhoto: data.profilePhoto } : {}),
       },
       include: {
         role: true,

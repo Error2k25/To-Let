@@ -14,6 +14,7 @@ model User {
   firstName  String   @default("")
   lastName   String   @default("")
   phone      String   @unique
+  profilePhoto String?
   isActive   Boolean  @default(true)
   isVerified Boolean  @default(false)
   roleId     String

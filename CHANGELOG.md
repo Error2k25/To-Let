@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased]
+
+### Changed
+
+- **Merged `/list-your-home` into `/owner/buildings`**: All listing-creation features (multi-image upload, featured cover photo, YouTube tour link, listing title/description/property type/bedrooms/bathrooms/rent) are now available on the `/owner/buildings` page. Owners create buildings with images and YouTube via multipart `POST /api/v1/buildings` from the owner portal. The `/list-your-home` page and `ListHomeForm` component have been deleted, and all references across the frontend (nav, header, account menu, register redirect, homepage, footer, sitemap, dictionary) now point to `/owner/buildings` or have been removed.
+- **Footer removed from dashboard routes**: `SiteFooter` is no longer rendered on `/admin/*`, `/owner/*`, or `/user/*` pages. The root layout skips `SiteFooter` via `usePathname()` when the pathname starts with an admin/owner/user prefix, keeping the footer only on public marketing pages.
+- **Removed Caretaker role**: Deleted the `CARETAKER` role from `RegisterBodySchema.role` (`to-let-backend/src/modules/auth/auth.schema.ts`), removed caretaker badge styling from the Admin Users panel (`to-let/src/app/admin/users/page.tsx`), removed caretaker mentions from `to-let/src/proxy.ts`, and added stale caretaker data cleanup to `to-let-backend/prisma/seed.ts` (deletes any existing CARETAKER role + its users on re-seed). Only Admin, Landlord/Owner, and Tenant/User roles remain.
+- **Linked `/user/bills` to `/user/payments`**: Bills page now groups rent vs utility bills with source filter chips, and each "Pay Now" links to `/user/payments?bill=<id>&amount=<amount>&type=<rent|utility>` carrying the specific bill context. The payments page auto-opens the payment form and pre-fills the amount from the bill. Both pages split into server page + client component under `<Suspense>` to satisfy `useSearchParams` requirements.
+- **Fixed client-side navigation between `/user/bills?source=` filter chips**: Replaced `<a href>` with Next.js `<Link>` so switching between All / Rent / Utilities no longer triggers full page refreshes.
+- **Added profile photo upload for all roles**: Admin, Landlord/Owner, and Tenant/User can now upload a profile photo on `/user/profile`. Backend `PUT /api/v1/users/profile` accepts `multipart/form-data`, stores the photo as a base64 data URL in `User.profilePhoto` (new Prisma column), and returns it in the profile response. Frontend shows a photo preview and file picker on the profile page for all roles.
+- **Fixed `415 Unsupported Media Type` on profile photo upload**: Removed the JSON `body` schema from the multipart `PUT /api/v1/users/profile` route in `to-let-backend/src/modules/user/user.routes.ts` (a declared JSON body schema caused Fastify to reject `multipart/form-data` requests). Rebuilt backend `dist/` and restarted the server. Verified end-to-end through the Next.js proxy — multipart uploads now reach the controller (401 auth check instead of 415). Supports `.png`, `.jpg`, `.jpeg`, `.webp`.
+- **Made backend URL configurable**: Added `to-let/src/lib/backendUrl.ts` (`BACKEND_URL` env var, defaults to `http://localhost:3000`). Updated all 21 frontend `src/app/api/v1/*/route.ts` handlers, `next.config.ts` rewrites, and `src/proxy.ts` to use `BACKEND_URL` instead of hardcoded `http://localhost:3000`. Backend runs on port 3002 in this environment because Docker Desktop holds port 3000.
+
 ## [1.9.0] - 2026-12-02 00:00:00 +06:00
 
 ### Changed

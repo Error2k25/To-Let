@@ -13,7 +13,7 @@ export const buildingRoutes: FastifyPluginAsync = async (fastify) => {
   const controller = new BuildingController(buildingService);
 
   fastify.post("/", {
-    schema: { tags: ["Buildings"], summary: "Create building", body: CreateBuildingSchema, response: { 201: BuildingSchema } },
+    schema: { tags: ["Buildings"], summary: "Create building", body: CreateBuildingSchema, response: { 201: BuildingSchema }, consumes: ['multipart/form-data'] },
     preHandler: [fastify.authenticate, fastify.requirePermissions(["building:create"])],
     handler: controller.create,
   });

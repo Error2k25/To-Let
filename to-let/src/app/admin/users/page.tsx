@@ -243,8 +243,6 @@ export default function AdminUsers() {
                               ? "border-[#191C19]/20 bg-[#191C19]/5 text-[#191C19]"
                               : roleName === "LANDLORD"
                               ? "border-[#4E6051]/30 bg-[#4E6051]/10 text-[#4E6051]"
-                              : roleName === "CARETAKER"
-                              ? "border-[#A46944]/30 bg-[#A46944]/10 text-[#A46944]"
                               : "border-[#E6E1D8] bg-[#FAF8F5] text-[#586058]"
                           }`}
                         >

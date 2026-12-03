@@ -302,7 +302,7 @@ export function RegisterForm() {
             Your account is verified. You now enjoy full privileges to curate private wishlists, schedule viewings, and communicate directly with our concierge desk.
           </p>
           <button
-            onClick={() => router.push(role === "owner" && next === "/" ? "/list-your-home" : next)}
+            onClick={() => router.push(role === "owner" && next === "/" ? "/owner/buildings" : next)}
             className="rounded-full bg-[#191C19] px-7 py-3 text-xs font-semibold tracking-wider uppercase text-[#FAF8F5] hover:bg-[#2B302B] transition-all shadow-xs"
           >
             {role === "owner" && next === "/" ? "List Your Residence" : "Explore Atelier"}

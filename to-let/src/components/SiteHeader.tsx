@@ -15,7 +15,6 @@ const NAV = [
   ["/explore", "Explore"],
   ["/neighborhoods", "Neighborhoods"],
   ["/how-it-works", "How It Works"],
-  ["/list-your-home", "List a Home"],
 ] as const;
 
 const MORE = [
